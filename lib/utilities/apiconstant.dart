@@ -8,7 +8,7 @@ class ApiConfig {
 
   static const String LIVE_ENDPOINT_2 = "http://122.173.84.247:8080/";
 
-  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "ERPNEW/";
+  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "NiconAPI/";
 
   static String APIURL = "";
   static String WebURL = "";
@@ -20,15 +20,15 @@ class ApiConfig {
 
     if (liveEndpoint != null) {
 
-      APIURL = "${liveEndpoint}ERPNEW/";
-      WebURL = "${liveEndpoint}erpnewui/";
+      APIURL = "${liveEndpoint}NiconAPI/";
+      WebURL = "${liveEndpoint}Nicon/";
 
     } else {
 
       APIURL = DEFAULT_BASE_URL;
       WebURL = DEFAULT_BASE_URL.replaceAll(
-        "ERPNEW/",
-        "erpnewui/",
+        "NiconAPI/",
+        "Nicon/",
       );
     }
 

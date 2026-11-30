@@ -251,29 +251,29 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                               ),
                             ),
 
-                            PopupMenuItem(
-                              value: "Site",
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 30,
-                                    height: 24,
-                                    child: Center(
-                                      child: FaIcon(
-                                        FontAwesomeIcons.helmetSafety,
-                                        size: 18,
-                                        color: Theme.of(context).primaryColor,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  const Text(
-                                    "SiteUser Dashboard",
-                                    style: TextStyle(fontSize: 14),
-                                  ),
-                                ],
-                              ),
-                            ),
+                            // PopupMenuItem(
+                            //   value: "Site",
+                            //   child: Row(
+                            //     children: [
+                            //       SizedBox(
+                            //         width: 30,
+                            //         height: 24,
+                            //         child: Center(
+                            //           child: FaIcon(
+                            //             FontAwesomeIcons.helmetSafety,
+                            //             size: 18,
+                            //             color: Theme.of(context).primaryColor,
+                            //           ),
+                            //         ),
+                            //       ),
+                            //       const SizedBox(width: 8),
+                            //       const Text(
+                            //         "SiteUser Dashboard",
+                            //         style: TextStyle(fontSize: 14),
+                            //       ),
+                            //     ],
+                            //   ),
+                            // ),
                           ],
                         )
                       ),

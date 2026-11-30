@@ -112,7 +112,7 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
         });
         await dailyEntriesController.gettingImage();
       }
-      await commanController.getDateCount(widget.menuId);
+      // await commanController.getDateCount(widget.menuId);
       if (!mounted) return;
 
       setState(() {});
