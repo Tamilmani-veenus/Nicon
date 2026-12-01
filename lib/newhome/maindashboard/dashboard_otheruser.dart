@@ -367,10 +367,6 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
               else{
                 showExitPopup(context);
               }
-              // Navigator.pushReplacement(
-              //   context,
-              //   MaterialPageRoute(builder: (_) => const Dashboard_screen()),
-              // );
             },
             // onWillPop: () async {
             //   if(widget.Url == "Admin"){
