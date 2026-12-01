@@ -229,28 +229,9 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
                               ? (loginController.user.value.userType == "S"
                               ? DateTime.now().subtract(const Duration(days: 1))
                               : DateTime(2000))
-                              : CommonDatePermissionUtils.getFirstDate(
-                            permissions: commanController.datePickerResponse,
-                            fieldName: "SubContractor Attendance",
-                            userType: loginController.user.value.userType!,
-                          ),
-                          // firstDate: (() {
-                          //   final permission = commanController.datePickerResponse.isNotEmpty
-                          //       ? commanController.datePickerResponse.first
-                          //       : null;
-                          //
-                          //   final userType = loginController.user.value.userType;
-                          //
-                          //   final permissionValue = userType == "A"
-                          //       ? permission?.adminUser
-                          //       : userType == "O"
-                          //       ? permission?.officeUser
-                          //       : permission?.siteUser;
-                          //
-                          //   return (permissionValue ?? 0) > 0
-                          //       ? DateTime.now().subtract(Duration(days: permissionValue!))
-                          //       : DateTime(1900);
-                          // })(),
+                              : loginController.user.value.userType == "S"
+                              ? DateTime.now().subtract(const Duration(days: 2))
+                              : DateTime(2000),
 
                           lastDate: DateTime.now(),
 
