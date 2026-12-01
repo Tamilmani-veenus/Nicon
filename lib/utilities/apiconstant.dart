@@ -8,7 +8,7 @@ class ApiConfig {
 
   static const String LIVE_ENDPOINT_2 = "http://122.173.84.247:8080/";
 
-  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "ERPNEW/";
+  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "NiconAPI/";
 
   static String APIURL = "";
   static String WebURL = "";
@@ -20,15 +20,15 @@ class ApiConfig {
 
     if (liveEndpoint != null) {
 
-      APIURL = "${liveEndpoint}ERPNEW/";
-      WebURL = "${liveEndpoint}erpnewui/";
+      APIURL = "${liveEndpoint}NiconAPI/";
+      WebURL = "${liveEndpoint}Nicon/";
 
     } else {
 
       APIURL = DEFAULT_BASE_URL;
       WebURL = DEFAULT_BASE_URL.replaceAll(
-        "ERPNEW/",
-        "erpnewui/",
+        "NiconAPI/",
+        "Nicon/",
       );
     }
 
@@ -92,6 +92,8 @@ class AppClient {
   static bool get isPrahkurti => packageName == "com.veenus.prahkurti";
   static bool get isNicon => packageName == "com.veenus.nicon";
   static bool get isKc => packageName == "com.veenus.karthickcont";
+  static bool get isNeoHeights => packageName == "com.veenus.neoheightserp";
+
 
 }
 
@@ -152,6 +154,9 @@ class ApiConstant {
   static String get GETMACWRKORDERNOLIST => BASE_URL_CORE + "api/SubContractorMachineryBill/GetMachineryWorkOrderNoDd";
   static String get GETINVOICENOLIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetBillNo";
   static String get SITEDROPDWONLISTAPI => BASE_URL_CORE + "api/GenericMaster/GetProjectWiseSiteList";
+
+  static String get NEOHEIGHTS_SITEDROPDOWNLISTAPI => BASE_URL_CORE + "api/GenericMaster/GetProjectWiseSiteList";
+
   static String get GET_GRN_LIST => BASE_URL_CORE + "api/MaterialReturn/GetStocks";
   static String get GET_MATRETURN_STOCKQTY => BASE_URL_CORE + "api/MaterialReturn/GetStockDet";
   static String get GET_MATRETURN_UNIT => BASE_URL_CORE + "api/GenericMaster/GetScaleName";

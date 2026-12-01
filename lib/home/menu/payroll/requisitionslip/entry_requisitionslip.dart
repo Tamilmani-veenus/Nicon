@@ -116,7 +116,7 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
         await requisitionSlipController.getStaffLandPLeaveTaken(staffController.selectedstaffId.value,requisitionSlipController.Reqdate.text);
       }
 
-      await commonController.getDateCount(widget.menuId);
+      // await commonController.getDateCount(widget.menuId);
       if (!mounted) return;
 
       setState(() {});
@@ -500,14 +500,14 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                               initialDate: DateTime.tryParse(
                                   requisitionSlipController.Fromdate.text) ??
                                   DateTime.now(),
-                              firstDate: CommonDatePermissionUtils.getFirstDate(
-                                permissions: commonController.datePickerResponse,
-                                fieldName: "LeaveFromDate",
-                                userType: loginController.user.value.userType!,
-                              ),
-                              // firstDate: loginController.user.value.userType == "A"
-                              //     ? DateTime(2000)
-                              //     : DateTime.now().subtract(const Duration(days: 4)),
+                              // firstDate: CommonDatePermissionUtils.getFirstDate(
+                              //   permissions: commonController.datePickerResponse,
+                              //   fieldName: "LeaveFromDate",
+                              //   userType: loginController.user.value.userType!,
+                              // ),
+                              firstDate: loginController.user.value.userType == "A"
+                                  ? DateTime(2000)
+                                  : DateTime.now().subtract(const Duration(days: 4)),
 
                               lastDate: DateTime(2100),
 
@@ -819,14 +819,14 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                               initialDate: DateTime.tryParse(
                                   requisitionSlipController.Fromdate.text) ??
                                   DateTime.now(),
-                              firstDate: CommonDatePermissionUtils.getFirstDate(
-                                permissions: commonController.datePickerResponse,
-                                fieldName: "compensateFromDate",
-                                userType: loginController.user.value.userType!,
-                              ),
-                              // firstDate: loginController.user.value.userType == "A"
-                              //     ? DateTime(2000)
-                              //     : DateTime.now().subtract(const Duration(days: 4)),
+                              // firstDate: CommonDatePermissionUtils.getFirstDate(
+                              //   permissions: commonController.datePickerResponse,
+                              //   fieldName: "compensateFromDate",
+                              //   userType: loginController.user.value.userType!,
+                              // ),
+                              firstDate: loginController.user.value.userType == "A"
+                                  ? DateTime(2000)
+                                  : DateTime.now().subtract(const Duration(days: 4)),
 
                               lastDate: DateTime(2100),
 
@@ -1064,14 +1064,14 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                               initialDate: DateTime.tryParse(
                                   requisitionSlipController.Date.text) ??
                                   DateTime.now(),
-                              firstDate: CommonDatePermissionUtils.getFirstDate(
-                                permissions: commonController.datePickerResponse,
-                                fieldName: "onDutyDate",
-                                userType: loginController.user.value.userType!,
-                              ),
-                              // firstDate: loginController.user.value.userType == "A"
-                              //     ? DateTime(2000)
-                              //     : DateTime.now().subtract(const Duration(days: 4)),
+                              // firstDate: CommonDatePermissionUtils.getFirstDate(
+                              //   permissions: commonController.datePickerResponse,
+                              //   fieldName: "onDutyDate",
+                              //   userType: loginController.user.value.userType!,
+                              // ),
+                              firstDate: loginController.user.value.userType == "A"
+                                  ? DateTime(2000)
+                                  : DateTime.now().subtract(const Duration(days: 4)),
                               lastDate: DateTime(2100),
                               onChanged: (date) {
                                 setState(() {
@@ -1360,14 +1360,14 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                               initialDate: DateTime.tryParse(
                                   requisitionSlipController.Date.text) ??
                                   DateTime.now(),
-                              firstDate: CommonDatePermissionUtils.getFirstDate(
-                                permissions: commonController.datePickerResponse,
-                                fieldName: "permissionDate",
-                                userType: loginController.user.value.userType!,
-                              ),
-                              // firstDate: loginController.user.value.userType == "A"
-                              //     ? DateTime(2000)
-                              //     : DateTime.now().subtract(const Duration(days: 4)),
+                              // firstDate: CommonDatePermissionUtils.getFirstDate(
+                              //   permissions: commonController.datePickerResponse,
+                              //   fieldName: "permissionDate",
+                              //   userType: loginController.user.value.userType!,
+                              // ),
+                              firstDate: loginController.user.value.userType == "A"
+                                  ? DateTime(2000)
+                                  : DateTime.now().subtract(const Duration(days: 4)),
                               lastDate: DateTime(2100),
                               onChanged: (date) {
                                 setState(() {
@@ -1615,7 +1615,8 @@ class _RequisitionSlip_EntryState extends State<RequisitionSlip_Entry> {
                                     Expanded(
                                         child:
                                         Obx(() =>
-                                            Text(requisitionSlipController.permissionHoursTaken.value.toString(),style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),),
+                                            Text(requisitionSlipController.permissionHoursTaken.value.toString(),
+                                              style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),),
                                         )
                                     )
                                   ],

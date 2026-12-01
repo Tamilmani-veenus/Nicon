@@ -106,7 +106,7 @@ class _InwardState extends State<Inward_entry> {
           inward_controller.InwardRemarksText.text = element.remarks == null ? "" : element.remarks.toString();
         });
       }
-      await commanController.getDateCount(widget.menuId);
+      // await commanController.getDateCount(widget.menuId);
       if (!mounted) return;
 
       setState(() {});

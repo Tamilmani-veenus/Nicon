@@ -173,7 +173,7 @@ class CommonProvider {
 
       if (type == "Fromsite") {
         response = await ApiManager.getAPICall(
-          "${ApiConstant.SITEDROPDWONLISTAPI}?ProjectId=$projectId",
+          "${AppClient.isNeoHeights ? ApiConstant.NEOHEIGHTS_SITEDROPDOWNLISTAPI : ApiConstant.SITEDROPDWONLISTAPI}?ProjectId=$projectId",
         );
       } else if (type == "StoreTransfer") {
         response = await ApiManager.getAPICall(
