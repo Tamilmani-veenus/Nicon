@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:nicon/controller/nmrweeklybill_controller.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -15162,15 +15163,26 @@ class _StaffRequisitionVerifyState extends State<StaffRequisitionVerify> {
                         physics: BouncingScrollPhysics(),
                         itemCount: pendingListController.mainlist.length,
                         itemBuilder: (context, index) {
+
                           final isHalfDay = pendingListController
                               .mainlist.value[index].isHalfDay ??
                               false;
+
                           return InkWell(
                             onTap: () async {
                               requisitionSlipController.remarksValue.text = "";
+
+                              final int PaidLeaveVal = pendingListController.mainlist.value[index].paidLeave ?? 0;
+
+                              requisitionSlipController.PaidLeave.text =
+                                  PaidLeaveVal.toString();
+
+                              bool isPaidLeave = PaidLeaveVal > 0;
+
                               showDialog(
                                 context: context,
                                 builder: (BuildContext context) {
+
                                   return GestureDetector(
                                     onTap: () {
                                       FocusScopeNode currentFocus =
@@ -15197,13 +15209,15 @@ class _StaffRequisitionVerifyState extends State<StaffRequisitionVerify> {
                                             maxHeight: MediaQuery.of(context)
                                                 .size
                                                 .height *
-                                                0.8, // Set max height
+                                                0.9, // Set max height
                                             maxWidth: MediaQuery.of(context)
                                                 .size
                                                 .width *
                                                 0.8, // Set max width
                                           ),
-                                          child: IntrinsicHeight(
+                                          child: SingleChildScrollView(
+                                            keyboardDismissBehavior:
+                                            ScrollViewKeyboardDismissBehavior.onDrag,
                                             child: Container(
                                               child: Column(
                                                 crossAxisAlignment:
@@ -15739,77 +15753,205 @@ class _StaffRequisitionVerifyState extends State<StaffRequisitionVerify> {
                                                     ),
                                                   ),
                                                   const SizedBox(height: 15),
-                                                  Container(
-                                                    child: TextFormField(
-                                                      autovalidateMode:
-                                                      AutovalidateMode
-                                                          .onUserInteraction,
-                                                      cursorColor:
-                                                      Theme.of(context)
-                                                          .primaryColor,
-                                                      readOnly: false,
-                                                      style: const TextStyle(
-                                                        fontSize: 14,
-                                                      ),
-                                                      controller:
-                                                      requisitionSlipController
-                                                          .remarksValue,
-                                                      textAlign:
-                                                      TextAlign.center,
-                                                      decoration:
-                                                      InputDecoration(
-                                                        constraints:
-                                                        const BoxConstraints(
-                                                            maxHeight: 70,
-                                                            minHeight: 35),
-                                                        // contentPadding: EdgeInsets.symmetric(vertical: 13,horizontal: 18),
-                                                        contentPadding:
-                                                        EdgeInsets.fromLTRB(
-                                                            5.0,
-                                                            0.0,
-                                                            5.0,
-                                                            0.0),
-                                                        // isDense: false,
-                                                        labelText: widget
-                                                            .checkheading
-                                                            .toString() ==
-                                                            "STAFF L & P VERIFICATION"
-                                                            ? "Remarks"
-                                                            : widget.checkheading
-                                                            .toString() ==
-                                                            "STAFF L & P APPROVAL"
-                                                            ? "Remarks"
-                                                            : "",
-                                                        labelStyle: TextStyle(
-                                                            color:
-                                                            Colors.black),
-                                                        focusedBorder:
-                                                        OutlineInputBorder(
-                                                          borderSide: BorderSide(
-                                                              color: Theme.of(
-                                                                  context)
-                                                                  .primaryColor,
-                                                              width: 1.0),
+                                                  StatefulBuilder(
+                                                    builder: (context, paidLeaveSetState) {
+                                                      return Container(
+                                                        width: double.infinity,
+                                                        padding: const EdgeInsets.fromLTRB(13, 4, 8, 4),
+                                                        decoration: BoxDecoration(
+                                                          color: const Color(0xFFF7F6FF),
+                                                          borderRadius: BorderRadius.circular(14),
+                                                          border: Border.all(
+                                                            color: const Color(0xFFE8E5FF),
+                                                            width: 1,
+                                                          ),
                                                         ),
-                                                        enabledBorder:
-                                                        OutlineInputBorder(
-                                                          borderSide: BorderSide(
-                                                              color: Theme.of(
-                                                                  context)
-                                                                  .primaryColor,
-                                                              width: 1.0),
+                                                        child: Row(
+                                                          children: [
+                                                            // Paid Leave Icon
+                                                            Container(
+                                                              width: 32,
+                                                              height: 32,
+                                                              decoration: BoxDecoration(
+                                                                color: const Color(0xFFEAE7FF),
+                                                                borderRadius: BorderRadius.circular(9),
+                                                              ),
+                                                              child: const Icon(
+                                                                Icons.event_busy_rounded,
+                                                                size: 17,
+                                                                color: Color(0xFF6355E8),
+                                                              ),
+                                                            ),
+
+                                                            const SizedBox(width: 10),
+
+                                                            // Paid Leave TextField
+                                                            Expanded(
+                                                              child: TextFormField(
+                                                                controller:
+                                                                requisitionSlipController.PaidLeave,
+
+                                                                keyboardType: TextInputType.number,
+
+                                                                inputFormatters: [
+                                                                  FilteringTextInputFormatter.digitsOnly,
+                                                                ],
+
+                                                                readOnly: !isPaidLeave,
+
+                                                                autovalidateMode:
+                                                                AutovalidateMode.onUserInteraction,
+
+                                                                cursorColor: Theme.of(context).primaryColor,
+
+                                                                style: const TextStyle(
+                                                                  fontSize: 13,
+                                                                  color: Color(0xFF252A35),
+                                                                ),
+
+                                                                decoration: const InputDecoration(
+                                                                  labelText: "Paid Leave",
+                                                                  hintText: "Enter paid leave",
+                                                                  labelStyle: TextStyle(
+                                                                    fontSize: 11,
+                                                                    color: Color(0xFF756BE8),
+                                                                  ),
+                                                                  border: InputBorder.none,
+                                                                  isDense: true,
+                                                                  contentPadding: EdgeInsets.zero,
+                                                                ),
+
+                                                                validator: (value) {
+                                                                  if (isPaidLeave &&
+                                                                      (value == null || value.isEmpty)) {
+                                                                    return "Please enter Paid Leave";
+                                                                  }
+
+                                                                  return null;
+                                                                },
+
+                                                                onChanged: (value) {
+                                                                  final entered = int.tryParse(value) ?? 0;
+
+                                                                  final totalDays = double.tryParse(
+                                                                    pendingListController.mainlist.value[index].totalLeaveDays.toString(),
+                                                                  ) ??
+                                                                      0;
+
+                                                                  if (entered > totalDays) {
+                                                                    BaseUtitiles.showToast(
+                                                                      "Paid Leave cannot exceed Total Leave Days",
+                                                                    );
+
+                                                                    requisitionSlipController.PaidLeave.text = "0";
+
+                                                                  }
+                                                                },
+                                                              ),
+                                                            ),
+
+                                                            const SizedBox(width: 8),
+
+                                                            // Checkbox
+                                                            Checkbox(
+                                                              value: isPaidLeave,
+                                                              activeColor: Theme.of(context).primaryColor,
+                                                              checkColor: Colors.white,
+                                                              shape: RoundedRectangleBorder(
+                                                                borderRadius: BorderRadius.circular(4),
+                                                              ),
+                                                              visualDensity: VisualDensity.compact,
+
+                                                              onChanged: (value) {
+                                                                paidLeaveSetState(() {
+                                                                  isPaidLeave = value ?? false;
+
+                                                                  if (!isPaidLeave) {
+                                                                    requisitionSlipController.PaidLeave.text = "0";
+                                                                  } else {
+                                                                    requisitionSlipController.PaidLeave.text =
+                                                                        PaidLeaveVal.toString();
+                                                                  }
+                                                                });
+
+                                                                pendingListController.mainlist.refresh();
+                                                              },
+                                                            ),
+                                                          ],
                                                         ),
-                                                        border:
-                                                        OutlineInputBorder(),
-                                                      ),
-                                                      validator: (value) {
-                                                        if (value!.isEmpty) {
-                                                          return '\u26A0 Please enter Remarks';
-                                                        }
-                                                        return null;
-                                                      },
-                                                    ),
+                                                      );
+                                                    },
                                                   ),
+                                                  const SizedBox(height: 15,),
+                                                  Container(
+                                                    width: double.infinity,
+                                                    padding: const EdgeInsets.fromLTRB(13, 6, 8, 6),
+                                                    decoration: BoxDecoration(
+                                                      color: const Color(0xFFF5F5F5),
+                                                      borderRadius: BorderRadius.circular(14),
+                                                      border: Border.all(
+                                                        color: const Color(0xFFE0E0E0),
+                                                        width: 1,
+                                                      ),
+                                                    ),
+                                                    child: Row(
+                                                      children: [
+                                                        // Remarks Icon
+                                                        Container(
+                                                          width: 32,
+                                                          height: 32,
+                                                          decoration: BoxDecoration(
+                                                            color: const Color(0xFFE5E5E5),
+                                                            borderRadius: BorderRadius.circular(9),
+                                                          ),
+                                                          child: const Icon(
+                                                            Icons.edit_note_rounded,
+                                                            size: 19,
+                                                            color: Color(0xFF757575),
+                                                          ),
+                                                        ),
+
+                                                        const SizedBox(width: 10),
+
+                                                        // Remarks TextField
+                                                        Expanded(
+                                                          child: TextFormField(
+                                                            controller: requisitionSlipController.remarksValue,
+                                                            keyboardType: TextInputType.multiline,
+                                                            maxLines: 2,
+                                                            minLines: 1,
+                                                            autovalidateMode: AutovalidateMode.onUserInteraction,
+                                                            cursorColor: const Color(0xFF757575),
+                                                            style: const TextStyle(
+                                                              fontSize: 13,
+                                                              color: Color(0xFF252A35),
+                                                            ),
+                                                            decoration: const InputDecoration(
+                                                              labelText: "Remarks",
+                                                              hintText: "Enter remarks",
+                                                              labelStyle: TextStyle(
+                                                                fontSize: 11,
+                                                                color: Color(0xFF757575),
+                                                              ),
+                                                              hintStyle: TextStyle(
+                                                                fontSize: 12,
+                                                                color: Color(0xFF9E9E9E),
+                                                              ),
+                                                              border: InputBorder.none,
+                                                              isDense: true,
+                                                              contentPadding: EdgeInsets.zero,
+                                                            ),
+                                                            validator: (value) {
+                                                              if (value == null || value.trim().isEmpty) {
+                                                                return "Please enter Remarks";
+                                                              }
+                                                              return null;
+                                                            },
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  )
                                                 ],
                                               ),
                                             ),

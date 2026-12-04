@@ -47,7 +47,9 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
       if (!mounted) return;
       SignInPage.checkVersion(context);
       await adminDashboardController.getAdminDashboardDetails();
-      await punchInController.getProjectPunchInSts();
+      if(AppClient.isNicon) {
+        await punchInController.getProjectPunchInSts();
+      }
     });
   }
 
@@ -275,7 +277,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                           _pinSiteLocationCard(context),
 
                           if(AppClient.isNicon)
-                          punchAttendanceCard(context),
+                            punchAttendanceCard(context),
 
                           Obx(() => GridView.builder(
                             padding: EdgeInsets.only(top: 8),
