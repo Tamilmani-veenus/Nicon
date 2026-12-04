@@ -50,8 +50,10 @@ class NMRWklyController extends GetxController {
   List<TextEditingController> NetAmtController = [];
   List<TextEditingController> TotalAmtController = [];
 
-  RxList<SubContractorNmrBillDet> getNMRDetList = <SubContractorNmrBillDet>[].obs;
-  RxList<SubContractorNmrBillAddLessSetup> getNMRAddLessDetList = <SubContractorNmrBillAddLessSetup>[].obs;
+  RxList<SubContractorNmrBillDet> getNMRDetList = <SubContractorNmrBillDet>[]
+      .obs;
+  RxList<SubContractorNmrBillAddLessSetup> getNMRAddLessDetList = <
+      SubContractorNmrBillAddLessSetup>[].obs;
   int workid = 0;
   RxList NmrEtyList = [].obs;
   RxList mainEtyList = [].obs;
@@ -78,39 +80,47 @@ class NMRWklyController extends GetxController {
   RxList EditListSaveDatas = [].obs;
 
   LoginController loginController = Get.put(LoginController());
-  SubcontractorController subcontractorController = Get.put(SubcontractorController());
+  SubcontractorController subcontractorController = Get.put(
+      SubcontractorController());
   ProjectController projectController = Get.put(ProjectController());
   SiteController siteController = Get.put(SiteController());
-  BillGenerationDirectController billGenerationDirectController = Get.put(BillGenerationDirectController());
+  BillGenerationDirectController billGenerationDirectController = Get.put(
+      BillGenerationDirectController());
   var directBillTable = DirectBillGSTCalTable();
-  late List<DirectBillGSTCalTable> directBillTableModelList = <DirectBillGSTCalTable>[];
+  late List<DirectBillGSTCalTable> directBillTableModelList = <
+      DirectBillGSTCalTable>[];
   var directBillGen_ItemlistService = DirectBillGen_ItemlistService();
-  RxList<DirectBillGSTCalTable> directBillGen_ItemReadList = <DirectBillGSTCalTable>[].obs;
-  late List<DirectBillGSTCalTable> updateBillGen_ItemReadList = <DirectBillGSTCalTable>[];
+  RxList<DirectBillGSTCalTable> directBillGen_ItemReadList = <
+      DirectBillGSTCalTable>[].obs;
+  late List<DirectBillGSTCalTable> updateBillGen_ItemReadList = <
+      DirectBillGSTCalTable>[];
   List<TextEditingController> percentControllers = [];
-  PendingListController pendingListController = Get.put(PendingListController());
+  PendingListController pendingListController = Get.put(
+      PendingListController());
 
 
   Future getNmrEntryList() async {
-    NmrEtyList.value=[];
-    mainEtyList.value=[];
-    var response = await NMRWklyprovider.getSubcontNmrEntry_List(EntrylistFrDate.text, EntrylistToDate.text);
+    NmrEtyList.value = [];
+    mainEtyList.value = [];
+    var response = await NMRWklyprovider.getSubcontNmrEntry_List(
+        EntrylistFrDate.text, EntrylistToDate.text);
     if (response != null) {
       if (response.success == true) {
-        if(response.result!.isNotEmpty) {
+        if (response.result!.isNotEmpty) {
           mainEtyList.assignAll(response.result!);
           NmrEtyList.assignAll(response.result!);
         }
         else {
           BaseUtitiles.showToast("No Data Found");
         }
-      }  else {
+      } else {
         BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
       }
     } else {
       BaseUtitiles.showToast("Something Went Wrong...");
     }
   }
+
   // void validateAdvanceAmount(String value) {
   //   final double enteredAmt = double.tryParse(value) ?? 0.0;
   //   final double maxAmt = double.tryParse(tobededadv.text) ?? 0.0;
@@ -130,7 +140,7 @@ class NMRWklyController extends GetxController {
 
 
   Future submit_getNmrItemList_Site() async {
-    NmritemList.value=[];
+    NmritemList.value = [];
     var response = await NMRWklyprovider.getSubcontNmrItem_List_Site(
         subcontractorController.selectedSubcontId.value,
         projectController.selectedProjectId.value,
@@ -139,21 +149,21 @@ class NMRWklyController extends GetxController {
         TodateController.text);
     if (response != null) {
       if (response.success == true) {
-        if(response.result!.isNotEmpty) {
+        if (response.result!.isNotEmpty) {
           NmritemList.value = response.result!;
-          BaseUtitiles.showToast(RequestConstant.RECORD_SUCCESSFULLY);
+          // BaseUtitiles.showToast(RequestConstant.RECORD_SUCCESSFULLY);
         }
         else {
           BaseUtitiles.showToast("No Data Found");
         }
-      }  else {
+      } else {
         BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
       }
     } else {
       BaseUtitiles.showToast("Something Went Wrong...");
     }
     setTextControllersValue();
-}
+  }
 
 
   setTextControllersValue() async {
@@ -172,7 +182,7 @@ class NMRWklyController extends GetxController {
   }
 
   setTextEditListControllersValue() async {
-    reqDetIdNmrDet.value=[];
+    reqDetIdNmrDet.value = [];
     int i = 0;
     EditListSaveDatas.value.forEach((element) {
       element.subContractorNmrBillDetS.forEach((value) {
@@ -199,30 +209,30 @@ class NMRWklyController extends GetxController {
   }
 
 
-  clearDatas(){
-    NmritemList.value=[];
-    projectController.projectname.text="--SELECT--";
-    projectController.selectedProjectId.value=0;
-    siteController.Sitename.text=RequestConstant.SELECT;
-    siteController.selectedsiteId.value=0;
-    subcontractorController.Subcontractorname.text="--SELECT--";
-    subcontractorController.selectedSubcontId.value=0;
+  clearDatas() {
+    NmritemList.value = [];
+    projectController.projectname.text = "--SELECT--";
+    projectController.selectedProjectId.value = 0;
+    siteController.Sitename.text = RequestConstant.SELECT;
+    siteController.selectedsiteId.value = 0;
+    subcontractorController.Subcontractorname.text = "--SELECT--";
+    subcontractorController.selectedSubcontId.value = 0;
     RemarksController.clear();
-    subcontractorController.InvoiceNo.text="-";
+    subcontractorController.InvoiceNo.text = "-";
     NmrentryDateController.text = BaseUtitiles.initiateCurrentDateFormat();
-    FromdateController.text=BaseUtitiles.initiateCurrentDateFormat();
-    TodateController.text=BaseUtitiles.initiateCurrentDateFormat();
-    EditListSaveDatas.value=[];
-    workid=0;
-    billamount.text="0.0";
-    foodDeduction.text="0.0";
-    Creditamt.text="0.0";
-    Debitamt.text="0.0";
-    CreditRemarksController.text="-";
-    DebitRemarksController.text="-";
-    Advded.text="0.0";
-    Roundoff.text="0.0";
-    netpayamt.text="0.0";
+    FromdateController.text = BaseUtitiles.initiateCurrentDateFormat();
+    TodateController.text = BaseUtitiles.initiateCurrentDateFormat();
+    EditListSaveDatas.value = [];
+    workid = 0;
+    billamount.text = "0.0";
+    foodDeduction.text = "0.0";
+    Creditamt.text = "0.0";
+    Debitamt.text = "0.0";
+    CreditRemarksController.text = "-";
+    DebitRemarksController.text = "-";
+    Advded.text = "0.0";
+    Roundoff.text = "0.0";
+    netpayamt.text = "0.0";
   }
 
   Future SaveButton_DeductionScreen(BuildContext context, int id) async {
@@ -250,10 +260,12 @@ class NMRWklyController extends GetxController {
       netPayAmount: double.tryParse(netpayamt.text) ?? 0.0,
       // balanceAmount: 0,
       remarks: RemarksController.text,
-      createdBy: saveButton.value == RequestConstant.SUBMIT?int.tryParse(loginController.EmpId()):createdById.value,
+      createdBy: saveButton.value == RequestConstant.SUBMIT ? int.tryParse(
+          loginController.EmpId()) : createdById.value,
       // createdDt: BaseUtitiles().convertToUtcIso(NmrentryDateController.text),
-      verifyStatus: saveButton.value == RequestConstant.VERIFY || saveButton.value == RequestConstant.APPROVAL? "Y":"N",
-      approveStatus: saveButton.value == RequestConstant.APPROVAL? "Y":"N",
+      verifyStatus: saveButton.value == RequestConstant.VERIFY ||
+          saveButton.value == RequestConstant.APPROVAL ? "Y" : "N",
+      approveStatus: saveButton.value == RequestConstant.APPROVAL ? "Y" : "N",
       subContractorNmrBillDetS: getNmrBillDet(id),
       subContractorNmrBillAddLessSetupS: getNmrBillAddLess(id),
     ));
@@ -266,12 +278,13 @@ class NMRWklyController extends GetxController {
 
     final list = await NMRWklyprovider.SaveSubContScreenEntryAPI(body, id);
     if (list != null) {
-      if(list["success"] == true){
+      if (list["success"] == true) {
         clearDatas();
         BaseUtitiles.showToast(list["message"]);
-        if(saveButton.value == RequestConstant.VERIFY || saveButton.value == RequestConstant.APPROVAL){
+        if (saveButton.value == RequestConstant.VERIFY ||
+            saveButton.value == RequestConstant.APPROVAL) {
           await pendingListController.getPendingList();
-        }else{
+        } else {
           await getNmrEntryList();
         }
         BaseUtitiles.popMultiple(context, count: 4);
@@ -280,18 +293,18 @@ class NMRWklyController extends GetxController {
         BaseUtitiles.showToast(list["message"] ?? 'Something went wrong..');
         BaseUtitiles.popMultiple(context, count: 2);
       }
-    }else{
+    } else {
       BaseUtitiles.showToast("Something went wrong..");
       BaseUtitiles.popMultiple(context, count: 2);
     }
   }
 
   List<SubContractorNmrBillDet>? getNmrBillDet(int id) {
-    getNMRDetList.value=[];
+    getNMRDetList.value = [];
     int i = 0;
     NmritemList.forEach((element) {
       var list = new SubContractorNmrBillDet(
-        id: saveButton.value == RequestConstant.SUBMIT?0: reqDetIdNmrDet[i],
+        id: saveButton.value == RequestConstant.SUBMIT ? 0 : reqDetIdNmrDet[i],
         subContractorNmrBillMasId: id,
         projectId: projectController.selectedProjectId.value,
         siteId: siteController.selectedsiteId.value,
@@ -308,9 +321,9 @@ class NMRWklyController extends GetxController {
   }
 
   List<SubContractorNmrBillAddLessSetup>? getNmrBillAddLess(int id) {
-    getNMRAddLessDetList.value=[];
+    getNMRAddLessDetList.value = [];
     directBillGen_ItemReadList.forEach((element) {
-      if(element.percentValue!>0) {
+      if (element.percentValue! > 0) {
         var list = SubContractorNmrBillAddLessSetup(
             id: element.reqDetId,
             subContractorNmrBillMasId: id,
@@ -326,7 +339,6 @@ class NMRWklyController extends GetxController {
 
 
   Future<bool> deduction_paymentCalculation() async {
-
     double advLimit = double.tryParse(tobededadv.text) ?? 0;
     double advDed = double.tryParse(Advded.text) ?? 0;
 
@@ -383,11 +395,10 @@ class NMRWklyController extends GetxController {
 
     return true;
   }
+
   // ADD THIS
-  bool calculateAndUpdate(
-      int addLessId,
-      double percent,
-      ) {
+  bool calculateAndUpdate(int addLessId,
+      double percent,) {
     final item = directBillGen_ItemReadList.firstWhereOrNull(
           (e) => e.addLessId == addLessId,
     );
@@ -456,24 +467,20 @@ class NMRWklyController extends GetxController {
     required double adv,
     required double round,
   }) {
-
     //-----------------------------
     // STEP 1
     // Calculate every row amount
     //-----------------------------
 
     for (var item in directBillGen_ItemReadList) {
-
       final name = (item.addLessName ?? "").trim().toUpperCase();
       final percent = item.percentValue ?? 0;
 
       switch (name) {
-
       // Bill Amount Base
         case "SGST":
         case "CGST":
         case "IGST":
-
           double amt = bill * percent / 100;
 
           item.amount =
@@ -495,9 +502,7 @@ class NMRWklyController extends GetxController {
     double igst = 0;
 
     for (var item in directBillGen_ItemReadList) {
-
       switch ((item.addLessName ?? "").trim().toUpperCase()) {
-
         case "SGST":
           sgst = item.amount ?? 0;
           break;
@@ -534,14 +539,11 @@ class NMRWklyController extends GetxController {
     //-----------------------------
 
     for (var item in directBillGen_ItemReadList) {
-
       final name = (item.addLessName ?? "").trim().toUpperCase();
       final percent = item.percentValue ?? 0;
 
       switch (name) {
-
         case "RETENTION":
-
           double amt = netBill * percent / 100;
 
           item.amount =
@@ -550,7 +552,6 @@ class NMRWklyController extends GetxController {
           break;
 
         case "TDS":
-
           double amt = netBill * percent / 100;
 
           item.amount =
@@ -559,7 +560,6 @@ class NMRWklyController extends GetxController {
           break;
 
         case "GST HOLD":
-
           double amt = netBill * percent / 100;
 
           item.amount =
@@ -578,9 +578,7 @@ class NMRWklyController extends GetxController {
     double gstHold = 0;
 
     for (var item in directBillGen_ItemReadList) {
-
       switch ((item.addLessName ?? "").trim().toUpperCase()) {
-
         case "RETENTION":
           retention = item.amount ?? 0;
           break;
@@ -625,23 +623,27 @@ class NMRWklyController extends GetxController {
   }
 
   Future DirectBill_CalculationList({type}) async {
-    billDet_Calculation.value=[];
-    final value = await DirectBillGenerateProvider.getBillDirectCalculation_List(
-      pId:projectController.selectedProjectId.value,
-      siteId:siteController.selectedsiteId.value,
-      subId:subcontractorController.selectedSubcontId.value,
-      wrkOrdId:subcontractorController.selectedWorkOrderId.value,
+    billDet_Calculation.value = [];
+    final value = await DirectBillGenerateProvider
+        .getBillDirectCalculation_List(
+      pId: projectController.selectedProjectId.value,
+      siteId: siteController.selectedsiteId.value,
+      subId: subcontractorController.selectedSubcontId.value,
+      wrkOrdId: subcontractorController.selectedWorkOrderId.value,
       type: type,
     );
     if (value != null) {
-      if(value.success==true){
-        if(value.result!.isNotEmpty){
+      if (value.success == true) {
+        if (value.result!.isNotEmpty) {
           billDet_Calculation.value = value.result!;
           await DirectBillCal_itemlistTable_Delete();
           await directBillCalculationSave();
           await getDirectBillCalDatas();
-          if(saveButton.value == RequestConstant.RESUBMIT || saveButton.value == RequestConstant.VERIFY || saveButton.value == RequestConstant.APPROVAL) {
-            await preloadEditAddLessData(EditListSaveDatas[0].subContractorNmrBillAddLessSetupS);
+          if (saveButton.value == RequestConstant.RESUBMIT ||
+              saveButton.value == RequestConstant.VERIFY ||
+              saveButton.value == RequestConstant.APPROVAL) {
+            await preloadEditAddLessData(
+                EditListSaveDatas[0].subContractorNmrBillAddLessSetupS);
           }
         }
         // else {
@@ -672,7 +674,6 @@ class NMRWklyController extends GetxController {
       adv: double.tryParse(Advded.text) ?? 0,
       round: round,
     );
-
   }
 
   // ADD THIS
@@ -681,7 +682,6 @@ class NMRWklyController extends GetxController {
   }
 
   double getTotalAddLess() {
-
     double total = 0;
 
     for (final item in directBillGen_ItemReadList) {
@@ -727,37 +727,39 @@ class NMRWklyController extends GetxController {
 
 
   Future getDirectBillCalDatas() async {
-    var datas = await directBillGen_ItemlistService.DirectBillGST_ItemlistTable_readAll();
+    var datas = await directBillGen_ItemlistService
+        .DirectBillGST_ItemlistTable_readAll();
     directBillGen_ItemReadList.value = <DirectBillGSTCalTable>[];
     directBillGen_ItemReadList.clear();
     datas.forEach((value) {
       directBillTable = DirectBillGSTCalTable();
-      directBillTable.reqDetId=value['reqDetId'];
-      directBillTable.addLessId=value['addLessId'];
-      directBillTable.percentValue=value['percentValue'];
-      directBillTable.amount=value['amount'];
-      directBillTable.addLessName=value['addLessName'];
-      directBillTable.addLessType=value['addLessType'];
+      directBillTable.reqDetId = value['reqDetId'];
+      directBillTable.addLessId = value['addLessId'];
+      directBillTable.percentValue = value['percentValue'];
+      directBillTable.amount = value['amount'];
+      directBillTable.addLessName = value['addLessName'];
+      directBillTable.addLessType = value['addLessType'];
       directBillGen_ItemReadList.add(directBillTable);
     });
     initPercentControllers();
   }
 
   updateDirectBillCalDatas() async {
-    int i=0;
+    int i = 0;
     updateBillGen_ItemReadList.clear();
     directBillGen_ItemReadList.forEach((element) {
       directBillTable = DirectBillGSTCalTable();
-      directBillTable.reqDetId=element.reqDetId;
-      directBillTable.addLessId=element.addLessId;
-      directBillTable.percentValue=element.percentValue;
-      directBillTable.amount=element.amount;
-      directBillTable.addLessName=element.addLessName;
-      directBillTable.addLessType=element.addLessType;
+      directBillTable.reqDetId = element.reqDetId;
+      directBillTable.addLessId = element.addLessId;
+      directBillTable.percentValue = element.percentValue;
+      directBillTable.amount = element.amount;
+      directBillTable.addLessName = element.addLessName;
+      directBillTable.addLessType = element.addLessType;
       updateBillGen_ItemReadList.add(directBillTable);
       i++;
     });
-    await directBillGen_ItemlistService.DirectBillGST_ItemlistTable_Update(updateBillGen_ItemReadList);
+    await directBillGen_ItemlistService.DirectBillGST_ItemlistTable_Update(
+        updateBillGen_ItemReadList);
   }
 
   DirectBillCal_itemlistTable_Delete() async {
@@ -765,17 +767,14 @@ class NMRWklyController extends GetxController {
   }
 
   Future<void> preloadEditAddLessData(List<dynamic> editAddLessList) async {
-
     await getDirectBillCalDatas();
 
     for (var editItem in editAddLessList) {
-
       int index = directBillGen_ItemReadList.indexWhere(
             (e) => e.addLessId == editItem.addLessId,
       );
 
       if (index != -1) {
-
         directBillGen_ItemReadList[index].reqDetId = editItem.id;
 
         directBillGen_ItemReadList[index].percentValue =
@@ -809,41 +808,44 @@ class NMRWklyController extends GetxController {
   }
 
 
-  Future NmrEntryList_EditApi(int workid,String MenuName, BuildContext context,from, bool checkSts) async {
-    EditListSaveDatas.value=[];
-    NmritemList.value=[];
+  Future NmrEntryList_EditApi(int workid, String MenuName, BuildContext context,
+      from, bool checkSts) async {
+    EditListSaveDatas.value = [];
+    NmritemList.value = [];
     await ClickUtils.run(() async {
-    var response = await NMRWklyprovider.nmr_entryList_editAPI(workid,checkSts);
-    if (response != null) {
-      if (response.success == true) {
-          EditListSaveDatas.value=[response.result!];
-          if(EditListSaveDatas.isNotEmpty) {
+      var response = await NMRWklyprovider.nmr_entryList_editAPI(
+          workid, checkSts);
+      if (response != null) {
+        if (response.success == true) {
+          EditListSaveDatas.value = [response.result!];
+          if (EditListSaveDatas.isNotEmpty) {
             setTextEditListControllersValue();
-            if(from=="Verify") {
+            if (from == "Verify") {
               saveButton.value = RequestConstant.VERIFY;
             }
-            else if(from=="Approve"){
+            else if (from == "Approve") {
               saveButton.value = RequestConstant.APPROVAL;
             }
-            else{
+            else {
               saveButton.value = RequestConstant.RESUBMIT;
             }
             await Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                  builder: (context) => Subcont_Nmr_EntryScreen_Site(heading: MenuName,)),
+                  builder: (context) =>
+                      Subcont_Nmr_EntryScreen_Site(heading: MenuName,)),
             );
           }
-        else {
-          BaseUtitiles.showToast("No Data Found");
+          else {
+            BaseUtitiles.showToast("No Data Found");
+          }
+        } else {
+          BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
         }
-      }  else {
-        BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
       }
-    }
-    else {
-      BaseUtitiles.showToast("Something Went Wrong...");
-    }
+      else {
+        BaseUtitiles.showToast("Something Went Wrong...");
+      }
     });
   }
 
@@ -851,100 +853,113 @@ class NMRWklyController extends GetxController {
     return NMRWklyprovider.nmr_entryList_deleteAPI(WorkId);
   }
 
-  Future DeleteAlert(BuildContext context,int index) async {
+  Future DeleteAlert(BuildContext context, int index) async {
     return await showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Alert!'),
-        content: Text('Do you want to Delete?'),
-        actions:[
-          Container(
-            margin: EdgeInsets.only(left: 20,right: 20),
-            child: IntrinsicHeight(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: TextButton(onPressed: (){
-                      Navigator.pop(context);
-                    }, child: Text("Cancel", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: RequestConstant.Lable_Font_SIZE))),
+      builder: (context) =>
+          AlertDialog(
+            title: Text('Alert!'),
+            content: Text('Do you want to Delete?'),
+            actions: [
+              Container(
+                margin: EdgeInsets.only(left: 20, right: 20),
+                child: IntrinsicHeight(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: TextButton(onPressed: () {
+                          Navigator.pop(context);
+                        }, child: Text("Cancel", style: TextStyle(color: Colors
+                            .grey,
+                            fontWeight: FontWeight.bold,
+                            fontSize: RequestConstant.Lable_Font_SIZE))),
+                      ),
+                      VerticalDivider(
+                        color: Colors.grey.shade400,
+                        //color of divider
+                        width: 5,
+                        //width space of divider
+                        thickness: 2,
+                        //thickness of divier line
+                        indent: 15,
+                        //Spacing at the top of divider.
+                        endIndent: 15, //Spacing at the bottom of divider.
+                      ),
+                      Expanded(
+                        child: TextButton(
+                            onPressed: () async {
+                              bool result = await Nmr_EntryList_DeleteApi(
+                                  NmrEtyList[index].id);
+                              if (result) {
+                                NmrEtyList.removeAt(index);
+                                Navigator.of(context).pop();
+                              }
+                              else {
+                                Navigator.of(context).pop();
+                              }
+                            },
+                            child: Text("Delete", style: TextStyle(color: Colors
+                                .red,
+                                fontWeight: FontWeight.bold,
+                                fontSize: RequestConstant.Lable_Font_SIZE))),
+                      )
+                    ],
                   ),
-                  VerticalDivider(
-                    color: Colors.grey.shade400,  //color of divider
-                    width: 5, //width space of divider
-                    thickness: 2, //thickness of divier line
-                    indent: 15, //Spacing at the top of divider.
-                    endIndent: 15, //Spacing at the bottom of divider.
-                  ),
-                  Expanded(
-                    child: TextButton(
-                        onPressed: () async {
-                          bool result = await Nmr_EntryList_DeleteApi(NmrEtyList[index].id);
-                          if (result) {
-                            NmrEtyList.removeAt(index);
-                            Navigator.of(context).pop();
-                          }
-                          else{
-                            Navigator.of(context).pop();
-                          }
-                        },
-                        child: Text("Delete", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: RequestConstant.Lable_Font_SIZE))),
-                  )
-                ],
+                ),
               ),
-            ),
+            ],
           ),
-        ],
-      ),
     );
   }
-
-  Future getNmrcheckstatus(int pid,String subId,int sid,String fadte,String tdate,BuildContext context) async {
-    NmrcheckStatusList.value=[];
-    var response = await NMRWklyprovider.getNmrcheckedapproved(pid,subId,sid,fadte,tdate);
-    if (response != null) {
-      if (response.success == true) {
-        if(response.result!.isNotEmpty) {
-          NmrcheckStatusList.value = response.result!;
-          return showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return ApprovedAlertPopup(list:NmrcheckStatusList.value);
-              });
-        }
-        else {
-          BaseUtitiles.showToast("No Data Found");
-        }
-      }  else {
-        BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
-      }
-    } else {
-      BaseUtitiles.showToast("Something Went Wrong...");
-    }
-  }
-
-  Future getNmrcheckstatusCount(int pid,String subId,int sid,String fadte,String tdate) async {
-    NmrcheckCountList.value=[];
-    var response = await NMRWklyprovider.getNmrcheckedapprovedCount(pid,subId,sid,fadte,tdate);
-    if (response != null) {
-      if (response.success == true) {
-        if(response.result!.isNotEmpty) {
-          if(response.result![0].reccount != response.result![0].appCount){
-            NmritemList.value=[];
-          }
-          else{
-          }
-          await submit_getNmrItemList_Site();
-        }
-        else {
-          BaseUtitiles.showToast("No Data Found");
-        }
-      }  else {
-        BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
-      }
-    } else {
-      BaseUtitiles.showToast("Something Went Wrong...");
-    }
-  }
 }
+
+// Future getNmrcheckstatus(int pid,String subId,int sid,String fadte,String tdate,BuildContext context) async {
+//   NmrcheckStatusList.value=[];
+//   var response = await NMRWklyprovider.getNmrcheckedapproved(pid,subId,sid,fadte,tdate);
+//   if (response != null) {
+//     if (response.success == true) {
+//       if(response.result!.isNotEmpty) {
+//         NmrcheckStatusList.value = response.result!;
+//         return showDialog(
+//             context: context,
+//             builder: (BuildContext context) {
+//               return ApprovedAlertPopup(list:NmrcheckStatusList.value);
+//             });
+//       }
+//       else {
+//         BaseUtitiles.showToast("No Data Found");
+//       }
+//     }  else {
+//       BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
+//     }
+//   } else {
+//     BaseUtitiles.showToast("Something Went Wrong...");
+//   }
+// }
+
+// Future getNmrcheckstatusCount(int pid,String subId,int sid,String fadte,String tdate) async {
+//   NmrcheckCountList.value=[];
+//   var response = await NMRWklyprovider.getNmrcheckedapprovedCount(pid,subId,sid,fadte,tdate);
+//   if (response != null) {
+//     if (response.success == true) {
+//       if(response.result!.isNotEmpty) {
+//         if(response.result![0].reccount != response.result![0].appCount){
+//           NmritemList.value=[];
+//         }
+//         else{
+//         }
+//         await submit_getNmrItemList_Site();
+//       }
+//       // else {
+//       //   BaseUtitiles.showToast("No Data Found");
+//       // }
+//     }
+//     // else {
+//     //   BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
+//     // }
+//   } else {
+//     BaseUtitiles.showToast("Something Went Wrong...");
+//   }
+// }}
 

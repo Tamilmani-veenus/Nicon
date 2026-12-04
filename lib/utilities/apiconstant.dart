@@ -8,7 +8,7 @@ class ApiConfig {
 
   static const String LIVE_ENDPOINT_2 = "http://122.173.84.247:8080/";
 
-  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "ERPNEW/";
+  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "Vishaalapi/";
 
   static String APIURL = "";
   static String WebURL = "";
@@ -20,7 +20,7 @@ class ApiConfig {
 
     if (liveEndpoint != null) {
 
-      APIURL = "${liveEndpoint}ERPNEW/";
+      APIURL = "${liveEndpoint}Vishaalapi/";
       WebURL = "${liveEndpoint}Nicon/";
 
     } else {
@@ -93,6 +93,7 @@ class AppClient {
   static bool get isNicon => packageName == "com.veenus.nicon";
   static bool get isKc => packageName == "com.veenus.karthickcont";
   static bool get isNeoHeights => packageName == "com.veenus.neoheightserp";
+  static bool get isRishi => packageName == "com.veenus.rishi";
 
 
 }
@@ -192,6 +193,7 @@ class ApiConstant {
   static String get EDIT_SUBCONT_ENTRYLIST_API => BASE_URL_CORE + "api/SubContLabourAttendance/GetSubContLabAttById";
   static String get GETSUBCONT_NMR_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetAllNMRBill";
   static String get GETSUBCONT_NMR_ITEM_LIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetSubContNMRPaymentGeneration";
+  static String get GETCOMPANY_NMR_ITEM_LIST => BASE_URL_CORE + "api/SubContractorNMRBill/GetSubcontractorCompanyNMRSubmitLoad";
   static String get GETSUBCONT_NMR_CHECKSTATUS => BASE_URL_CORE + "api/SubContractorNMRBill/GetDetailsNmrBill";
   static String get GETSUBCONT_NMR_COUNT_CHECKSTATUS => BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRBillCount";
   static String get EDIT_NMR_DEDUCTION => BASE_URL_CORE + "api/SubContractorNMRBill/GetNMRBillById";
