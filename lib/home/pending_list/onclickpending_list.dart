@@ -21620,7 +21620,7 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                                             margin: EdgeInsets.only(right: 10),
                                             child: Text(
                                               pendingListController.mainlist
-                                                  .value[index].reqOrdNo ?? pendingListController.mainlist
+                                                  .value[index].reqOrdNo.trim() ?? pendingListController.mainlist
                                                   .value[index].workNo ?? pendingListController.mainlist
                                                   .value[index].entryNo,
                                               style: TextStyle(
