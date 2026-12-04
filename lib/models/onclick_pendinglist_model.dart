@@ -243,6 +243,7 @@ class OnClickListResult {
   String? HalfDaySession;
   String? transNo;
   String? transdate;
+  int? paidLeave;
 
   OnClickListResult({
     this.id,
@@ -452,6 +453,7 @@ class OnClickListResult {
     this.isHalfDay,
     this.transNo,
     this.transdate,
+    this.paidLeave
   });
 
   factory OnClickListResult.fromJson(Map<String, dynamic> json) => OnClickListResult(
@@ -661,6 +663,7 @@ class OnClickListResult {
     HalfDaySession: json["HalfDaySession"],
     transNo: json["Transfer_No"],
     transdate: json["Transdate"],
+      paidLeave: json["Paidleave"]
   );
 
   Map<String, dynamic> toJson() => {
@@ -869,5 +872,6 @@ class OnClickListResult {
     "HalfDaySession": HalfDaySession,
     "Transfer_No": transNo,
     "Transdate": transdate,
+    "Paidleave": paidLeave
   };
 }
