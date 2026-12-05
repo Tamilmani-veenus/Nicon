@@ -19,7 +19,8 @@ import '../pdf_generate/pdf_model/pdfmodel.dart';
 
 class AttendanceReport extends StatefulWidget {
   final String heading;
-  const AttendanceReport({Key? key,required this.heading}) : super(key: key);
+  final String checkHeading;
+  const AttendanceReport({Key? key,required this.heading,required this.checkHeading}) : super(key: key);
 
   @override
   State<AttendanceReport> createState() => _AttendanceReportState();
@@ -61,7 +62,7 @@ class _AttendanceReportState extends State<AttendanceReport> {
       subcontractorController.selectedSubcontId.value = 0;
 
       attendanceController.workTypeController.text = "--SELECT--";
-      attendanceController.wrktype.value = "0";
+      attendanceController.wrktype.value = "";
       attendanceController.attendanceDatas.value = [];
     });
     super.initState();
@@ -91,7 +92,7 @@ class _AttendanceReportState extends State<AttendanceReport> {
                         child: Text(
                           widget.heading,
                           style: TextStyle(
-                            fontSize: RequestConstant.Heading_Font_SIZE,
+                            fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -388,7 +389,7 @@ class _AttendanceReportState extends State<AttendanceReport> {
                             if (_formKey.currentState!.validate()) {
                               attendanceController.attendanceDatas.value = [];
                               await attendanceController
-                                  .getAttendance_rptList(attendanceController.wrktype.value);
+                                  .getAttendance_rptList(attendanceController.wrktype.value,widget.checkHeading);
                             }
                           },
                         ),
@@ -434,7 +435,7 @@ class _AttendanceReportState extends State<AttendanceReport> {
                                   reportsController.selectedSubcontId.value,
                                   attendanceController.wrktype.value,
                                   attendanceController.FromdateController.text,
-                                  attendanceController.TodateController.text);
+                                  attendanceController.TodateController.text, widget.checkHeading);
                             } else {}
                           },
                         ),
@@ -447,7 +448,7 @@ class _AttendanceReportState extends State<AttendanceReport> {
                   height: BaseUtitiles.getheightofPercentage(context, 2),
                 ),
 
-                AppClient.isRishi?ListDetailsRishi():ListDetails(),
+                ListDetails(),
               ],
             ),
           ),
@@ -456,8 +457,11 @@ class _AttendanceReportState extends State<AttendanceReport> {
     );
   }
 
-  download(int pId, int sId, int SubId, String wid, fdate, String todate) {
+  download(int pId, int sId, int SubId, String wid, fdate, String todate,type) {
+    widget.checkHeading=="Company Attendance Report"?  launch("${ApiConfig.WebURL}mobile-sub-contractor-labour-wise-wkly-report?fromDate=$fdate&toDate=$todate&projectId=$pId&siteId=$sId&subcontractorId=$SubId&workType=$wid&access_token=${loginController.user.value.accessToken}"):
     launch("${ApiConfig.WebURL}mobile-nmr-weekly-report?fromDate=$fdate&toDate=$todate&projectId=$pId&siteId=$sId&labourId=$SubId&workType=$wid&access_token=${loginController.user.value.accessToken}");
+
+    widget.checkHeading=="Company Attendance Report"? print("${ApiConfig.WebURL}mobile-sub-contractor-labour-wise-wkly-report?fromDate=$fdate&toDate=$todate&projectId=$pId&siteId=$sId&subcontractorId=$SubId&workType=$wid&access_token=${loginController.user.value.accessToken}"):
     print("${ApiConfig.WebURL}mobile-nmr-weekly-report?fromDate=$fdate&toDate=$todate&projectId=$pId&siteId=$sId&labourId=$SubId&workType=$wid&access_token=${loginController.user.value.accessToken}");
   }
 
@@ -499,9 +503,175 @@ class _AttendanceReportState extends State<AttendanceReport> {
                                   .attendanceDatas.value[index].attenId,
                               attendanceController
                                   .attendanceDatas.value[index].attenNo,
-                              context);
+                              context , widget.checkHeading);
                         },
-                        child: Container(
+                        child: widget.checkHeading=="Company Attendance Report" ? Container(
+                          margin: EdgeInsets.only(
+                              left: 3, right: 3, top: 5, bottom: 5),
+                          child: Card(
+                            color: Colors.white,
+                            child: Container(
+                              margin: EdgeInsets.only(
+                                  left: 10, right: 3, top: 5, bottom: 5),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                MainAxisAlignment.spaceEvenly,
+                                children: <Widget>[
+                                  Container(
+                                    margin: EdgeInsets.only(right: 10),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                      children: <Widget>[
+                                        Row(
+                                          children: [
+                                            ConstIcons.list_date,
+                                            Text(
+                                              (attendanceController
+                                                  .attendanceDatas
+                                                  .value[index]
+                                                  .attenDate
+                                                  .toString()),
+                                              style: TextStyle(
+                                                  color: Theme.of(context)
+                                                      .primaryColor,
+                                                  fontWeight: FontWeight.bold),
+                                            ),
+                                          ],
+                                        ),
+                                        Text(
+                                          attendanceController.attendanceDatas
+                                              .value[index].attenNo
+                                              .toString(),
+                                          style: TextStyle(
+                                              color: Theme.of(context)
+                                                  .primaryColor,
+                                              fontWeight: FontWeight.bold),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
+                                  SizedBox(
+                                    height: 5,
+                                  ),
+
+                                  Row(
+                                    children: <Widget>[
+                                      Expanded(
+                                          flex: 2,
+                                          child: Text("Project",
+                                              style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight:
+                                                  FontWeight.bold))),
+                                      Expanded(
+                                        flex: 3,
+                                        child: Text(
+                                            attendanceController.attendanceDatas
+                                                .value[index].projectName
+                                                .toString(),
+                                            style:
+                                            TextStyle(color: Colors.black)),
+                                      ),
+                                    ],
+                                  ),
+
+                                  SizedBox(
+                                    height: 3,
+                                  ),
+
+                                  Row(
+                                    children: <Widget>[
+                                      Expanded(
+                                          flex: 2,
+                                          child: Text("Site",
+                                              style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight:
+                                                  FontWeight.bold))),
+                                      Expanded(
+                                        flex: 3,
+                                        child: Text(
+                                          attendanceController.attendanceDatas
+                                              .value[index].SiteName
+                                              .toString(),
+                                          style: TextStyle(color: Colors.black),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(
+                                    height: 3,
+                                  ),
+
+                                  Row(
+                                    children: <Widget>[
+                                      Expanded(
+                                          flex: 2,
+                                          child: Text("SubContractor",
+                                              style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight:
+                                                  FontWeight.bold))),
+                                      Expanded(
+                                        flex: 3,
+                                        child: Text(
+                                          attendanceController.attendanceDatas
+                                              .value[index].subContName
+                                              .toString(),
+                                          style: TextStyle(color: Colors.black),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+
+
+                                  SizedBox(
+                                    height: 3,
+                                  ),
+
+                                  Row(
+                                    children: <Widget>[
+                                      Expanded(
+                                          flex: 2,
+                                          child: Text("WorkType",
+                                              style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight:
+                                                  FontWeight.bold))),
+                                      Expanded(
+                                        flex: 3,
+                                        child: Text(
+                                          attendanceController.attendanceDatas
+                                              .value[index].WorkType ==
+                                              'NMR'
+                                              ? 'NMR'
+                                              : attendanceController
+                                              .attendanceDatas
+                                              .value[index]
+                                              .WorkType ==
+                                              'RATE'
+                                              ? 'RATE'
+                                              : attendanceController
+                                              .attendanceDatas
+                                              .value[index]
+                                              .WorkType,
+                                          style: TextStyle(color: Colors.black),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+
+                                  SizedBox(
+                                    height: 3,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ):Container(
                           margin: EdgeInsets.only(
                               left: 3, right: 3, top: 5, bottom: 5),
                           child: Card(
@@ -703,209 +873,6 @@ class _AttendanceReportState extends State<AttendanceReport> {
                                         child: Text(
                                           attendanceController.attendanceDatas
                                               .value[index].ShiftName,
-                                          style: TextStyle(color: Colors.black),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-
-                                  SizedBox(
-                                    height: 3,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget ListDetailsRishi() {
-    return Container(
-      height: BaseUtitiles.getheightofPercentage(context, 36),
-      child: Column(
-        children: [
-          Expanded(
-            child: Container(
-              height: BaseUtitiles.getheightofPercentage(context, 48),
-              width: BaseUtitiles.getWidthtofPercentage(context, 100),
-              child: Obx(
-                    () => ListView.builder(
-                    shrinkWrap: true,
-                    physics: ScrollPhysics(),
-                    padding: EdgeInsets.zero,
-                    itemCount:
-                    attendanceController.attendanceDatas.value.length,
-                    itemBuilder: (context, index) {
-                      return InkWell(
-                        onTap: () {
-                          attendanceController.OnItemsSelected(
-                              attendanceController
-                                  .attendanceDatas.value[index].attenId,
-                              attendanceController
-                                  .attendanceDatas.value[index].attenNo,
-                              context);
-                        },
-                        child: Container(
-                          margin: EdgeInsets.only(
-                              left: 3, right: 3, top: 5, bottom: 5),
-                          child: Card(
-                            color: Colors.white,
-                            child: Container(
-                              margin: EdgeInsets.only(
-                                  left: 10, right: 3, top: 5, bottom: 5),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisAlignment:
-                                MainAxisAlignment.spaceEvenly,
-                                children: <Widget>[
-                                  Container(
-                                    margin: EdgeInsets.only(right: 10),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                      children: <Widget>[
-                                        Row(
-                                          children: [
-                                            ConstIcons.list_date,
-                                            Text(
-                                              (attendanceController
-                                                  .attendanceDatas
-                                                  .value[index]
-                                                  .attenDate
-                                                  .toString()),
-                                              style: TextStyle(
-                                                  color: Theme.of(context)
-                                                      .primaryColor,
-                                                  fontWeight: FontWeight.bold),
-                                            ),
-                                          ],
-                                        ),
-                                        Text(
-                                          attendanceController.attendanceDatas
-                                              .value[index].attenNo
-                                              .toString(),
-                                          style: TextStyle(
-                                              color: Theme.of(context)
-                                                  .primaryColor,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-
-                                  SizedBox(
-                                    height: 5,
-                                  ),
-
-                                  Row(
-                                    children: <Widget>[
-                                      Expanded(
-                                          flex: 2,
-                                          child: Text("Project",
-                                              style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontWeight:
-                                                  FontWeight.bold))),
-                                      Expanded(
-                                        flex: 3,
-                                        child: Text(
-                                            attendanceController.attendanceDatas
-                                                .value[index].projectName
-                                                .toString(),
-                                            style:
-                                            TextStyle(color: Colors.black)),
-                                      ),
-                                    ],
-                                  ),
-
-                                  SizedBox(
-                                    height: 3,
-                                  ),
-
-                                  Row(
-                                    children: <Widget>[
-                                      Expanded(
-                                          flex: 2,
-                                          child: Text("Site",
-                                              style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontWeight:
-                                                  FontWeight.bold))),
-                                      Expanded(
-                                        flex: 3,
-                                        child: Text(
-                                          attendanceController.attendanceDatas
-                                              .value[index].SiteName
-                                              .toString(),
-                                          style: TextStyle(color: Colors.black),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(
-                                    height: 3,
-                                  ),
-
-                                  Row(
-                                    children: <Widget>[
-                                      Expanded(
-                                          flex: 2,
-                                          child: Text("SubContractor",
-                                              style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontWeight:
-                                                  FontWeight.bold))),
-                                      Expanded(
-                                        flex: 3,
-                                        child: Text(
-                                          attendanceController.attendanceDatas
-                                              .value[index].subContName
-                                              .toString(),
-                                          style: TextStyle(color: Colors.black),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-
-
-                                  SizedBox(
-                                    height: 3,
-                                  ),
-
-                                  Row(
-                                    children: <Widget>[
-                                      Expanded(
-                                          flex: 2,
-                                          child: Text("WorkType",
-                                              style: TextStyle(
-                                                  color: Colors.black,
-                                                  fontWeight:
-                                                  FontWeight.bold))),
-                                      Expanded(
-                                        flex: 3,
-                                        child: Text(
-                                          attendanceController.attendanceDatas
-                                              .value[index].WorkType ==
-                                              'NMR'
-                                              ? 'NMR'
-                                              : attendanceController
-                                              .attendanceDatas
-                                              .value[index]
-                                              .WorkType ==
-                                              'RATE'
-                                              ? 'RATE'
-                                              : attendanceController
-                                              .attendanceDatas
-                                              .value[index]
-                                              .WorkType,
                                           style: TextStyle(color: Colors.black),
                                         ),
                                       ),
