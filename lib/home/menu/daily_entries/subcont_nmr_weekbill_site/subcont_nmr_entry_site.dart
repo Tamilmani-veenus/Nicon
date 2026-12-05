@@ -498,18 +498,20 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                                   if(projectController.selectedProjectId.value!=0
                                       && siteController.selectedsiteId.value !=0
                                       &&  subcontractorController.selectedSubcontId.value!=0){
-                                    await nmrWklyController.getNmrcheckstatusCount(
-                                        projectController.selectedProjectId.value,
-                                        subcontractorController.selectedSubcontId.value.toString(),
-                                        siteController.selectedsiteId.value,
-                                        nmrWklyController.FromdateController.text,
-                                        nmrWklyController.TodateController.text);
-                                    await nmrWklyController.getNmrcheckstatus(
-                                        projectController.selectedProjectId.value,
-                                        subcontractorController.selectedSubcontId.value.toString(),
-                                        siteController.selectedsiteId.value,
-                                        nmrWklyController.FromdateController.text,
-                                        nmrWklyController.TodateController.text,context);
+                                    // await nmrWklyController.getNmrcheckstatusCount(
+                                    //     projectController.selectedProjectId.value,
+                                    //     subcontractorController.selectedSubcontId.value.toString(),
+                                    //     siteController.selectedsiteId.value,
+                                    //     nmrWklyController.FromdateController.text,
+                                    //     nmrWklyController.TodateController.text);
+                                    // await nmrWklyController.getNmrcheckstatus(
+                                    //     projectController.selectedProjectId.value,
+                                    //     subcontractorController.selectedSubcontId.value.toString(),
+                                    //     siteController.selectedsiteId.value,
+                                    //     nmrWklyController.FromdateController.text,
+                                    //     nmrWklyController.TodateController.text,context);
+                                    await nmrWklyController.submit_getNmrItemList_Site();
+
                                   }
                                 }
                               }
