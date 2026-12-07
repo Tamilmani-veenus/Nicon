@@ -252,13 +252,15 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                             .Company_EntryDate.text,
                         controller: companyNmrAttendanceController
                             .Company_EntryDate,
-                        selectable: loginController.user.value.userType != "S",
+                        selectable: true,
                         initialDate: DateTime.tryParse(
                           companyNmrAttendanceController
                               .Company_EntryDate.text,
                         ) ??
                             DateTime.now(),
-                        firstDate: DateTime(2000),
+                        firstDate: (loginController.user.value.userType == "S"
+                            ? DateTime.now().subtract(const Duration(days: 1))
+                            : DateTime(2000)),
                         lastDate: DateTime.now(),
                         onChanged: (date) {
                           setState(() {
