@@ -603,7 +603,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
                 // Visibility(
                 //   visible: dailyEntriesController.screenCheck == "PendingScreen" ? false : true,
                 //   child:
-                Expanded(
+                if(nmrWklyController.saveButton.value == RequestConstant.SUBMIT)     Expanded(
                   child: InkWell(
                     child: Container(
                       margin: EdgeInsets.only(left: 20, right: 20),
