@@ -45,6 +45,11 @@ class Result {
   double? totalOtAmount;
   double? netAmt;
 
+  double? morOthrs;
+  double? morOtaAmt;
+  double? eveOthrs;
+  double? eveOtaAmt;
+
   Result({
     this.projectName,
     this.projectId,
@@ -57,6 +62,10 @@ class Result {
     this.rate,
     this.totalOtAmount,
     this.netAmt,
+    this.morOthrs,
+    this.morOtaAmt,
+    this.eveOthrs,
+    this.eveOtaAmt,
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
@@ -64,13 +73,18 @@ class Result {
     projectId: json["ProjectId"] ?? json["projectid"],
     siteName: json["SiteName"] ?? json["siteName"],
     siteId: json["SiteId"] ?? json["siteid"],
-    categoryId: json["CategoryId"],
+    categoryId: json["CategoryId"] ?? json["categoryId"],
     categoryName: json["CategoryName"] ?? json["categoryName"],
-    nmrAmount: json["NMRAMT"] ?? json["NMRAmount"],
+    nmrAmount: (json["NMRAMT"] ?? json["NMRAmount"])?.toDouble(),
     totalNos: json["totnos"] ?? json["totalNos"],
-    rate: json["Rate"],
-    totalOtAmount: json["total_otamt"] ?? json['totalOTAmount'],
-    netAmt: json["NetAmt"] ?? json["NetAmount"],
+    rate: json["Rate"] ?? json["rate"],
+    totalOtAmount: (json["total_otamt"] ?? json["totalOTAmount"])?.toDouble(),
+    netAmt: (json["NetAmt"] ?? json["NetAmount"])?.toDouble(),
+
+    morOthrs: (json["MOROTHrs"])?.toDouble(),
+    morOtaAmt: (json["MOROTAmt"])?.toDouble(),
+    eveOthrs: (json["EVEOTHrs"])?.toDouble(),
+    eveOtaAmt: (json["EVEOTAmt"])?.toDouble(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -85,5 +99,10 @@ class Result {
     "Rate": rate,
     "total_otamt": totalOtAmount,
     "NetAmt": netAmt,
+
+    "MOROTHrs": morOthrs,
+    "MOROTAmt": morOtaAmt,
+    "EVEOTHrs": eveOthrs,
+    "EVEOTAmt": eveOtaAmt,
   };
 }
