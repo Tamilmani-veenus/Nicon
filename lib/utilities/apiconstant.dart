@@ -336,6 +336,7 @@ class ApiConstant {
   static String get GET_SUP_BILL_INWARDNO_API => BASE_URL_CORE + "api/MaterialPurOrdBill/GetGRNDd";
   static String get GET_SUP_BILL_INWIMAGE_API => BASE_URL_CORE + "api/MaterialInward/GetInwardImageList";
   static String get GET_SUP_BILL_POIMAGE_API => BASE_URL_CORE + "api/MaterialPurOrdBillDirect/GetPurOrdBillImageList";
+  static String get GETNMRATTENREPORTLIST => BASE_URL_CORE + "api/DLRRepots/CompanyNMRAttendanceMobileReportMas";
 
   static String get GET_PENDING_QUOTE_LIST => BASE_URL_CORE + "api/MaterialQuote/GetPendingQuote";
   static String get GET_VERIFY_QUOTE_LIST => BASE_URL_CORE + "api/MaterialQuote/GetQuoteVerificationPending";
@@ -355,6 +356,7 @@ class ApiConstant {
   static String get GETSITEVOUCHERAPPROLIST => BASE_URL_CORE + "api/SiteVoucher/GetAccountSiteVoucherToBeApproved";
   static String get GETADVREQAPPROLIST => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvanceReqToBeApproved";
   static String get GETSITEPETTY_ADVREQAPPROLIST => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvanceReqSitePettyCashApp";
+  static String get NMRATTENDANCEONITEMSELCT => BASE_URL_CORE + "api/DLRRepots/CompanyNMRAttendanceMobileReportDet";
 
   static String get GETCOMPANYNMRAPPROLIST => BASE_URL_CORE + "api/NMRLabourAttendance/GetApprovalPendingNMRAttendance";
   static String get GETPO_SUPTRADERSAGEN_PENDLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPendingPOBySupplierCategory";
