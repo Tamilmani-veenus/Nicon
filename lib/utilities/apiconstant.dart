@@ -95,7 +95,6 @@ class AppClient {
   static bool get isNeoHeights => packageName == "com.veenus.neoheightserp";
   static bool get isRishi => packageName == "com.veenus.rishi";
 
-
 }
 
 class ApiConstant {

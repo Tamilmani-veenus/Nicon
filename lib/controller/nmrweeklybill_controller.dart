@@ -10,6 +10,7 @@ import '../home/menu/daily_entries/subcont_nmr_weekbill_site/subcont_nmr_entry_s
 import '../models/nmrwklybill_deduction_save_model.dart';
 import '../provider/directbill_generat_provider.dart';
 import '../provider/nmrwkly_provider.dart';
+import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'package:flutter/cupertino.dart';
@@ -46,6 +47,11 @@ class NMRWklyController extends GetxController {
   List<TextEditingController> SitenameController = [];
   List<TextEditingController> CategorynameController = [];
   List<TextEditingController> TotalNosController = [];
+  List<TextEditingController> TotalNosAmtController = [];
+  List<TextEditingController> MOROTHrsController = [];
+  List<TextEditingController> MOROTAmtController = [];
+  List<TextEditingController> EVEOTHrsController = [];
+  List<TextEditingController> EVEOTAmtController = [];
   List<TextEditingController> TotalOTController = [];
   List<TextEditingController> NetAmtController = [];
   List<TextEditingController> TotalAmtController = [];
@@ -168,15 +174,32 @@ class NMRWklyController extends GetxController {
 
   setTextControllersValue() async {
     int i = 0;
+
     NmritemList.value.forEach((element) {
       reqDetIdNmrDet.add(0);
       totalNetBillamount = totalNetBillamount + element.netAmt;
+
       textControllersInitiate();
-      SitenameController[i].text = element.siteName;
-      CategorynameController[i].text = element.categoryName;
+
+      SitenameController[i].text = element.siteName ?? '';
+      CategorynameController[i].text = element.categoryName ?? '';
+
       TotalNosController[i].text = element.totalNos.toString();
+      TotalNosAmtController[i].text =
+          ((double.tryParse(TotalNosController[i].text) ?? 0) *
+              (element.rate ?? 0))
+              .toStringAsFixed(2);
+      TotalAmtController[i].text = element.nmrAmount.toString();
+
+      MOROTHrsController[i].text = element.morOthrs.toString();
+      MOROTAmtController[i].text = element.morOtaAmt.toString();
+
+      EVEOTHrsController[i].text = element.eveOthrs.toString();
+      EVEOTAmtController[i].text = element.eveOtaAmt.toString();
+
       TotalOTController[i].text = element.totalOtAmount.toString();
       NetAmtController[i].text = element.netAmt.toString();
+
       i++;
     });
   }
@@ -184,28 +207,52 @@ class NMRWklyController extends GetxController {
   setTextEditListControllersValue() async {
     reqDetIdNmrDet.value = [];
     int i = 0;
+
     EditListSaveDatas.value.forEach((element) {
       element.subContractorNmrBillDetS.forEach((value) {
         textControllersInitiate();
+
         reqDetIdNmrDet.add(value.id);
-        SitenameController[i].text = value.siteName;
-        CategorynameController[i].text = value.categoryName;
+
+        SitenameController[i].text = value.siteName ?? '';
+        CategorynameController[i].text = value.categoryName ?? '';
+
         TotalNosController[i].text = value.totalNos.toString();
         TotalAmtController[i].text = value.nmrAmount.toString();
+        TotalNosAmtController[i].text =
+            ((double.tryParse(TotalNosController[i].text) ?? 0) *
+                (value.rate ?? 0))
+                .toStringAsFixed(2);
+        MOROTHrsController[i].text = value.morotHrs.toString();
+        MOROTAmtController[i].text = value.morotAmt.toString();
+
+        EVEOTHrsController[i].text = value.eveotHrs.toString();
+        EVEOTAmtController[i].text = value.eveotAmt.toString();
+
         TotalOTController[i].text = value.totalOtAmount.toString();
         NetAmtController[i].text = value.nmrAmount.toString();
+
         i++;
       });
     });
   }
 
   textControllersInitiate() {
-    SitenameController.add(new TextEditingController());
-    CategorynameController.add(new TextEditingController());
-    TotalNosController.add(new TextEditingController());
-    TotalAmtController.add(new TextEditingController());
-    NetAmtController.add(new TextEditingController());
-    TotalOTController.add(new TextEditingController());
+    SitenameController.add(TextEditingController());
+    CategorynameController.add(TextEditingController());
+
+    TotalNosAmtController.add(TextEditingController());
+    TotalNosController.add(TextEditingController());
+    TotalAmtController.add(TextEditingController());
+
+    MOROTHrsController.add(TextEditingController());
+    MOROTAmtController.add(TextEditingController());
+
+    EVEOTHrsController.add(TextEditingController());
+    EVEOTAmtController.add(TextEditingController());
+
+    TotalOTController.add(TextEditingController());
+    NetAmtController.add(TextEditingController());
   }
 
 
@@ -301,25 +348,37 @@ class NMRWklyController extends GetxController {
 
   List<SubContractorNmrBillDet>? getNmrBillDet(int id) {
     getNMRDetList.value = [];
+
     int i = 0;
+
     NmritemList.forEach((element) {
-      var list = new SubContractorNmrBillDet(
-        id: saveButton.value == RequestConstant.SUBMIT ? 0 : reqDetIdNmrDet[i],
+      var list = SubContractorNmrBillDet(
+        id: saveButton.value == RequestConstant.SUBMIT
+            ? 0
+            : reqDetIdNmrDet[i],
         subContractorNmrBillMasId: id,
         projectId: projectController.selectedProjectId.value,
         siteId: siteController.selectedsiteId.value,
         subContractorId: subcontractorController.selectedSubcontId.value,
         categoryId: element.categoryId,
+
         nmrAmount: element.nmrAmount,
         totalNos: element.totalNos,
         totalOtAmount: element.totalOtAmount,
+
+        wages:  element.rate,
+        morotHrs: double.tryParse(MOROTHrsController[i].text) ?? 0,
+        morotAmt: double.tryParse(MOROTAmtController[i].text) ?? 0,
+        eveotHrs: double.tryParse(EVEOTHrsController[i].text) ?? 0,
+        eveotAmt: double.tryParse(EVEOTAmtController[i].text) ?? 0,
       );
+
       getNMRDetList.add(list);
       i++;
     });
+
     return getNMRDetList;
   }
-
   List<SubContractorNmrBillAddLessSetup>? getNmrBillAddLess(int id) {
     getNMRAddLessDetList.value = [];
     directBillGen_ItemReadList.forEach((element) {
