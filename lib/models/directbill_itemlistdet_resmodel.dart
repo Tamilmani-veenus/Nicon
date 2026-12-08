@@ -46,7 +46,7 @@ class Result {
   factory Result.fromJson(Map<String, dynamic> json) => Result(
     itemDesc: json["itemDescription"],
     unit: json["unit"],
-    qty: json["qty"],
+    qty: json["qty"] ?? json["BilledQty"],
     rate: json["rate"],
     amount: json["amount"],
   );
