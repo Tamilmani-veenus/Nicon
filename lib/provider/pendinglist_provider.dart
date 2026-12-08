@@ -148,7 +148,9 @@ class PendingListProvider {
             ApiConstant.GET_POVERIFICATION_PENDINGLIST);
       } else if (formName == "PO APPROVAL") {
         response = await ApiManager.getAPICall(ApiConstant.GET_POAPPROVAL_PENDINGLIST);
-      } else if (formName == "INWARD PENDING") {
+      } else if (formName == "PO QTY AMENDMENT APPROVAL") {
+        response = await ApiManager.getAPICall(ApiConstant.GET_POQTYAMD_PENDINGLIST);
+      }else if (formName == "INWARD PENDING") {
         response = await ApiManager.getAPICall(ApiConstant.GET_INWARD_PENDINGLIST);
       } else if (formName == "INWARD PENDING - WO") {
         response = await ApiManager.getAPICall(ApiConstant.GET_INWARDWO_PENDINGLIST);
@@ -403,10 +405,10 @@ class PendingListProvider {
     }
   }
 
-  static Future<bool> PO_Approval_deleteAPI(int reqId) async {
+  static Future<bool> PO_Approval_deleteAPI(int reqId,String type) async {
     try {
       final response = await ApiManager.deleteAPICall(
-          "${ApiConstant.PO_APPROVE_DELETE}?id=$reqId");
+          "${type == "PO QtyAmd" ? ApiConstant.PO_QTYAMD_DELETE : ApiConstant.PO_APPROVE_DELETE}?id=$reqId");
 
       final Map<String, dynamic> decoded = jsonDecode(response);
 
