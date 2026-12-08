@@ -431,12 +431,12 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
             child: Column(
               children: <Widget>[
                 Container(
-                  margin: const EdgeInsets.only(top: 5, left: 5, right: 5),
+                  margin: const EdgeInsets.only(top: 0, left: 0, right: 5),
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).primaryColor.withOpacity(0.05),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+                  // decoration: BoxDecoration(
+                  //   color: Theme.of(context).primaryColor.withOpacity(0.05),
+                  //   borderRadius: BorderRadius.circular(8),
+                  // ),
                   child: Row(
                     children: [
                       Expanded(
@@ -447,7 +447,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                           style: TextStyle(
                             color: Theme.of(context).primaryColor,
                             fontWeight: FontWeight.w600,
-                            fontSize: 13,
+                            fontSize: 14,
                           ),
                         ),
                       ),
@@ -548,7 +548,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                   ),
                 ),
                 Container(
-                  margin: const EdgeInsets.only(top: 10, left: 10, right: 10, bottom: 12),
+                  margin: const EdgeInsets.only(top: 0, left: 10, right: 10, bottom: 12),
                   child: Row(
                     children: <Widget>[
                       const Expanded(
