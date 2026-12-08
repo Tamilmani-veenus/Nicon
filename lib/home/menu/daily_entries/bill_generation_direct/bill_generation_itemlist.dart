@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../../../../constants/ui_constant/icons_const.dart';
 import '../../../../controller/billgenerationdirect_controller.dart';
+import '../../../../controller/subcontcontroller.dart';
 import '../../../../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -21,6 +22,8 @@ class Bill_Generation_Itemlist extends StatefulWidget {
 class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
   BillGenerationDirectController billGenerationDirectController =
       Get.put(BillGenerationDirectController());
+  SubcontractorController subcontractorController =
+  Get.put(SubcontractorController());
 
   @override
   void initState() {
@@ -82,10 +85,10 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                       child: TextFormField(
                         controller: billGenerationDirectController.itemDescController,
                         cursorColor: Colors.black,
-                        // enabled: billGenerationDirectController
-                        //     .ItemGetTableListdata.value.isEmpty,
+                        readOnly: subcontractorController.selectedWorkOrderId.value!=0,
                         style: const TextStyle(color: Colors.black),
                         decoration: const InputDecoration(
+                          floatingLabelBehavior: FloatingLabelBehavior.never,
                           contentPadding: EdgeInsets.zero,
                           border: InputBorder.none,
                           labelText: "Description",
