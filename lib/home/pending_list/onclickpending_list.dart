@@ -33,6 +33,7 @@ import '../../controller/mrn_finalapproval_controller.dart';
 import '../../controller/mrn_preapproval_controller.dart';
 import '../../controller/mrn_request_indent_controller.dart';
 import '../../controller/mrnrequest_preIndent_controller.dart';
+import '../../controller/poQtyAmdController.dart';
 import '../../controller/preapproval_controller.dart';
 import '../../controller/repairWorkOrder_controller.dart';
 import '../../controller/reports_controller.dart';
@@ -9131,6 +9132,7 @@ class _PoQtyAmdDesignState extends State<PoQtyAmdDesign> {
   PendingListController pendingListController =
   Get.put(PendingListController());
   TextEditingController editingController = TextEditingController();
+  PoQtyAmdController poQtyAmdController = Get.put(PoQtyAmdController());
   late List<bool> _isChecked;
 
   @override
@@ -9246,7 +9248,11 @@ class _PoQtyAmdDesignState extends State<PoQtyAmdDesign> {
                         itemBuilder: (context, index) {
                           return InkWell(
                             onTap: () {
-
+                              poQtyAmdController.getPoQtyAmdMas(pendingListController
+                                  .mainlist
+                                  .value[index].id, widget.checkheading, context,pendingListController
+                                  .mainlist
+                                  .value[index].against);
                             },
                             child: Container(
                               margin: EdgeInsets.only(left: 3, right: 3),

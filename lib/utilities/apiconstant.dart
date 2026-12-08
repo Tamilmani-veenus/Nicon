@@ -131,6 +131,9 @@ class ApiConstant {
   static String get DIRECTLISTAPPROVEAPI => BASE_URL_CORE + "api/SubContractorWorkQty/VerifyOrApproveBillDirect";
   static String get WOLISTAPPROVEAPI => BASE_URL_CORE + "api/SubcontractWorkOrderMas/VerifyOrApproveWOBill";
   static String get REQNORENTALWORKLISTAPI => BASE_URL_CORE + "api/MaterialRentalWork/GetReqMasByWoId";
+  static String get GET_POQTYAMDMAS_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetAmendmentMas";
+  static String get GET_POQTYAMDDET_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetAmendmentDet";
+  static String get GET_POQTYAMD_INW_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetAmdInwardDetailsByPO";
 
   static String get GETMRNFINALAPROVALAPI => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetFinalApproveMasById";
   static String get GETMRPREAPROVALAPI => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetTobeApprovalByIDS";
