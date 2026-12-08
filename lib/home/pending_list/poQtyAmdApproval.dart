@@ -24,7 +24,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
     var duration = const Duration(seconds: 0);
     Future.delayed(duration, () async {
       poQtyAmdController.poId.value=0;
-      if(poQtyAmdController.saveButton.value == RequestConstant.SUBMIT){
+      if(poQtyAmdController.saveButton.value == RequestConstant.APPROVAL){
         poQtyAmdController.poQtyAmdMasList.forEach((element) {
           poQtyAmdController.poId.value=element.amdId;
           poQtyAmdController.amdNoController.text=element.purOrdAmdNo;
@@ -595,18 +595,27 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                               ),
                             ),
                             if(widget.againstType == "DIRECT")
-                            IconButton(
-                              padding: EdgeInsets.zero,
-                              constraints: const BoxConstraints(),
-                              onPressed: () {
-                                // Search button action
-                              },
-                              icon: Icon(
-                                Icons.search_rounded,
-                                color: Theme.of(context).primaryColor,
-                                size: 23,
+                              IconButton(
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(),
+                                onPressed: () async {
+                                  await poQtyAmdController.getPoQtyAmdInwList(
+                                    poQtyAmdController.poQtyAmdMasList[0].purOrdMasId,
+                                    item.purOrdDetId,
+                                    item.materialid,
+                                  );
+
+                                  if (context.mounted &&
+                                      poQtyAmdController.poQtyAmdInwList.isNotEmpty) {
+                                    showInwardDetailsDialog(context, item);
+                                  }
+                                },
+                                icon: Icon(
+                                  Icons.search_rounded,
+                                  color: Theme.of(context).primaryColor,
+                                  size: 23,
+                                ),
                               ),
-                            ),
                           ],
                         ),
                       ),
@@ -835,6 +844,404 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
     );
   }
 
+
+  void showInwardDetailsDialog(BuildContext context, item) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Container(
+            width: double.infinity,
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(context).size.height * 0.75,
+            ),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+
+                // HEADER
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(9),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context)
+                            .primaryColor
+                            .withOpacity(0.10),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(
+                        Icons.inventory_2_rounded,
+                        color: Theme.of(context).primaryColor,
+                      ),
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    const Expanded(
+                      child: Text(
+                        "Inward Details",
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+
+                    IconButton(
+                      onPressed: () {
+                        Navigator.pop(dialogContext);
+                      },
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
+                ),
+
+                const Divider(),
+
+                // MATERIAL NAME
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context)
+                        .primaryColor
+                        .withOpacity(0.06),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        "Material",
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.grey,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        item.materialName ?? "",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).primaryColor,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+
+                // LIST HEADER
+                Row(
+                  children: [
+                    const Expanded(
+                      child: Text(
+                        "Inward Records",
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    Obx(() => Text(
+                      "${poQtyAmdController.poQtyAmdInwList.length} Records",
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: Theme.of(context).primaryColor,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    )),
+                  ],
+                ),
+
+                const SizedBox(height: 8),
+
+                // INWARD LIST
+                Flexible(
+                  child: Obx(() {
+                    final list =
+                        poQtyAmdController.poQtyAmdInwList;
+
+                    if (list.isEmpty) {
+                      return const Center(
+                        child: Padding(
+                          padding: EdgeInsets.all(20),
+                          child: Text("No Inward Details Found"),
+                        ),
+                      );
+                    }
+
+                    return ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: list.length,
+                      physics: const BouncingScrollPhysics(),
+
+                      itemBuilder: (context, index) {
+                        final inward = list[index];
+
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.all(11),
+
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: Colors.grey.shade300,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.03),
+                                blurRadius: 4,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+
+                              // ITEM NAME AND SCALE
+                              Text(
+                                "${inward.itemName ?? ""} (${inward.scaleName ?? ""})",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold,
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                              ),
+
+                              const SizedBox(height: 10),
+
+                              // INWARD NO
+                              _inwardInfo(
+                                "Inward No",
+                                inward.inwardNo ?? "-",
+                                Icons.receipt_long_rounded,
+                              ),
+
+                              const SizedBox(height: 8),
+
+                              // INWARD DATE
+                              _inwardInfo(
+                                "Inward Date",
+                                inward.inwardDate ?? "-",
+                                Icons.calendar_month_rounded,
+                              ),
+
+                              const SizedBox(height: 12),
+
+                              // QTY DETAILS
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: _inwardQtyBox(
+                                      "PO Qty",
+                                      (inward.poQty ?? 0)
+                                          .toStringAsFixed(2),
+                                      Colors.blue,
+                                    ),
+                                  ),
+
+                                  const SizedBox(width: 10),
+
+                                  Expanded(
+                                    child: _inwardQtyBox(
+                                      "Inward Qty",
+                                      (inward.inwardQty ?? 0)
+                                          .toStringAsFixed(2),
+                                      Colors.green,
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              const SizedBox(height: 10),
+
+                              // IMAGE
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.image_outlined,
+                                    size: 17,
+                                    color: Colors.grey,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  const Text(
+                                    "Inward Image",
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  const Spacer(),
+
+                                  // Replace imageUrl with your API image field
+                                  if (inward.imageUrl != null &&
+                                      inward.imageUrl.toString().isNotEmpty)
+                                    ClipRRect(
+                                      borderRadius:
+                                      BorderRadius.circular(8),
+                                      child: Image.network(
+                                        inward.imageUrl,
+                                        height: 55,
+                                        width: 65,
+                                        fit: BoxFit.cover,
+                                        errorBuilder:
+                                            (context, error, stack) {
+                                          return _imagePlaceholder();
+                                        },
+                                      ),
+                                    )
+                                  else
+                                    _imagePlaceholder(),
+                                ],
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    );
+                  }),
+                ),
+
+                const SizedBox(height: 10),
+
+                // CLOSE BUTTON
+                SizedBox(
+                  width: double.infinity,
+                  height: 42,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor:
+                      Theme.of(context).primaryColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.pop(dialogContext);
+                    },
+                    child: const Text(
+                      "Close",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+
+  Widget _inwardInfo(
+      String title,
+      String value,
+      IconData icon,
+      ) {
+    return Row(
+      children: [
+        Icon(
+          icon,
+          size: 16,
+          color: Colors.grey.shade600,
+        ),
+        const SizedBox(width: 7),
+        Text(
+          "$title : ",
+          style: TextStyle(
+            fontSize: 12,
+            color: Colors.grey.shade700,
+          ),
+        ),
+        Expanded(
+          child: Text(
+            value,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _inwardQtyBox(
+      String title,
+      String value,
+      Color color,
+      ) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 8,
+        vertical: 9,
+      ),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.07),
+        borderRadius: BorderRadius.circular(9),
+        border: Border.all(
+          color: color.withOpacity(0.25),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 11,
+              color: color,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _imagePlaceholder() {
+    return Container(
+      height: 55,
+      width: 65,
+      decoration: BoxDecoration(
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: Colors.grey.shade300,
+        ),
+      ),
+      child: const Icon(
+        Icons.image_not_supported_outlined,
+        color: Colors.grey,
+        size: 24,
+      ),
+    );
+  }
 
 
   Future SubmitAlert(BuildContext context) async {
