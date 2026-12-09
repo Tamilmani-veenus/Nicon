@@ -571,6 +571,19 @@ class PendingListProvider {
     }
   }
 
+  static poQtyAmd_SaveApi(int poId,String body) async {
+    try {
+      final response = await ApiManager.putUpdateAPIButton(
+        "${ApiConstant.POQTYAMD_ENTRYSAVE}?id=$poId",body
+      );
+
+      return jsonDecode(response);
+    } catch (error) {
+      print("Error == $error");
+      return null;
+    }
+  }
+
   static Future<List<TransferAckEntryListApi>> gettransferACk_Entry_List(
       int? Userid, String UserType, String frdate, String todate) async {
     var data = null;

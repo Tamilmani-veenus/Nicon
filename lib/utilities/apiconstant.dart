@@ -497,6 +497,8 @@ class ApiConstant {
   static String get TOKEN_SAVE => BASE_URL_CORE + "api/Login/AddUserTokenMas";
   static String get ADVREQ_SAVE => BASE_URL_CORE + "api/AdvanceReqVoucher/AddAdvanceReqVoucher";
   static String get TRANSFER_ACKNOW_ENTRYSAVE => BASE_URL_CORE + "api/MaterialAckMas/AddOrUpdateAck";
+  static String get POQTYAMD_ENTRYSAVE => BASE_URL_CORE + "api/MaterialPurOrdAmd/UpdateAmendmentDetails";
+
   static String get SITEVOUCHER_SAVE => BASE_URL_CORE + "api/SiteVoucher/AddAccountSiteVoucher";
   static String get STAFFVOUCHER_SAVE => BASE_URL_CORE + "api/StaffVoucher/AddStaffVoc";
   static String get MATERIALREQUEST_SAVE => BASE_URL_CORE + "api/MaterialReqOrdMas/AddReqOrdMas";

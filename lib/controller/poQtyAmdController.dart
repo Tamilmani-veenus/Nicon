@@ -21,11 +21,14 @@ class PoQtyAmdController extends GetxController{
   final poDateController = TextEditingController();
 
   RxInt poId =0.obs;
+  RxInt selectedProjectId = 0.obs;
+  RxInt selectedSiteId = 0.obs;
 
   RxList poQtyAmdMasList = [].obs;
   RxList poQtyAmdDetList = [].obs;
   RxList poQtyAmdInwList = [].obs;
 
+  RxList<MaterialPurOrdAmdDetLink> getTransferDetList = <MaterialPurOrdAmdDetLink>[].obs;
 
   RxString saveButton = RequestConstant.SUBMIT.obs;
 
@@ -101,57 +104,65 @@ class PoQtyAmdController extends GetxController{
     });
   }
 
-  // Future Save_EntryScreen(BuildContext context,int transferId) async {
-  //   poQtyAmdDetList.value.clear();
-  //   await Future.delayed(const Duration(seconds:0));
-  //   String body = poQtyAmdSaveModelToJson(PoQtyAmdSaveModel(
-  //     id: 0,
-  //     amdNo: amdNoController.text,
-  //     amdDate: amdDateControlelr.text,
-  //     amdType: amdTypeController.text,
-  //     inwardType: frProjectID.value,
-  //     projectId: toProjectId,
-  //     siteId: fromsiteController.selectedsiteId.value,
-  //     createdBy: int.tryParse(loginController.EmpId()),
-  //     createdDt: BaseUtitiles().convertToUtcIso(entryDateController.text),
-  //     purOrdMasId: transNoController.text,
-  //     amdStatus: ,
-  //     approveBy: ,
-  //     remarks: "",
-  //     materialPurOrdAmdDetLink: getTransferDetList.value.isEmpty ? getDetDetails(transferId): getTransferDetList.value,
-  //   ));
-  //   final list = await PendingListProvider.transferACk_SaveApi(body);
-  //   if (list != null) {
-  //     if(list["success"] == true){
-  //       BaseUtitiles.showToast(list["message"]);
-  //       BaseUtitiles.popMultiple(context, count: 3);
-  //       await pendingListController.getPendingList();
-  //     }
-  //     else {
-  //       BaseUtitiles.showToast(list["message"] ?? 'Something went wrong..');
-  //       BaseUtitiles.popMultiple(context, count: 2);
-  //     }
-  //   }
-  //   else {
-  //     BaseUtitiles.showToast("Something went wrong..");
-  //     BaseUtitiles.popMultiple(context, count: 3);
-  //   }
-  // }
-  //
-  // List<MaterialPurOrdAmdDetLink>? getDetDetails(transferId) {
-  //   for (int index = 0; index < poQtyAmdDetList.length; index++) {
-  //     var list = MaterialPurOrdAmdDetLink(
-  //         id: readListdata[index].transferDetId,
-  //         materialPurOrdAmdMasId: transferId,
-  //         purOrdDetId: readListdata[index].materialId,
-  //         materialId: readListdata[index].ackQty,
-  //         scaleId: readListdata[index].detRemarks,
-  //         addQty: readListdata[index].ackQty,
-  //         lessQty: "",
-  //     );
-  //     getTransferDetList.add(list);
-  //   }
-  //   return getTransferDetList.value;
-  // }
+  Future Save_EntryScreen(BuildContext context,int poId) async {
+    await Future.delayed(const Duration(seconds:0));
+    String body = poQtyAmdSaveModelToJson(PoQtyAmdSaveModel(
+      id: poId,
+      amdNo: amdNoController.text,
+      amdDate: amdDateControlelr.text,
+      amdType: amdTypeController.text,
+      inwardType: poQtyAmdMasList.value[0].inwardType,
+      projectId: selectedProjectId.value,
+      siteId: selectedSiteId.value,
+      purOrdMasId: poQtyAmdMasList.value[0].purOrdMasId,
+      workOrdMasId: poQtyAmdMasList.value[0].workOrdMasId,
+      inwardId: poQtyAmdMasList.value[0].inwardId,
+      amdStatus: poQtyAmdMasList.value[0].appStatus,
+      totalAmount: 0,
+      remarks: "",
+      materialPurOrdAmdDetLink: getDetDetails(poId),
+    ));
+    final list = await PendingListProvider.poQtyAmd_SaveApi(poId,body);
+    if (list != null) {
+      if(list["success"] == true){
+        BaseUtitiles.showToast(list["message"]);
+        BaseUtitiles.popMultiple(context, count: 3);
+        await pendingListController.getPendingList();
+      }
+      else {
+        BaseUtitiles.showToast(list["message"] ?? 'Something went wrong..');
+        BaseUtitiles.popMultiple(context, count: 2);
+      }
+    }
+    else {
+      BaseUtitiles.showToast("Something went wrong..");
+      BaseUtitiles.popMultiple(context, count: 3);
+    }
+  }
+
+  List<MaterialPurOrdAmdDetLink>? getDetDetails(poId) {
+    getTransferDetList.clear();
+    print("XXXXXXXX...${poQtyAmdDetList.length}");
+    for (int index = 0; index < poQtyAmdDetList.length; index++) {
+      var list = MaterialPurOrdAmdDetLink(
+          id: poId,
+          materialPurOrdAmdMasId: poId,
+          purOrdDetId: poQtyAmdDetList[index].purOrdDetId,
+          workOrdDetId: poQtyAmdDetList[index].workOrdDetId,
+          materialId: poQtyAmdDetList[index].materialid,
+          scaleId: poQtyAmdDetList[index].scale,
+          addQty: poQtyAmdDetList[index].adDqty,
+          lessQty: poQtyAmdDetList[index].lesSqty,
+          rate: poQtyAmdDetList[index].rate,
+          sgstPercentage: poQtyAmdDetList[index].sgstPercentage,
+          cgstPercentage: poQtyAmdDetList[index].cgstPercentage,
+          igstPercentage: poQtyAmdDetList[index].igstPercentage,
+          discntPercentage: poQtyAmdDetList[index].discntPercentage,
+          gstRevised: poQtyAmdDetList[index].gstRevised,
+      );
+      getTransferDetList.add(list);
+    }
+    return getTransferDetList.value;
+  }
 
 }
