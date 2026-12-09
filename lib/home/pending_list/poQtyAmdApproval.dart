@@ -6,6 +6,7 @@ import '../../../app_theme/app_colors.dart';
 import '../../../constants/ui_constant/icons_const.dart';
 import '../../controller/poQtyAmdController.dart';
 import '../../utilities/baseutitiles.dart';
+import '../../utilities/common_date_fields.dart';
 
 class POQtyAmdEntryScreen extends StatefulWidget {
   final String heading;
@@ -78,39 +79,12 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                             color: Colors.white),
                       ),
                     ),
-                    // onTap: () {
-                    //   if (_formKey.currentState!.validate()) {
-                    //     if (fromsiteController.selectedsiteId.value == 0) {
-                    //       BaseUtitiles.showToast("Please select SiteName");
-                    //     }
-                    //     else {
-                    //       bool hasInvalid = false;
-                    //       for (int i = 0; i <
-                    //           transferAcknowController.readListdata.length; i++) {
-                    //         final controller = transferAcknowController
-                    //             .ackQtyListController[i];
-                    //         final text = controller.text.trim();
-                    //
-                    //         if (text.isEmpty) {
-                    //           hasInvalid = true;
-                    //           break;
-                    //         }
-                    //
-                    //         final value = double.tryParse(text);
-                    //         if (value == null || value <= 0) {
-                    //           hasInvalid = true;
-                    //           break;
-                    //         }
-                    //       }
-                    //       if (hasInvalid) {
-                    //         BaseUtitiles.showToast(
-                    //             "Ack Qty Should Not be Zero or Empty");
-                    //       } else {
-                    //         SubmitAlert(context);
-                    //       }
-                    //     }
-                    //   }
-                    // }
+                    onTap: () {
+                      if (_formKey.currentState!.validate()) {
+                            SubmitAlert(context);
+
+                      }
+                    }
                 ),
               ],
             ),
@@ -303,6 +277,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                           ),
                         ),
                       ),
+
                       Container(
                         margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                         child: Card(
@@ -345,6 +320,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                           ),
                         ),
                       ),
+
                       Container(
                         margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                         child: Card(
@@ -387,48 +363,27 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                           ),
                         ),
                       ),
-                      Container(
-                        margin: EdgeInsets.only(top: 5, left: 10, right: 10),
-                        child: Card(
-                          shape: RoundedRectangleBorder(
-                            side: BorderSide(color: Colors.white70, width: 1),
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          elevation: 3,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 3, left: 10, bottom: 5),
-                            child: TextFormField(
-                              autovalidateMode: AutovalidateMode.always,
-                              readOnly: true,
-                              controller: poQtyAmdController.amdDateControlelr,
-                              cursorColor: Colors.black,
-                              style: TextStyle(color: Colors.black),
-                              decoration: const InputDecoration(
-                                contentPadding: EdgeInsets.zero,
-                                border: InputBorder.none,
-                                labelText: "Amendment Date",
-                                labelStyle: TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: RequestConstant.Lable_Font_SIZE),
-                                prefixIconConstraints:
-                                BoxConstraints(minWidth: 0, minHeight: 0),
-                                prefixIcon: Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: 8, horizontal: 8),
-                                    child: ConstIcons.date
-                                ),
-                              ),
-                              validator: (value) {
-                                if (value!.isEmpty || value == "--SELECT--") {
-                                  return '\u26A0 ${RequestConstant.VALIDATE}';
-                                }
-                                return null;
-                              },
 
-                            ),
-                          ),
+                      CommonDateFields(
+                        date1: CommonDateFieldConfig(
+                          title: "Amendment Date",
+                          value: poQtyAmdController.amdDateControlelr.text,
+                          controller: poQtyAmdController.amdDateControlelr,
+                          selectable: true,
+                          initialDate: DateTime.tryParse(
+                              poQtyAmdController.amdDateControlelr.text) ??
+                              DateTime.now(),
+                          firstDate: DateTime(2000),
+                          lastDate: DateTime.now(),
+                          onChanged: (date) {
+                            setState(() {
+                              poQtyAmdController.amdDateControlelr.text =
+                                  CommonDateUtils.formatApiDate(date);
+                            });
+                          },
                         ),
                       ),
+
                       Container(
                         margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                         child: Card(
@@ -471,6 +426,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                           ),
                         ),
                       ),
+
                     ],
                   ),
                   Obx(() => Visibility(
@@ -630,7 +586,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
 
                             // PO QTY
                             const Expanded(
-                              flex: 3,
+                              flex: 2,
                               child: Text("PO Qty"),
                             ),
 
@@ -685,7 +641,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                             Expanded(
                               flex: 4,
                               child: Container(
-                                margin: const EdgeInsets.only(left: 8),
+                                margin: const EdgeInsets.only(right: 12),
                                 height: BaseUtitiles
                                     .getheightofPercentage(context, 4),
 
@@ -736,7 +692,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
 
                             // PO QTY
                             const Expanded(
-                              flex: 3,
+                              flex: 2,
                               child: Text("Qty++"),
                             ),
 
@@ -791,7 +747,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                             Expanded(
                               flex: 4,
                               child: Container(
-                                margin: const EdgeInsets.only(left: 8),
+                                margin: const EdgeInsets.only(right: 12),
                                 height: BaseUtitiles
                                     .getheightofPercentage(context, 4),
 
@@ -1249,7 +1205,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Alert!'),
-        // content: Text('Are you sure to ${transferAcknowController.saveButton.value}?'),
+        content: Text('Are you sure to ${poQtyAmdController.saveButton.value}?'),
         actions:[
           Container(
             margin: const EdgeInsets.only(left: 20,right: 20),
@@ -1270,28 +1226,28 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                     endIndent: 15, //Spacing at the bottom of divider.
                   ),
 
-                  // Expanded(
-                  //   child: StatefulBuilder(
-                  //     builder: (context, setState) => TextButton(
-                  //       onPressed: () async {
-                  //         if (_formKey.currentState!.validate()) {
-                  //           if (await BaseUtitiles.checkNetworkAndShowLoader(context)) {
-                  //             await transferAcknowController.getDetTablesDatas();
-                  //             await transferAcknowController.Save_EntryScreen(
-                  //                 context, transferAcknowController.transferId.value);
-                  //           } }
-                  //       },
-                        // child: Text(
-                        //   transferAcknowController.saveButton.value,
-                        //   style: TextStyle(
-                        //     color:  Theme.of(context).primaryColor,
-                        //     fontWeight: FontWeight.bold,
-                        //     fontSize: RequestConstant.Lable_Font_SIZE,
-                        //   ),
-                    //     ),
-                    //   ),
-                    // ),
-                  // ),
+                  Expanded(
+                    child: StatefulBuilder(
+                      builder: (context, setState) => TextButton(
+                        onPressed: () async {
+                          if (_formKey.currentState!.validate()) {
+                            if (await BaseUtitiles.checkNetworkAndShowLoader(context)) {
+                              await poQtyAmdController.getPoQtyAmdDet(poQtyAmdController.poId.value);
+                              await poQtyAmdController.Save_EntryScreen(
+                                  context, poQtyAmdController.poId.value);
+                            } }
+                        },
+                        child: Text(
+                          poQtyAmdController.saveButton.value,
+                          style: TextStyle(
+                            color:  Theme.of(context).primaryColor,
+                            fontWeight: FontWeight.bold,
+                            fontSize: RequestConstant.Lable_Font_SIZE,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
 
                 ],
               ),
