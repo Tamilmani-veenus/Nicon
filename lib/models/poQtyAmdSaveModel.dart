@@ -70,7 +70,8 @@ class PoQtyAmdSaveModel {
     materialPurOrdAmdDetLink: json["materialPurOrdAmdDetLink"] == null ? [] : List<MaterialPurOrdAmdDetLink>.from(json["materialPurOrdAmdDetLink"]!.map((x) => MaterialPurOrdAmdDetLink.fromJson(x))),
   );
 
-  Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() {
+    final data = {
     "id": id,
     "amdNo": amdNo,
     "amdDate": amdDate,
@@ -90,6 +91,9 @@ class PoQtyAmdSaveModel {
     "approveDate": approveDate,
     "materialPurOrdAmdDetLink": materialPurOrdAmdDetLink == null ? [] : List<dynamic>.from(materialPurOrdAmdDetLink!.map((x) => x.toJson())),
   };
+  data.removeWhere((key, value) => value == null);
+  return data;
+}
 }
 
 class MaterialPurOrdAmdDetLink {

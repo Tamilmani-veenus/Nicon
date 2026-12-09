@@ -906,7 +906,7 @@ class _SupplierBillEntryState extends State<SupplierBillEntry> {
                             builder: (context) => SelectTypeDialog(
                               imagePaths: supplierBillApprovalController
                                   .supplierBillImageList
-                                  .toList(),
+                                  .toList(),type: "Bill",
                             ),
                           );
                         },
@@ -1721,10 +1721,12 @@ class _SupplierBillEntryState extends State<SupplierBillEntry> {
 
 class SelectTypeDialog extends StatelessWidget {
   final List<String> imagePaths;
+  final String type;
 
   const SelectTypeDialog({
     super.key,
     required this.imagePaths,
+    required this.type
   });
 
   @override
@@ -1786,8 +1788,8 @@ class SelectTypeDialog extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            "Bill Images",
+                          Text(
+                            type == "Inward" ? "Inward Images" : "Bill Images",
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
