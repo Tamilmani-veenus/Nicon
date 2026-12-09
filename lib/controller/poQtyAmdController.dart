@@ -79,25 +79,25 @@ class PoQtyAmdController extends GetxController{
     });
   }
 
-  Future getPoQtyAmdInwList(trId) async {
+  Future getPoQtyAmdInwList(poMasId,poDetId,mId) async {
     poQtyAmdInwList.value = [];
     await ClickUtils.run(() async {
-      // final value =
-      // await PendingListProvider.getPoQtyAmdInwList(trId);
-      // if (value != null) {
-      //   if (value.success == true) {
-      //     if (value.result!.isNotEmpty) {
-      //       poQtyAmdInwList.value = value.result!;
-      //
-      //     } else {
-      //       BaseUtitiles.showToast("No Data Found");
-      //     }
-      //   } else {
-      //     BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
-      //   }
-      // } else {
-      //   BaseUtitiles.showToast(RequestConstant.SOMETHINGWENT_WRONG);
-      // }
+      final value =
+      await PendingListProvider.getPoQtyAmdInwList(poMasId,poDetId,mId);
+      if (value != null) {
+        if (value.success == true) {
+          if (value.result!.isNotEmpty) {
+            poQtyAmdInwList.value = value.result!;
+
+          } else {
+            BaseUtitiles.showToast("No Data Found");
+          }
+        } else {
+          BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
+        }
+      } else {
+        BaseUtitiles.showToast(RequestConstant.SOMETHINGWENT_WRONG);
+      }
     });
   }
 
