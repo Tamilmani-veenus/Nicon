@@ -1177,7 +1177,7 @@ class PendingListController extends GetxController {
                                                                                 ? Navigator.push(
                                                                                     context,
                                                                                     MaterialPageRoute(builder: (context) => PoApprovalDesign(onclickPendingListData: onclickPendingListData, heading: entryTypeName!, checkheading: name)),
-                                                                                  ): name == "PO QTY AMENDMENT APPROVAL"
+                                                                                  ): name == "PO QTY AMENDMENT APPROVAL" || name == "PO RATE AMENDMENT APPROVAL"
                                                                                       ? Navigator.push(
                                                                                     context,
                                                                                     MaterialPageRoute(builder: (context) => PoQtyAmdDesign(onclickPendingListData: onclickPendingListData, heading: entryTypeName!, checkheading: name)),

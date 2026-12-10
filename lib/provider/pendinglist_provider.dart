@@ -201,6 +201,8 @@ class PendingListProvider {
         response = await ApiManager.getAPICall(ApiConstant.GET_POAPPROVAL_PENDINGLIST);
       } else if (formName == "PO QTY AMENDMENT APPROVAL") {
         response = await ApiManager.getAPICall(ApiConstant.GET_POQTYAMD_PENDINGLIST);
+      }else if (formName == "PO RATE AMENDMENT APPROVAL") {
+        response = await ApiManager.getAPICall(ApiConstant.GET_PORATEAMD_PENDINGLIST);
       }else if (formName == "INWARD PENDING") {
         response = await ApiManager.getAPICall(ApiConstant.GET_INWARD_PENDINGLIST);
       } else if (formName == "INWARD PENDING - WO") {
