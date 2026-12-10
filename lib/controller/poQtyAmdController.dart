@@ -32,6 +32,7 @@ class PoQtyAmdController extends GetxController{
   RxList<MaterialPurOrdAmdDetLink> getTransferDetList = <MaterialPurOrdAmdDetLink>[].obs;
   final RxMap<int, List<String>> inwardImageMap =
       <int, List<String>>{}.obs;
+
   RxString saveButton = RequestConstant.SUBMIT.obs;
 
   Future getPoQtyAmdMas(trId,String MenuName, BuildContext context,String against) async {

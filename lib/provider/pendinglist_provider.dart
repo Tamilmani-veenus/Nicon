@@ -11,6 +11,8 @@ import '../models/pendinglist_model.dart';
 import '../models/poQtyAmdDetModel.dart';
 import '../models/poQtyAmdInwListModel.dart';
 import '../models/poQtyAmdMasRes.dart';
+import '../models/poRateAmdDetModel.dart';
+import '../models/poRateAmdMasModel.dart';
 import '../models/poapprovalsupplierlist_model.dart';
 import '../models/quotesupplierlist_model.dart';
 import '../models/transferackmateriallist_model.dart';
@@ -132,11 +134,35 @@ class PendingListProvider {
     }
   }
 
+  static Future<PoRateAmdMasRes?> getPoRateAmdApproval(
+      int ReqMasId,int poId) async {
+    try {
+      final response = await ApiManager.getAPICall(
+          ApiConstant.GET_PORATEAMDMAS_API + "?PoAmdid=$ReqMasId&poid=$poId");
+      return poRateAmdMasResFromJson(response);
+    } catch (error) {
+      print("Error == $error");
+      return null;
+    }
+  }
+
   static Future<PoQtyAmdDetModel?> getPoQtyAmdDetApproval(
       int ReqMasId) async {
     try {
       final response = await ApiManager.getAPICall(ApiConstant.GET_POQTYAMDDET_API + "?PoAmdId=$ReqMasId");
       return poQtyAmdDetModelFromJson(response);
+    } catch (error,e) {
+      print("Error == $error");
+      print("eeeeeeeee...${e}");
+      return null;
+    }
+  }
+
+  static Future<PoRateAmdDetRes?> getPoRateAmdDetApproval(
+      int ReqMasId) async {
+    try {
+      final response = await ApiManager.getAPICall(ApiConstant.GET_PORATEAMDDET_API + "?PoAmdid=$ReqMasId");
+      return poRateAmdDetResFromJson(response);
     } catch (error,e) {
       print("Error == $error");
       print("eeeeeeeee...${e}");

@@ -362,7 +362,6 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                                 }
                                 return null;
                               },
-
                             ),
                           ),
                         ),
