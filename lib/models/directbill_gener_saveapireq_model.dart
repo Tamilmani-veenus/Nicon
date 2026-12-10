@@ -27,6 +27,7 @@ class BillDirectGenSaveApiReq {
     this.debitRemarks,
     this.creditRemarks,
     this.remarks,
+    this.companyId,
     this.workOrderId,
     this.billno,
     this.createdBy,
@@ -68,6 +69,7 @@ class BillDirectGenSaveApiReq {
   int? workOrderId;
   String? billno;
   int? createdBy;
+  int? companyId;
   // String? createdDt;
   double? materialDebitAmount;
   String? materialDebitRemarks;
@@ -105,6 +107,7 @@ class BillDirectGenSaveApiReq {
     creditRemarks: json["creditRemarks"],
     remarks: json["remarks"],
     workOrderId: json["workOrderId"],
+    companyId: json["companyId"],
     billno: json["billNo"],
     createdBy: json["createdBy"],
     // createdDt: json["createdDt"],
@@ -146,6 +149,7 @@ class BillDirectGenSaveApiReq {
     "remarks": remarks,
     "workOrderId": workOrderId,
     "billNo": billno,
+    "companyId": companyId,
     "createdBy": createdBy,
     // "createdDt": createdDt,
     "finalBillAmount": finalBillAmount,

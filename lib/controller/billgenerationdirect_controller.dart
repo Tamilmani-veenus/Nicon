@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:nicon/controller/pendinglistcontroller.dart';
+import 'package:nicon/controller/reports_controller.dart';
 import '../controller/logincontroller.dart';
 import '../controller/projectcontroller.dart';
 import '../controller/sitecontroller.dart';
@@ -10,6 +11,7 @@ import '../db_services/direct_bill_itemlist_service.dart';
 import '../home/menu/daily_entries/bill_generation_direct/bill_generationdirect_entry.dart';
 import '../models/directbill_gener_saveapireq_model.dart';
 import '../provider/directbill_generat_provider.dart';
+import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'package:flutter/cupertino.dart';
@@ -82,6 +84,7 @@ class BillGenerationDirectController extends GetxController {
       Get.put(PendingListController());
   DailyWrkDone_DPR_Controller dailyWrkDone_DPR_Controller =
       Get.put(DailyWrkDone_DPR_Controller());
+  ReportsController reportsController = Get.put(ReportsController());
 
   String to_be_dection_advance = "0";
 
@@ -445,6 +448,7 @@ class BillGenerationDirectController extends GetxController {
       // refWorkId: 0,
       fromDate: BaseUtitiles.initiateCurrentDateFormat(),
       toDate: BaseUtitiles.initiateCurrentDateFormat(),
+      companyId: AppClient.isNicon? reportsController.selectedCompanyId.value : null,
       billno: subcontractorController.InvoiceNo.text,
       remarks: RemarksController.text,
       rndOff: double.tryParse(Roundoff.text) ?? 0.0,
