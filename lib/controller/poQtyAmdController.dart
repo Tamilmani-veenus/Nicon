@@ -19,6 +19,7 @@ class PoQtyAmdController extends GetxController{
   final supplierController = TextEditingController();
   final poNoController = TextEditingController();
   final poDateController = TextEditingController();
+  final remarksController = TextEditingController();
 
   RxInt poId =0.obs;
   RxInt selectedProjectId = 0.obs;
@@ -29,7 +30,8 @@ class PoQtyAmdController extends GetxController{
   RxList poQtyAmdInwList = [].obs;
 
   RxList<MaterialPurOrdAmdDetLink> getTransferDetList = <MaterialPurOrdAmdDetLink>[].obs;
-
+  final RxMap<int, List<String>> inwardImageMap =
+      <int, List<String>>{}.obs;
   RxString saveButton = RequestConstant.SUBMIT.obs;
 
   Future getPoQtyAmdMas(trId,String MenuName, BuildContext context,String against) async {
@@ -104,29 +106,49 @@ class PoQtyAmdController extends GetxController{
     });
   }
 
+
+
+  Future<void> getPOQtyAmdInwImgList(int id) async {
+    try {
+      final value =
+      await PendingListProvider.getPOQtyAmdInwImgList(id);
+
+      if (value != null && value.isNotEmpty) {
+        inwardImageMap[id] = List<String>.from(
+          value.map((e) => e['url'].toString()),
+        );
+      } else {
+        inwardImageMap[id] = [];
+      }
+    } catch (e) {
+      print("Image Error: $e");
+      inwardImageMap[id] = [];
+    }
+  }
+
   Future Save_EntryScreen(BuildContext context,int poId) async {
     await Future.delayed(const Duration(seconds:0));
     String body = poQtyAmdSaveModelToJson(PoQtyAmdSaveModel(
       id: poId,
       amdNo: amdNoController.text,
       amdDate: amdDateControlelr.text,
-      amdType: amdTypeController.text,
-      inwardType: poQtyAmdMasList.value[0].inwardType,
+      amdType: poQtyAmdMasList.value[0].amdType.toString().trim(),
+      inwardType: poQtyAmdMasList.value[0].inwardType.toString().trim(),
       projectId: selectedProjectId.value,
       siteId: selectedSiteId.value,
       purOrdMasId: poQtyAmdMasList.value[0].purOrdMasId,
       workOrdMasId: poQtyAmdMasList.value[0].workOrdMasId,
       inwardId: poQtyAmdMasList.value[0].inwardId,
-      amdStatus: poQtyAmdMasList.value[0].appStatus,
+      amdStatus: "Y",
       totalAmount: 0,
-      remarks: "",
+      remarks: remarksController.text,
       materialPurOrdAmdDetLink: getDetDetails(poId),
     ));
     final list = await PendingListProvider.poQtyAmd_SaveApi(poId,body);
     if (list != null) {
       if(list["success"] == true){
-        BaseUtitiles.showToast(list["message"]);
-        BaseUtitiles.popMultiple(context, count: 3);
+        BaseUtitiles.showToast(list["result"]);
+        BaseUtitiles.popMultiple(context, count: 4);
         await pendingListController.getPendingList();
       }
       else {
@@ -142,7 +164,6 @@ class PoQtyAmdController extends GetxController{
 
   List<MaterialPurOrdAmdDetLink>? getDetDetails(poId) {
     getTransferDetList.clear();
-    print("XXXXXXXX...${poQtyAmdDetList.length}");
     for (int index = 0; index < poQtyAmdDetList.length; index++) {
       var list = MaterialPurOrdAmdDetLink(
           id: poId,

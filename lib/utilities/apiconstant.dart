@@ -8,7 +8,7 @@ class ApiConfig {
 
   static const String LIVE_ENDPOINT_2 = "http://122.173.84.247:8080/";
 
-  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "NiconAPI/";
+  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "VishaalAPI/";
 
   static String APIURL = "";
   static String WebURL = "";
@@ -20,7 +20,7 @@ class ApiConfig {
 
     if (liveEndpoint != null) {
 
-      APIURL = "${liveEndpoint}NiconAPI/";
+      APIURL = "${liveEndpoint}VishaalAPI/";
       WebURL = "${liveEndpoint}Nicon/";
 
     } else {
@@ -290,6 +290,7 @@ class ApiConstant {
   static String get CHECKBALQTYPROSITE => BASE_URL_CORE + "api/MaterialQtyFixingMas/CheckBalQtyForProAndSite";
   static String get GETCONSUMPTION_ENTRY_LIST => BASE_URL_CORE + "api/MaterialExpenseMas/GetAllMaterialExpenses";
   static String get GETREPAIRCONSUM_ENTRY_LIST => BASE_URL_CORE + "api/Repair/GetAllRepair";
+  static String get GETPPOQTYAMD_IMWIMGLIST => BASE_URL_CORE + "api/MaterialInward/GetInwardImageList";
 
   static String get GETSTOCKMATERIALLIST => BASE_URL_CORE + "api/MaterialExpenseMas/GetMaterialBasedOnProjAndSite";
   static String get GETCONSTYPELIST => BASE_URL_CORE + "api/MaterialExpenseMas/GetExpenseTypeAll";

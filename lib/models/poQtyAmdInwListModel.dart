@@ -43,9 +43,9 @@ class Result {
   String? materialName;
   String? scaleName;
   String? inwardDate;
-  int? poQty;
-  int? inwardQty;
-  int? balanceQty;
+  double? poQty;
+  double? inwardQty;
+  double? balanceQty;
 
   Result({
     this.materialInwardMasId,

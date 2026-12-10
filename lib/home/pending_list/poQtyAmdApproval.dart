@@ -7,6 +7,7 @@ import '../../../constants/ui_constant/icons_const.dart';
 import '../../controller/poQtyAmdController.dart';
 import '../../utilities/baseutitiles.dart';
 import '../../utilities/common_date_fields.dart';
+import '../menu/materials/supplier_bill_approval/supplier_bill_entry.dart';
 
 class POQtyAmdEntryScreen extends StatefulWidget {
   final String heading;
@@ -29,13 +30,16 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
         poQtyAmdController.poQtyAmdMasList.forEach((element) {
           poQtyAmdController.poId.value=element.amdId;
           poQtyAmdController.amdNoController.text=element.purOrdAmdNo;
+          poQtyAmdController.selectedProjectId.value = element.projectId;
           poQtyAmdController.projectController.text=element.projectName.toString();
+          poQtyAmdController.selectedSiteId.value = element.siteId;
           poQtyAmdController.siteController.text=element.siteName.toString();
           poQtyAmdController.supplierController.text=element.supplierName;
           poQtyAmdController.poNoController.text=element.purchaseOrdNo;
           poQtyAmdController.poDateController.text = element.poDate;
           poQtyAmdController.amdDateControlelr.text = element.purOrdAmdDate;
           poQtyAmdController.amdTypeController.text = element.appStatus;
+          poQtyAmdController.remarksController.text = element.remarks;
         });
       }
     });
@@ -426,7 +430,41 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                           ),
                         ),
                       ),
-
+                      Container(
+                        margin: EdgeInsets.only(top: 5, left: 10, right: 10),
+                        child: Card(
+                          shape: RoundedRectangleBorder(
+                            side: BorderSide(color: Colors.white70, width: 1),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          elevation: 3,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                            child: TextFormField(
+                              autovalidateMode: AutovalidateMode.always,
+                              readOnly: true,
+                              controller: poQtyAmdController.remarksController,
+                              cursorColor: Colors.black,
+                              style: TextStyle(color: Colors.black),
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                labelText: "Remarks",
+                                labelStyle: TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: RequestConstant.Lable_Font_SIZE),
+                                prefixIconConstraints:
+                                BoxConstraints(minWidth: 0, minHeight: 0),
+                                prefixIcon: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 8, horizontal: 8),
+                                    child: ConstIcons.remarks
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                   Obx(() => Visibility(
@@ -560,7 +598,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                                     item.purOrdDetId,
                                     item.materialid,
                                   );
-
+                                  await poQtyAmdController.getPOQtyAmdInwImgList(poQtyAmdController.poQtyAmdInwList[0].materialInwardMasId);
                                   if (context.mounted &&
                                       poQtyAmdController.poQtyAmdInwList.isNotEmpty) {
                                     showInwardDetailsDialog(context, item);
@@ -832,7 +870,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
-                        Icons.inventory_2_rounded,
+                        Icons.gamepad_outlined,
                         color: Theme.of(context).primaryColor,
                       ),
                     ),
@@ -968,7 +1006,7 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
 
                               // ITEM NAME AND SCALE
                               Text(
-                                "${inward.itemName ?? ""} (${inward.scaleName ?? ""})",
+                                "${inward.materialName ?? ""} (${inward.scaleName.toString().trim() ?? ""})",
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.bold,
@@ -1024,44 +1062,107 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                               const SizedBox(height: 10),
 
                               // IMAGE
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.image_outlined,
-                                    size: 17,
-                                    color: Colors.grey,
+                              Obx(() {
+                                final images =
+                                    poQtyAmdController.inwardImageMap[inward.materialInwardMasId] ?? [];
+
+                                return Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 10,
                                   ),
-                                  const SizedBox(width: 6),
-                                  const Text(
-                                    "Inward Image",
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFF7F6FF),
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(
+                                      color: const Color(0xFFE5E0FF),
                                     ),
                                   ),
-                                  const Spacer(),
-
-                                  // Replace imageUrl with your API image field
-                                  if (inward.imageUrl != null &&
-                                      inward.imageUrl.toString().isNotEmpty)
-                                    ClipRRect(
-                                      borderRadius:
-                                      BorderRadius.circular(8),
-                                      child: Image.network(
-                                        inward.imageUrl,
-                                        height: 55,
-                                        width: 65,
-                                        fit: BoxFit.cover,
-                                        errorBuilder:
-                                            (context, error, stack) {
-                                          return _imagePlaceholder();
-                                        },
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.photo_library_outlined,
+                                        size: 20,
+                                        color: Theme.of(context).primaryColor,
                                       ),
-                                    )
-                                  else
-                                    _imagePlaceholder(),
-                                ],
-                              ),
+                                      const SizedBox(width: 8),
+
+                                      const Expanded(
+                                        child: Text(
+                                          "Inward Images",
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+
+                                      if (images.isNotEmpty) ...[
+                                        Text(
+                                          "${images.length} Images",
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: Theme.of(context).primaryColor,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 8),
+
+                                        InkWell(
+                                          borderRadius: BorderRadius.circular(7),
+                                          onTap: () {
+                                            showDialog(
+                                              context: context,
+                                              builder: (context) => SelectTypeDialog(
+                                                imagePaths: images.toList(),type: "Inward",
+                                              ),
+                                            );
+                                          },
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 10,
+                                              vertical: 6,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Theme.of(context).primaryColor,
+                                              borderRadius: BorderRadius.circular(7),
+                                            ),
+                                            child: const Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Icon(
+                                                  Icons.visibility_outlined,
+                                                  size: 14,
+                                                  color: Colors.white,
+                                                ),
+                                                SizedBox(width: 4),
+                                                Text(
+                                                  "View",
+                                                  style: TextStyle(
+                                                    fontSize: 11,
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ] else
+                                        const Text(
+                                          "No images found",
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: Colors.grey,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                );
+                              })
                             ],
                           ),
                         );

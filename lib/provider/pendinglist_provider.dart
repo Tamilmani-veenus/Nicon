@@ -156,6 +156,18 @@ class PendingListProvider {
     }
   }
 
+  static Future<dynamic> getPOQtyAmdInwImgList(int id) async {
+    try {
+      final value = await ApiManager.getAPICall(ApiConstant.GETPPOQTYAMD_IMWIMGLIST + "?id=$id");
+      print('API Response: ${value}');
+      return jsonDecode(value);
+
+    } catch (error) {
+      print("Error == $error");
+      return null;
+    }
+  }
+
   static Future<OnclickPendingListResponse?> getOnclickPendingListProvider(
       String formName) async {
     var response;
