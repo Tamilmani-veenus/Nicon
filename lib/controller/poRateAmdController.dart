@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nicon/controller/pendinglistcontroller.dart';
 import 'package:nicon/provider/pendinglist_provider.dart';
+import '../db_model/poRateAmdApproval_model.dart';
+import '../db_services/poRateAmdApproval_service.dart';
 import '../home/pending_list/poQtyAmdApproval.dart';
 import '../home/pending_list/poRateAmdApproval.dart';
 import '../models/poQtyAmdSaveModel.dart';
@@ -30,7 +32,25 @@ class PoRateAmdController extends GetxController{
   RxList poRateAmdDetList = [].obs;
   RxList poQtyAmdInwList = [].obs;
 
+  List<TextEditingController> s_GSTListController = [];
+  List<TextEditingController> c_GSTListController = [];
+  List<TextEditingController> i_GSTListController = [];
+  List<TextEditingController> amdRateListController = [];
+  List<TextEditingController> discPerListController = [];
+  List<TextEditingController> amdS_GSTListController = [];
+  List<TextEditingController> amdC_GSTListController = [];
+  List<TextEditingController> amdI_GSTListController = [];
+  List<TextEditingController> poRateListController = [];
+
   RxList<MaterialPurOrdAmdDetLink> getTransferDetList = <MaterialPurOrdAmdDetLink>[].obs;
+
+  late List<PoRateAmdDetTableModel> poRateAmdDetModelList = <PoRateAmdDetTableModel>[];
+  List porateAmdDetReadList = <PoRateAmdDetTableModel>[];
+  RxList readListdata = [].obs;
+  var poRateAmdDetModel = PoRateAmdDetTableModel();
+  var porateAmdDetService = PoRateAmdApproval_DetService();
+
+
   final RxMap<int, List<String>> inwardImageMap =
       <int, List<String>>{}.obs;
 
@@ -86,6 +106,85 @@ class PoRateAmdController extends GetxController{
     });
   }
 
+  Future SaveDetTable() async {
+    poRateAmdDetModelList.clear();
+    poRateAmdDetList.forEach((val) {
+      poRateAmdDetModel = PoRateAmdDetTableModel();
+      poRateAmdDetModel.amDetId = val.amdDetId;
+      poRateAmdDetModel.itemId = val.itemid;
+      poRateAmdDetModel.itemName = val.itemname.toString();
+      poRateAmdDetModel.scale = val.unit;
+      poRateAmdDetModel.scaleName = val.scaleName;
+      poRateAmdDetModel.poRate = val.poRate;
+      poRateAmdDetModel.SGSTPer=val.sgstPer;
+      poRateAmdDetModel.CGSTPer=val.cgstPer;
+      poRateAmdDetModel.IGSTPer=val.igstPer;
+      poRateAmdDetModel.SGSTPercentage=val.sgstPercentage;
+      poRateAmdDetModel.CGSTPercentage=val.cgstPercentage;
+      poRateAmdDetModel.IGSTPercentage=val.igstPercentage;
+      poRateAmdDetModel.AMDRate=val.amdRate;
+      // poRateAmdDetModel.SGSTPer=val.ackRemarks;
+
+      poRateAmdDetModelList.add(poRateAmdDetModel);
+    });
+    var savedatas = await porateAmdDetService.PoRateAmd_DetTable_Save(poRateAmdDetModelList);
+    return  savedatas;
+  }
+
+  Future getDetTablesDatas() async {
+    porateAmdDetReadList=[];
+    readListdata.value=[];
+    var datas = await porateAmdDetService.PoRateAmd_DetTable_readAll();
+    porateAmdDetReadList = <PoRateAmdDetTableModel>[];
+    datas.forEach((user) {
+      poRateAmdDetModel = PoRateAmdDetTableModel();
+      poRateAmdDetModel.amDetId = user['amDetId'];
+      poRateAmdDetModel.itemId = user['itemId'];
+      poRateAmdDetModel.itemName = user['itemName'];
+      poRateAmdDetModel.scale = user['scale'];
+      poRateAmdDetModel.scaleName = user['scaleName'];
+      poRateAmdDetModel.poRate = user['poRate'];
+      poRateAmdDetModel.SGSTPer = user['SGSTPer'];
+      poRateAmdDetModel.CGSTPer = user['CGSTPer'];
+      poRateAmdDetModel.IGSTPer = user['IGSTPer'];
+      poRateAmdDetModel.AMDRate = user['AMDRate'];
+      poRateAmdDetModel.SGSTPercentage = user['SGSTPercentage'];
+      poRateAmdDetModel.CGSTPercentage = user['CGSTPercentage'];
+      poRateAmdDetModel.IGSTPercentage = user['IGSTPercentage'];
+      poRateAmdDetModel.SitChk = user['SitChk'];
+      porateAmdDetReadList.add(poRateAmdDetModel);
+      readListdata.value = porateAmdDetReadList;
+    });
+    setTextControllersValue();
+  }
+
+  setTextControllersValue() async {
+    for (var index = 0; index < readListdata.length; index++) {
+      textControllersInitiate();
+      poRateListController[index].text = readListdata[index].poRate.toString();
+      s_GSTListController[index].text = readListdata[index].sgstPer.toString();
+      c_GSTListController[index].text = readListdata[index].cgstPer.toString();
+      i_GSTListController[index].text = readListdata[index].igstPer.toString();
+      amdRateListController[index].text = readListdata[index].amdRate.toString();
+      amdS_GSTListController[index].text = readListdata[index].sgstPercentage.toString();
+      amdC_GSTListController[index].text = readListdata[index].cgstPercentage.toString();
+      amdI_GSTListController[index].text = readListdata[index].igstPercentage.toString();
+      discPerListController[index].text = readListdata[index].detRemarks.toString();
+    }
+  }
+
+  textControllersInitiate() {
+    poRateListController.add(TextEditingController());
+    i_GSTListController.add(TextEditingController());
+    s_GSTListController.add(TextEditingController());
+    amdRateListController.add(TextEditingController());
+    amdS_GSTListController.add(TextEditingController());
+    amdC_GSTListController.add(TextEditingController());
+    amdI_GSTListController.add(TextEditingController());
+    discPerListController.add(TextEditingController());
+    c_GSTListController.add(TextEditingController());
+  }
+
   Future getPoQtyAmdInwList(poMasId,poDetId,mId) async {
     poQtyAmdInwList.value = [];
     await ClickUtils.run(() async {
@@ -107,8 +206,6 @@ class PoRateAmdController extends GetxController{
       }
     });
   }
-
-
 
   Future<void> getPOQtyAmdInwImgList(int id) async {
     try {
@@ -187,5 +284,4 @@ class PoRateAmdController extends GetxController{
   //   }
   //   return getTransferDetList.value;
   // }
-
 }

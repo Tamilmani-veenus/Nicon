@@ -81,8 +81,6 @@ class TransferAcknowledgmentPendingController extends GetxController{
     });
   }
 
-
-
   Future tranAckAlldatasApi(int transferId, BuildContext context) async {
     await ClickUtils.run(() async {
     var value = await PendingListProvider.TransferAcknowPendingAPI(transferId);

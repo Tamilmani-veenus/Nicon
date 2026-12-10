@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import '../../../../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
@@ -465,8 +467,8 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                       ),
                     ],
                   ),
-                  Obx(() => Visibility(
-                      visible: poRateAmdController.poRateAmdDetList.value.isEmpty ? false : true,
+                  Visibility(
+                      // visible: poRateAmdController.poRateAmdDetList.value.isEmpty ? false : true,
                       child: SizedBox(
                         height: BaseUtitiles.getheightofPercentage(context, 100),
                         child: DraggableScrollableSheet(
@@ -492,7 +494,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                                         const SizedBox(height: 5),
                                         Container(
                                             margin: const EdgeInsets.only(top: 10, bottom: 10),
-                                            // child: ListDetails(context, scrollController)
+                                            child: ListDetails(context, scrollController)
                                           ),
                                       ],
                                     ),
@@ -529,7 +531,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                           },
                         ),
 
-                      ))),
+                      )),
                 ],
               ),
             ),
@@ -538,6 +540,532 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
       ),
     );
   }
+
+  Widget ListDetails(context, scrollController) {
+    return SingleChildScrollView(
+      controller: scrollController,
+      child: Column(
+        children: [
+          SizedBox(height: BaseUtitiles.getheightofPercentage(context, 4)),
+          Container(
+            margin: const EdgeInsets.only(top: 10, left: 4, bottom: 10, right: 4),
+            height: BaseUtitiles.getheightofPercentage(context, 80),
+            child: ListView.builder(
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.zero,
+              itemCount: poRateAmdController.readListdata.length,
+              itemBuilder: (BuildContext context, int index) {
+                poRateAmdController.textControllersInitiate();
+                return Card(
+                  color: Colors.white,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(left: 5, top: 10),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                poRateAmdController.readListdata.value[index].materialName,
+                                textAlign: TextAlign.left,
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: RequestConstant.Dropdown_Font_SIZE,
+                                    color: Theme.of(context).primaryColor),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(top: 10,left: 3,bottom: 10,right: 3),
+                        child: Row(
+                          children: <Widget>[
+                            const Expanded(
+                              flex: 3,
+                              child: Text(
+                                "Transfer Qty",
+                              ),
+                            ),
+                            Expanded(
+                                flex: 4,
+                                child: Container(
+                                  margin: const EdgeInsets.only(
+                                      right: 11),
+                                  height: BaseUtitiles
+                                      .getheightofPercentage(
+                                      context, 4),
+                                  child: TextFormField(
+                                      readOnly: true,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold),
+                                      // controller: poRateAmdController.transferQtyListController[index],
+                                      textAlign: TextAlign.center,
+                                      decoration: InputDecoration(
+                                        contentPadding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0,0.0),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(10))),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(10))),
+                                      ),
+                                      onChanged:(value){
+
+                                      }
+                                  ),
+                                )),
+                            const Expanded(
+                              flex: 2,
+                              child: Text(
+                                "Ack Qty",
+                              ),
+                            ),
+                            Expanded(
+                              flex: 4,
+                              child: Container(
+                                  margin: const EdgeInsets.only(left: 8),
+                                  height: BaseUtitiles
+                                      .getheightofPercentage(
+                                      context, 4),
+                                  child: TextFormField(
+                                      // onTap: (){
+                                      //   if(poRateAmdController.ackQtyListController[index].text != "" && poRateAmdController.ackQtyListController[index].text != "0" && transferAcknowController.ackQtyListController[index].text != "0.0"){
+                                      //     // return;
+                                      //   } else {
+                                      //     poRateAmdController.ackQtyListController[index].text = "";
+                                      //   }
+                                      // },
+                                      style: const TextStyle(fontWeight: FontWeight.bold),
+                                      // controller:  poRateAmdController.ackQtyListController[index],
+                                      cursorColor: Theme.of(context).primaryColor,
+                                      keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+
+                                      inputFormatters: [
+                                        TextInputFormatter.withFunction((oldValue, newValue) {
+                                          return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
+                                              ? newValue
+                                              : oldValue;
+                                        }),
+                                      ],
+                                      textAlign: TextAlign.center,
+                                      decoration: InputDecoration(
+                                        contentPadding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0,0.0),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(Radius.circular(10))),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(Radius.circular(10))),
+                                      ),
+                                      onChanged:(value){
+                                        setState(() {
+                                          // transferAcknowController.clickEdit();
+                                        });
+                                      }
+
+                                  )
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(top: 10,left: 3,bottom: 10,right: 3),
+                        child: Row(
+                          children: <Widget>[
+                            const Expanded(
+                              flex: 3,
+                              child: Text(
+                                "Transfer Qty",
+                              ),
+                            ),
+                            Expanded(
+                                flex: 4,
+                                child: Container(
+                                  margin: const EdgeInsets.only(
+                                      right: 11),
+                                  height: BaseUtitiles
+                                      .getheightofPercentage(
+                                      context, 4),
+                                  child: TextFormField(
+                                      readOnly: true,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold),
+                                      // controller: poRateAmdController.transferQtyListController[index],
+                                      textAlign: TextAlign.center,
+                                      decoration: InputDecoration(
+                                        contentPadding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0,0.0),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(10))),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(10))),
+                                      ),
+                                      onChanged:(value){
+
+                                      }
+                                  ),
+                                )),
+                            const Expanded(
+                              flex: 2,
+                              child: Text(
+                                "Ack Qty",
+                              ),
+                            ),
+                            Expanded(
+                              flex: 4,
+                              child: Container(
+                                  margin: const EdgeInsets.only(left: 8),
+                                  height: BaseUtitiles
+                                      .getheightofPercentage(
+                                      context, 4),
+                                  child: TextFormField(
+                                      // onTap: (){
+                                      //   if(poRateAmdController.ackQtyListController[index].text != "" && poRateAmdController.ackQtyListController[index].text != "0" && transferAcknowController.ackQtyListController[index].text != "0.0"){
+                                      //     // return;
+                                      //   } else {
+                                      //     poRateAmdController.ackQtyListController[index].text = "";
+                                      //   }
+                                      // },
+                                      style: const TextStyle(fontWeight: FontWeight.bold),
+                                      // controller:  poRateAmdController.ackQtyListController[index],
+                                      cursorColor: Theme.of(context).primaryColor,
+                                      keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+
+                                      inputFormatters: [
+                                        TextInputFormatter.withFunction((oldValue, newValue) {
+                                          return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
+                                              ? newValue
+                                              : oldValue;
+                                        }),
+                                      ],
+                                      textAlign: TextAlign.center,
+                                      decoration: InputDecoration(
+                                        contentPadding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0,0.0),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(Radius.circular(10))),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(Radius.circular(10))),
+                                      ),
+                                      onChanged:(value){
+                                        setState(() {
+                                          // transferAcknowController.clickEdit();
+                                        });
+                                      }
+
+                                  )
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(top: 10,left: 3,bottom: 10,right: 3),
+                        child: Row(
+                          children: <Widget>[
+                            const Expanded(
+                              flex: 3,
+                              child: Text(
+                                "Transfer Qty",
+                              ),
+                            ),
+                            Expanded(
+                                flex: 4,
+                                child: Container(
+                                  margin: const EdgeInsets.only(
+                                      right: 11),
+                                  height: BaseUtitiles
+                                      .getheightofPercentage(
+                                      context, 4),
+                                  child: TextFormField(
+                                      readOnly: true,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold),
+                                      // controller: poRateAmdController.transferQtyListController[index],
+                                      textAlign: TextAlign.center,
+                                      decoration: InputDecoration(
+                                        contentPadding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0,0.0),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(10))),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(10))),
+                                      ),
+                                      onChanged:(value){
+
+                                      }
+                                  ),
+                                )),
+                            const Expanded(
+                              flex: 2,
+                              child: Text(
+                                "Ack Qty",
+                              ),
+                            ),
+                            Expanded(
+                              flex: 4,
+                              child: Container(
+                                  margin: const EdgeInsets.only(left: 8),
+                                  height: BaseUtitiles
+                                      .getheightofPercentage(
+                                      context, 4),
+                                  child: TextFormField(
+                                      // onTap: (){
+                                      //   if(poRateAmdController.ackQtyListController[index].text != "" && poRateAmdController.ackQtyListController[index].text != "0" && transferAcknowController.ackQtyListController[index].text != "0.0"){
+                                      //     // return;
+                                      //   } else {
+                                      //     poRateAmdController.ackQtyListController[index].text = "";
+                                      //   }
+                                      // },
+                                      style: const TextStyle(fontWeight: FontWeight.bold),
+                                      // controller:  poRateAmdController.ackQtyListController[index],
+                                      cursorColor: Theme.of(context).primaryColor,
+                                      keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+
+                                      inputFormatters: [
+                                        TextInputFormatter.withFunction((oldValue, newValue) {
+                                          return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
+                                              ? newValue
+                                              : oldValue;
+                                        }),
+                                      ],
+                                      textAlign: TextAlign.center,
+                                      decoration: InputDecoration(
+                                        contentPadding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0,0.0),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(Radius.circular(10))),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(Radius.circular(10))),
+                                      ),
+                                      onChanged:(value){
+                                        setState(() {
+                                          // transferAcknowController.clickEdit();
+                                        });
+                                      }
+
+                                  )
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(top: 10,left: 3,bottom: 10,right: 3),
+                        child: Row(
+                          children: <Widget>[
+                            const Expanded(
+                              flex: 3,
+                              child: Text(
+                                "Transfer Qty",
+                              ),
+                            ),
+                            Expanded(
+                                flex: 4,
+                                child: Container(
+                                  margin: const EdgeInsets.only(
+                                      right: 11),
+                                  height: BaseUtitiles
+                                      .getheightofPercentage(
+                                      context, 4),
+                                  child: TextFormField(
+                                      readOnly: true,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold),
+                                      // controller: poRateAmdController.transferQtyListController[index],
+                                      textAlign: TextAlign.center,
+                                      decoration: InputDecoration(
+                                        contentPadding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0,0.0),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(10))),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(10))),
+                                      ),
+                                      onChanged:(value){
+
+                                      }
+                                  ),
+                                )),
+                            const Expanded(
+                              flex: 2,
+                              child: Text(
+                                "Ack Qty",
+                              ),
+                            ),
+                            Expanded(
+                              flex: 4,
+                              child: Container(
+                                  margin: const EdgeInsets.only(left: 8),
+                                  height: BaseUtitiles
+                                      .getheightofPercentage(
+                                      context, 4),
+                                  child: TextFormField(
+                                      // onTap: (){
+                                      //   if(poRateAmdController.ackQtyListController[index].text != "" && poRateAmdController.ackQtyListController[index].text != "0" && transferAcknowController.ackQtyListController[index].text != "0.0"){
+                                      //     // return;
+                                      //   } else {
+                                      //     poRateAmdController.ackQtyListController[index].text = "";
+                                      //   }
+                                      // },
+                                      style: const TextStyle(fontWeight: FontWeight.bold),
+                                      // controller:  poRateAmdController.ackQtyListController[index],
+                                      cursorColor: Theme.of(context).primaryColor,
+                                      keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+
+                                      inputFormatters: [
+                                        TextInputFormatter.withFunction((oldValue, newValue) {
+                                          return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
+                                              ? newValue
+                                              : oldValue;
+                                        }),
+                                      ],
+                                      textAlign: TextAlign.center,
+                                      decoration: InputDecoration(
+                                        contentPadding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0,0.0),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(Radius.circular(10))),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(Radius.circular(10))),
+                                      ),
+                                      onChanged:(value){
+                                        setState(() {
+                                          // transferAcknowController.clickEdit();
+                                        });
+                                      }
+
+                                  )
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(top: 10,left: 3,bottom: 10,right: 3),
+                        child: Row(
+                          children: <Widget>[
+                            const Expanded(
+                              flex: 3,
+                              child: Text(
+                                "Transfer Qty",
+                              ),
+                            ),
+                            Expanded(
+                                flex: 4,
+                                child: Container(
+                                  margin: const EdgeInsets.only(
+                                      right: 11),
+                                  height: BaseUtitiles
+                                      .getheightofPercentage(
+                                      context, 4),
+                                  child: TextFormField(
+                                      readOnly: true,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold),
+                                      // controller: poRateAmdController.transferQtyListController[index],
+                                      textAlign: TextAlign.center,
+                                      decoration: InputDecoration(
+                                        contentPadding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0,0.0),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(10))),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(
+                                                Radius.circular(10))),
+                                      ),
+                                      onChanged:(value){
+
+                                      }
+                                  ),
+                                )),
+                            const Expanded(
+                              flex: 2,
+                              child: Text(
+                                "Ack Qty",
+                              ),
+                            ),
+                            Expanded(
+                              flex: 4,
+                              child: Container(
+                                  margin: const EdgeInsets.only(left: 8),
+                                  height: BaseUtitiles
+                                      .getheightofPercentage(
+                                      context, 4),
+                                  child: TextFormField(
+                                      // onTap: (){
+                                      //   if(poRateAmdController.ackQtyListController[index].text != "" && poRateAmdController.ackQtyListController[index].text != "0" && transferAcknowController.ackQtyListController[index].text != "0.0"){
+                                      //     // return;
+                                      //   } else {
+                                      //     poRateAmdController.ackQtyListController[index].text = "";
+                                      //   }
+                                      // },
+                                      style: const TextStyle(fontWeight: FontWeight.bold),
+                                      // controller:  poRateAmdController.ackQtyListController[index],
+                                      cursorColor: Theme.of(context).primaryColor,
+                                      keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
+
+                                      inputFormatters: [
+                                        TextInputFormatter.withFunction((oldValue, newValue) {
+                                          return RegExp(r'^\d*\.?\d{0,2}$').hasMatch(newValue.text)
+                                              ? newValue
+                                              : oldValue;
+                                        }),
+                                      ],
+                                      textAlign: TextAlign.center,
+                                      decoration: InputDecoration(
+                                        contentPadding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0,0.0),
+                                        focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(Radius.circular(10))),
+                                        enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(color: Theme.of(context).primaryColor),
+                                            borderRadius: const BorderRadius.all(Radius.circular(10))),
+                                      ),
+                                      onChanged:(value){
+                                        setState(() {
+                                          // transferAcknowController.clickEdit();
+                                        });
+                                      }
+
+                                  )
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+
+                    ],
+                  ),
+                );
+
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
 
   // Widget ListDetails(context, scrollController) {
   //   return SingleChildScrollView(

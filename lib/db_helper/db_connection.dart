@@ -132,8 +132,10 @@ class DatabaseConnection {
     await database.execute(machineryDPRDetLocalTable);
 
     String machineryBillDetTable = "CREATE TABLE MachineryBillDetLocal (localId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, detId TEXT, itemDiscription TEXT, unit TEXT, rate REAL, qty REAL, amt REAL, startReading REAL, endReading REAL, totalReading REAL, remarks TEXT, unitId INTEGER, reqDetId INTEGER)";
-
     await database.execute(machineryBillDetTable);
+
+    String poRateAmdApproveDetTableTable = "CREATE TABLE poRateAmdApproveDetTableTable (id INTEGER PRIMARY KEY UNIQUE,amDetId INTEGER,itemName Text,itemId INTEGER,scale INTEGER,scaleName TEXT,poRate REAL,SGSTPer REAL,CGSTPer REAL,IGSTPer REAL,AMDRate REAL,SGSTPercentage REAL,CGSTPercentage REAL,IGSTPercentage REAL)";
+    await database.execute(poRateAmdApproveDetTableTable);
 
   }
 }
