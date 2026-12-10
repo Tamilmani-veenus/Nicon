@@ -567,7 +567,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                           children: [
                             Expanded(
                               child: Text(
-                                poRateAmdController.readListdata.value[index].materialName,
+                                poRateAmdController.readListdata.value[index].itemName,
                                 textAlign: TextAlign.left,
                                 style: TextStyle(
                                     fontWeight: FontWeight.bold,
@@ -579,13 +579,13 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                         ),
                       ),
                       Container(
-                        margin: const EdgeInsets.only(top: 10,left: 3,bottom: 10,right: 3),
+                        margin: const EdgeInsets.only(top: 10,left: 3,right: 3),
                         child: Row(
                           children: <Widget>[
                             const Expanded(
                               flex: 3,
                               child: Text(
-                                "Transfer Qty",
+                                "Po Rate",
                               ),
                             ),
                             Expanded(
@@ -621,7 +621,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                             const Expanded(
                               flex: 2,
                               child: Text(
-                                "Ack Qty",
+                                "S-GST%",
                               ),
                             ),
                             Expanded(
@@ -674,13 +674,13 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                         ),
                       ),
                       Container(
-                        margin: const EdgeInsets.only(top: 10,left: 3,bottom: 10,right: 3),
+                        margin: const EdgeInsets.only(top: 10,left: 3,right: 3),
                         child: Row(
                           children: <Widget>[
                             const Expanded(
                               flex: 3,
                               child: Text(
-                                "Transfer Qty",
+                                "C-GST%",
                               ),
                             ),
                             Expanded(
@@ -716,7 +716,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                             const Expanded(
                               flex: 2,
                               child: Text(
-                                "Ack Qty",
+                                "I-GST%",
                               ),
                             ),
                             Expanded(
@@ -769,13 +769,13 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                         ),
                       ),
                       Container(
-                        margin: const EdgeInsets.only(top: 10,left: 3,bottom: 10,right: 3),
+                        margin: const EdgeInsets.only(top: 10,left: 3,right: 3),
                         child: Row(
                           children: <Widget>[
                             const Expanded(
                               flex: 3,
                               child: Text(
-                                "Transfer Qty",
+                                "Amd Rate",
                               ),
                             ),
                             Expanded(
@@ -811,7 +811,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                             const Expanded(
                               flex: 2,
                               child: Text(
-                                "Ack Qty",
+                                "Disc%",
                               ),
                             ),
                             Expanded(
@@ -864,13 +864,13 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                         ),
                       ),
                       Container(
-                        margin: const EdgeInsets.only(top: 10,left: 3,bottom: 10,right: 3),
+                        margin: const EdgeInsets.only(top: 10,left: 3,right: 3),
                         child: Row(
                           children: <Widget>[
                             const Expanded(
                               flex: 3,
                               child: Text(
-                                "Transfer Qty",
+                                "Amd S-GST%",
                               ),
                             ),
                             Expanded(
@@ -906,7 +906,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                             const Expanded(
                               flex: 2,
                               child: Text(
-                                "Ack Qty",
+                                "Amd C-GST%",
                               ),
                             ),
                             Expanded(
@@ -959,13 +959,13 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                         ),
                       ),
                       Container(
-                        margin: const EdgeInsets.only(top: 10,left: 3,bottom: 10,right: 3),
+                        margin: const EdgeInsets.only(top: 10,left: 3,right: 3),
                         child: Row(
                           children: <Widget>[
                             const Expanded(
                               flex: 3,
                               child: Text(
-                                "Transfer Qty",
+                                "Amd I-GST%",
                               ),
                             ),
                             Expanded(
@@ -1045,9 +1045,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                                         setState(() {
                                           // transferAcknowController.clickEdit();
                                         });
-                                      }
-
-                                  )
+                                      })
                               ),
                             )
                           ],
@@ -1057,8 +1055,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                     ],
                   ),
                 );
-
-              },
+                },
             ),
           ),
         ],

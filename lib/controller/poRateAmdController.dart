@@ -93,7 +93,8 @@ class PoRateAmdController extends GetxController{
         if (value.success == true) {
           if (value.result!.isNotEmpty) {
             poRateAmdDetList.value = value.result!;
-
+            await SaveDetTable();
+            await getDetTablesDatas();
           } else {
             BaseUtitiles.showToast("No Data Found");
           }
@@ -151,7 +152,7 @@ class PoRateAmdController extends GetxController{
       poRateAmdDetModel.SGSTPercentage = user['SGSTPercentage'];
       poRateAmdDetModel.CGSTPercentage = user['CGSTPercentage'];
       poRateAmdDetModel.IGSTPercentage = user['IGSTPercentage'];
-      poRateAmdDetModel.SitChk = user['SitChk'];
+      // poRateAmdDetModel.SitChk = user['SitChk'];
       porateAmdDetReadList.add(poRateAmdDetModel);
       readListdata.value = porateAmdDetReadList;
     });

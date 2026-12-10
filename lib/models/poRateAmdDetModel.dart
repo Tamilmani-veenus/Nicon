@@ -39,14 +39,14 @@ class Result {
   String? itemname;
   int? unit;
   String? scaleName;
-  int? poRate;
-  int? sgstPer;
-  int? cgstPer;
-  int? igstPer;
-  int? amdRate;
-  int? sgstPercentage;
-  int? cgstPercentage;
-  int? igstPercentage;
+  dynamic poRate;
+  double? sgstPer;
+  double? cgstPer;
+  double? igstPer;
+  double? amdRate;
+  double? sgstPercentage;
+  double? cgstPercentage;
+  double? igstPercentage;
   bool? sitChk;
 
   Result({

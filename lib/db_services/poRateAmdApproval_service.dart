@@ -5,7 +5,7 @@ import '../db_model/poRateAmdApproval_model.dart';
 class PoRateAmdApproval_DetService {
   late DBManager _dbManager;
 
-  PoRateAmd_DetService() {
+  PoRateAmdApproval_DetService() {
     _dbManager = DBManager();
   }
 

@@ -2,8 +2,8 @@ class PoRateAmdDetTableModel{
   int? amDetId;
   int? itemId;
   String? itemName;
-  String? scale;
-  double? scaleName;
+  int? scale;
+  String? scaleName;
   double? poRate;
   double? SGSTPer;
   double? CGSTPer;
@@ -12,7 +12,7 @@ class PoRateAmdDetTableModel{
   double? SGSTPercentage;
   double? CGSTPercentage;
   double? IGSTPercentage;
-  bool? SitChk;
+  // bool? SitChk;
 
   PoRateAmdDetTableModelMap() {
     var mapping = Map<String, dynamic>();
@@ -29,7 +29,7 @@ class PoRateAmdDetTableModel{
     mapping['SGSTPercentage'] = SGSTPercentage != null ? SGSTPercentage : null;
     mapping['CGSTPercentage'] = CGSTPercentage != null ? CGSTPercentage : null;
     mapping['IGSTPercentage'] = IGSTPercentage != null ? IGSTPercentage : null;
-    mapping['SitChk'] = SitChk != null ? SitChk : null;
+    // mapping['SitChk'] = SitChk != null ? SitChk : null;
     return mapping;
   }
 }
