@@ -481,7 +481,7 @@ class BottomsheetControllers {
                                     : list[index].workOrderNo.toString()
                                 ..selectedWorkOrderId.value = list[index].workOrderId;
 
-                              if (AppClient.isNicon &&
+                              if (AppClient.isVrindhavana &&
                                   (type == "BILL DIRECT" || type == "BILL BOQ")) {
                                 reportsController
                                   ..companyName.text = list[index].companyName.toString()

@@ -485,7 +485,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                       ),
                     ),
                   ),
-                  if(AppClient.isNicon) Container(
+                  if(AppClient.isVrindhavana) Container(
                     margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                     child: Card(
                       shape: RoundedRectangleBorder(
@@ -527,9 +527,13 @@ class _Subcont_Nmr_EntryScreenState_Site
                             return null;
                           },
                           onTap: () async {
-                            await reportsController.getCompanyReportList(type: "WorkOrder");
-                            bottomsheetControllers.CompanyName(context, reportsController.getCompanyDropDownvalue.value,type: "cashbook");
-                          },
+                            if(subcontractorController.selectedWorkOrderId.value==0) {
+                              await reportsController.getCompanyReportList(
+                                  type: "WorkOrder");
+                              bottomsheetControllers.CompanyName(context,
+                                  reportsController.getCompanyDropDownvalue
+                                      .value, type: "cashbook");
+                            }},
                         ),
                       ),
                     ),

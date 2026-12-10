@@ -619,7 +619,7 @@ class _Bill_Generation_Boq_EntryScreenState_Site
                       ),
                     ),
                   ),
-                  if(AppClient.isNicon) Container(
+                  if(AppClient.isVrindhavana) Container(
                     margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                     child: Card(
                       shape: RoundedRectangleBorder(
