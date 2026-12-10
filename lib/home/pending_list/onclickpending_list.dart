@@ -9326,7 +9326,7 @@ class _PoQtyAmdDesignState extends State<PoQtyAmdDesign> {
                                               flex: 8,
                                               child: Text(
                                                 pendingListController.mainlist
-                                                    .value[index].PONo
+                                                    .value[index].purchaseOrdNo
                                                     .toString(),
                                                 style: TextStyle(
                                                   color: Colors.black,
@@ -9450,7 +9450,9 @@ class _PoQtyAmdDesignState extends State<PoQtyAmdDesign> {
                                               )),
                                         ],
                                       ),
+                                      if(widget.checkheading != "PO RATE AMENDMENT APPROVAL")
                                       SizedBox(height: 5),
+                                      if(widget.checkheading != "PO RATE AMENDMENT APPROVAL")
                                       Row(
                                         children: <Widget>[
                                           Container(
@@ -16277,134 +16279,150 @@ class _StaffRequisitionVerifyState extends State<StaffRequisitionVerify> {
                                                     ),
                                                   ),
                                                   const SizedBox(height: 15),
-                                                  StatefulBuilder(
-                                                    builder: (context, paidLeaveSetState) {
-                                                      return Container(
-                                                        width: double.infinity,
-                                                        padding: const EdgeInsets.fromLTRB(13, 4, 8, 4),
-                                                        decoration: BoxDecoration(
-                                                          color: const Color(0xFFF7F6FF),
-                                                          borderRadius: BorderRadius.circular(14),
-                                                          border: Border.all(
-                                                            color: const Color(0xFFE8E5FF),
-                                                            width: 1,
-                                                          ),
-                                                        ),
-                                                        child: Row(
-                                                          children: [
-                                                            // Paid Leave Icon
-                                                            Container(
-                                                              width: 32,
-                                                              height: 32,
-                                                              decoration: BoxDecoration(
-                                                                color: const Color(0xFFEAE7FF),
-                                                                borderRadius: BorderRadius.circular(9),
-                                                              ),
-                                                              child: const Icon(
-                                                                Icons.event_busy_rounded,
-                                                                size: 17,
-                                                                color: Color(0xFF6355E8),
-                                                              ),
+
+                                                  Visibility(
+                                                      visible:pendingListController
+                                                          .mainlist
+                                                          .value[
+                                                      index]
+                                                          .requisitionType ==
+                                                          "LEAVE" ||
+                                                          widget
+                                                              .onclickPendingListData[
+                                                          index]
+                                                              .requisitionType ==
+                                                              "COMP OF LEAVE"
+                                                          ? true
+                                                          : false,
+                                                    child: StatefulBuilder(
+                                                      builder: (context, paidLeaveSetState) {
+                                                        return Container(
+                                                          width: double.infinity,
+                                                          padding: const EdgeInsets.fromLTRB(13, 4, 8, 4),
+                                                          decoration: BoxDecoration(
+                                                            color: const Color(0xFFF7F6FF),
+                                                            borderRadius: BorderRadius.circular(14),
+                                                            border: Border.all(
+                                                              color: const Color(0xFFE8E5FF),
+                                                              width: 1,
                                                             ),
-
-                                                            const SizedBox(width: 10),
-
-                                                            // Paid Leave TextField
-                                                            Expanded(
-                                                              child: TextFormField(
-                                                                controller:
-                                                                requisitionSlipController.PaidLeave,
-
-                                                                keyboardType: TextInputType.number,
-
-                                                                inputFormatters: [
-                                                                  FilteringTextInputFormatter.digitsOnly,
-                                                                ],
-
-                                                                readOnly: !isPaidLeave,
-
-                                                                autovalidateMode:
-                                                                AutovalidateMode.onUserInteraction,
-
-                                                                cursorColor: Theme.of(context).primaryColor,
-
-                                                                style: const TextStyle(
-                                                                  fontSize: 13,
-                                                                  color: Color(0xFF252A35),
+                                                          ),
+                                                          child: Row(
+                                                            children: [
+                                                              // Paid Leave Icon
+                                                              Container(
+                                                                width: 32,
+                                                                height: 32,
+                                                                decoration: BoxDecoration(
+                                                                  color: const Color(0xFFEAE7FF),
+                                                                  borderRadius: BorderRadius.circular(9),
                                                                 ),
+                                                                child: const Icon(
+                                                                  Icons.event_busy_rounded,
+                                                                  size: 17,
+                                                                  color: Color(0xFF6355E8),
+                                                                ),
+                                                              ),
 
-                                                                decoration: const InputDecoration(
-                                                                  labelText: "Paid Leave",
-                                                                  hintText: "Enter paid leave",
-                                                                  labelStyle: TextStyle(
-                                                                    fontSize: 11,
-                                                                    color: Color(0xFF756BE8),
+                                                              const SizedBox(width: 10),
+
+                                                              // Paid Leave TextField
+                                                              Expanded(
+                                                                child: TextFormField(
+                                                                  controller:
+                                                                  requisitionSlipController.PaidLeave,
+
+                                                                  keyboardType: TextInputType.number,
+
+                                                                  inputFormatters: [
+                                                                    FilteringTextInputFormatter.digitsOnly,
+                                                                  ],
+
+                                                                  readOnly: !isPaidLeave,
+
+                                                                  autovalidateMode:
+                                                                  AutovalidateMode.onUserInteraction,
+
+                                                                  cursorColor: Theme.of(context).primaryColor,
+
+                                                                  style: const TextStyle(
+                                                                    fontSize: 13,
+                                                                    color: Color(0xFF252A35),
                                                                   ),
-                                                                  border: InputBorder.none,
-                                                                  isDense: true,
-                                                                  contentPadding: EdgeInsets.zero,
+
+                                                                  decoration: const InputDecoration(
+                                                                    labelText: "Paid Leave",
+                                                                    // hintText: "Enter paid leave",
+                                                                    labelStyle: TextStyle(
+                                                                      fontSize: 11,
+                                                                      color: Color(0xFF756BE8),
+                                                                    ),
+                                                                    border: InputBorder.none,
+                                                                    isDense: true,
+                                                                    contentPadding: EdgeInsets.zero,
+                                                                  ),
+
+                                                                  validator: (value) {
+                                                                    if (isPaidLeave &&
+                                                                        (value == null || value.isEmpty)) {
+                                                                      return "Please enter Paid Leave";
+                                                                    }
+
+                                                                    return null;
+                                                                  },
+
+                                                                  onChanged: (value) {
+                                                                    final entered = int.tryParse(value) ?? 0;
+
+                                                                    final totalDays = double.tryParse(
+                                                                      pendingListController.mainlist.value[index].totalLeaveDays.toString(),
+                                                                    ) ??
+                                                                        0;
+
+                                                                    if (entered > totalDays) {
+                                                                      BaseUtitiles.showToast(
+                                                                        "Paid Leave cannot exceed Total Leave Days",
+                                                                      );
+
+                                                                      requisitionSlipController.PaidLeave.text = "0";
+
+                                                                    }
+                                                                  },
                                                                 ),
+                                                              ),
 
-                                                                validator: (value) {
-                                                                  if (isPaidLeave &&
-                                                                      (value == null || value.isEmpty)) {
-                                                                    return "Please enter Paid Leave";
-                                                                  }
+                                                              const SizedBox(width: 8),
 
-                                                                  return null;
-                                                                },
+                                                              // Checkbox
+                                                              Checkbox(
+                                                                value: isPaidLeave,
+                                                                activeColor: Theme.of(context).primaryColor,
+                                                                checkColor: Colors.white,
+                                                                shape: RoundedRectangleBorder(
+                                                                  borderRadius: BorderRadius.circular(4),
+                                                                ),
+                                                                visualDensity: VisualDensity.compact,
 
                                                                 onChanged: (value) {
-                                                                  final entered = int.tryParse(value) ?? 0;
+                                                                  paidLeaveSetState(() {
+                                                                    isPaidLeave = value ?? false;
 
-                                                                  final totalDays = double.tryParse(
-                                                                    pendingListController.mainlist.value[index].totalLeaveDays.toString(),
-                                                                  ) ??
-                                                                      0;
+                                                                    if (!isPaidLeave) {
+                                                                      requisitionSlipController.PaidLeave.text = "0";
+                                                                    } else {
+                                                                      requisitionSlipController.PaidLeave.text =
+                                                                          PaidLeaveVal.toString();
+                                                                    }
+                                                                  });
 
-                                                                  if (entered > totalDays) {
-                                                                    BaseUtitiles.showToast(
-                                                                      "Paid Leave cannot exceed Total Leave Days",
-                                                                    );
-
-                                                                    requisitionSlipController.PaidLeave.text = "0";
-
-                                                                  }
+                                                                  pendingListController.mainlist.refresh();
                                                                 },
                                                               ),
-                                                            ),
-
-                                                            const SizedBox(width: 8),
-
-                                                            // Checkbox
-                                                            Checkbox(
-                                                              value: isPaidLeave,
-                                                              activeColor: Theme.of(context).primaryColor,
-                                                              checkColor: Colors.white,
-                                                              shape: RoundedRectangleBorder(
-                                                                borderRadius: BorderRadius.circular(4),
-                                                              ),
-                                                              visualDensity: VisualDensity.compact,
-
-                                                              onChanged: (value) {
-                                                                paidLeaveSetState(() {
-                                                                  isPaidLeave = value ?? false;
-
-                                                                  if (!isPaidLeave) {
-                                                                    requisitionSlipController.PaidLeave.text = "0";
-                                                                  } else {
-                                                                    requisitionSlipController.PaidLeave.text =
-                                                                        PaidLeaveVal.toString();
-                                                                  }
-                                                                });
-
-                                                                pendingListController.mainlist.refresh();
-                                                              },
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      );
-                                                    },
+                                                            ],
+                                                          ),
+                                                        );
+                                                      },
+                                                    ),
                                                   ),
                                                   const SizedBox(height: 15,),
                                                   Container(
@@ -16452,7 +16470,7 @@ class _StaffRequisitionVerifyState extends State<StaffRequisitionVerify> {
                                                             ),
                                                             decoration: const InputDecoration(
                                                               labelText: "Remarks",
-                                                              hintText: "Enter remarks",
+                                                              // hintText: "Enter remarks",
                                                               labelStyle: TextStyle(
                                                                 fontSize: 11,
                                                                 color: Color(0xFF757575),

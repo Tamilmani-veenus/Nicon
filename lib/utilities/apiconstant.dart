@@ -322,6 +322,8 @@ class ApiConstant {
   static String get GET_PO_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPendingPO";
   static String get GET_POVERIFICATION_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetPurOrdVerificationList";
   static String get GET_POQTYAMD_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetPendingMatPOQtyAmendment";
+  static String get GET_PORATEAMD_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetPendingPORateAmendmentList";
+
   static String get GET_POAPPROVAL_PENDINGLIST => BASE_URL_CORE + "api/MaterialPurOrdMas/GetAllPoAppPending";
   static String get GET_INWARD_PENDINGLIST => BASE_URL_CORE + "api/MaterialInward/GetAllInwardPending";
   static String get GET_INWARDWO_PENDINGLIST => BASE_URL_CORE + "api/MaterialInward/GetInwardPendingWo";
