@@ -34,6 +34,7 @@ import '../../controller/mrn_preapproval_controller.dart';
 import '../../controller/mrn_request_indent_controller.dart';
 import '../../controller/mrnrequest_preIndent_controller.dart';
 import '../../controller/poQtyAmdController.dart';
+import '../../controller/poRateAmdController.dart';
 import '../../controller/preapproval_controller.dart';
 import '../../controller/repairWorkOrder_controller.dart';
 import '../../controller/reports_controller.dart';
@@ -9133,6 +9134,7 @@ class _PoQtyAmdDesignState extends State<PoQtyAmdDesign> {
   Get.put(PendingListController());
   TextEditingController editingController = TextEditingController();
   PoQtyAmdController poQtyAmdController = Get.put(PoQtyAmdController());
+  PoRateAmdController poRateAmdController = Get.put(PoRateAmdController());
   late List<bool> _isChecked;
 
   @override
@@ -9248,12 +9250,21 @@ class _PoQtyAmdDesignState extends State<PoQtyAmdDesign> {
                         itemBuilder: (context, index) {
                           return InkWell(
                             onTap: () {
-                              poQtyAmdController.getPoQtyAmdMas(pendingListController
-                                  .mainlist
-                                  .value[index].id, widget.checkheading, context,pendingListController
-                                  .mainlist
-                                  .value[index].against);
-                            },
+                              if(widget.checkheading == "PO QTY AMENDMENT APPROVAL"){
+                                poQtyAmdController.getPoQtyAmdMas(pendingListController
+                                    .mainlist
+                                    .value[index].id, widget.checkheading, context,pendingListController
+                                    .mainlist
+                                    .value[index].against);
+                              }
+                              else{
+                                poRateAmdController.getPoRateAmdMas(pendingListController
+                                    .mainlist
+                                    .value[index].id, widget.checkheading, context,pendingListController
+                                    .mainlist
+                                    .value[index].PONo,);
+                              }
+                              },
                             child: Container(
                               margin: EdgeInsets.only(left: 3, right: 3),
                               child: Card(

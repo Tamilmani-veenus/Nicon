@@ -2,9 +2,6 @@ import '../db_helper/db_manager.dart';
 
 import '../db_model/transfer_ackdet_tablemodel.dart';
 
-
-
-
 class TransferAck_DetService {
   late DBManager _dbManager;
 

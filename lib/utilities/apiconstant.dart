@@ -133,8 +133,10 @@ class ApiConstant {
   static String get REQNORENTALWORKLISTAPI => BASE_URL_CORE + "api/MaterialRentalWork/GetReqMasByWoId";
   static String get GET_POQTYAMDMAS_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetAmendmentMas";
   static String get GET_POQTYAMDDET_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetAmendmentDet";
-  static String get GET_POQTYAMD_INW_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetAmdInwardDetailsByPO";
+  static String get GET_PORATEAMDDET_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetRateAmendmentDetails";
 
+  static String get GET_POQTYAMD_INW_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetAmdInwardDetailsByPO";
+  static String get GET_PORATEAMDMAS_API => BASE_URL_CORE + "api/MaterialPurOrdAmd/GetRateAmendmentMas";
   static String get GETMRNFINALAPROVALAPI => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetFinalApproveMasById";
   static String get GETMRPREAPROVALAPI => BASE_URL_CORE + "api/MaterialPreApprovalRequest/GetTobeApprovalByIDS";
   static String get GETPROJECTDROPDOWNLIST => BASE_URL_CORE + "api/GenericMaster/GetProjectBasedOnUserAllocation";
