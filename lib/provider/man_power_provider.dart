@@ -23,13 +23,25 @@ class ManPowerProvider{
     }
   }
 
-  static Future<ManPowerLevel3Model?> getManPowerLevel3ItemList(int? headId) async {
-    try{
-      final value = await ApiManager.getAPICall(ApiConstant.GET_MANPOWER_LEVEL3_LIST + "?headItemId=$headId");
-      print("AdvEntryList:" + value);
+  static Future<ManPowerLevel3Model?> getManPowerLevel3ItemList(
+      int? headId, type, proId, siteId) async {
+    try {
+      String value;
+
+      if (type == "MRN") {
+        value = await ApiManager.getAPICall(
+          ApiConstant.GET_LEVEL3_MRN_LIST +
+              "?projectId=$proId&SiteId=$siteId",
+        );
+      } else {
+        value = await ApiManager.getAPICall(
+          ApiConstant.GET_MANPOWER_LEVEL3_LIST +
+              "?headItemId=$headId",
+        );
+      }
+
       return manPowerLevel3ModelFromJson(value);
-    }
-    catch(e){
+    } catch (e) {
       print("ERROR.....$e");
       return null;
     }

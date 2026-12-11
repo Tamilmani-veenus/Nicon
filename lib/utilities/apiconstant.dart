@@ -217,6 +217,7 @@ class ApiConstant {
   static String get GET_BOQBILL_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetAllSubContractorWorkQty";
   static String get GET_MANPOWER_ENTRY_LIST => BASE_URL_CORE + "api/ManPower/GetAllManPower";
   static String get GET_MANPOWER_LEVEL3_LIST => BASE_URL_CORE + "api/ManPower/GetLevel3ItemManPower";
+  static String get GET_LEVEL3_MRN_LIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetLevel3itemforMRN";
   static String get GETMAC_INDENT_ENTRY_LIST => BASE_URL_CORE + "api/Machinery/GetAllMachineryMaterialMRN";
   static String get GETMAC_DPR_ENTRY_LIST => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/GetAllMachineryDailyWorkMas";
   static String get GETMAC_BILL_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorMachineryBill/GetAllSubContractorMachineryWorkQty";

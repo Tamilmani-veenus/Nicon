@@ -143,12 +143,12 @@ class ManPowerController extends GetxController {
     }
   }
 
-  Future getLevel3ItemList(context) async {
+  Future getLevel3ItemList(context,{type}) async {
     manpowerLevel3ItemList.clear();
     originalList.clear();
     await ClickUtils.run(() async {
     final value = await ManPowerProvider.getManPowerLevel3ItemList(
-        siteController.selectedHeadId.value);
+        siteController.selectedHeadId.value,type,projectController.selectedProjectId.value,siteController.selectedsiteId.value);
 
     if (value != null) {
       if (value.success == true) {
@@ -163,12 +163,13 @@ class ManPowerController extends GetxController {
 
           // Move selected items to top
           sortSelectedItems();
-
+          editingController.text="";
           await Navigator.push(
             context,
             MaterialPageRoute(
               builder: (_) => ManPowerAddBOQList(
                 list: manpowerLevel3ItemList,
+                  type:type
               ),
             ),
           );

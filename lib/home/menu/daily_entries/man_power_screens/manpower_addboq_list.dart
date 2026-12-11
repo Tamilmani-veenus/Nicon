@@ -8,8 +8,9 @@ import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/requestconstant.dart';
 
 class ManPowerAddBOQList extends StatefulWidget {
-  const ManPowerAddBOQList({Key? key, required this.list}) : super(key: key);
+  const ManPowerAddBOQList({Key? key, required this.list, this.type}) : super(key: key);
   final RxList<Level3Result> list;
+  final String? type;
 
   @override
   State<ManPowerAddBOQList> createState() => _ManPowerAddBOQListState();
@@ -57,7 +58,7 @@ class _ManPowerAddBOQListState extends State<ManPowerAddBOQList> {
                     children: [
                       Expanded(
                         child: Text(
-                          "Level 3 Items",
+                          widget.type=="MRN" ? "Level 3 BOQ":"Level 3 Items",
                           style: TextStyle(
                               fontSize: RequestConstant.Heading_Font_SIZE,
                               fontWeight: FontWeight.bold),

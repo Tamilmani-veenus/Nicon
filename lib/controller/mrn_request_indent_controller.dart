@@ -20,6 +20,7 @@ import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'logincontroller.dart';
+import 'man_power_controller.dart';
 
 class MRN_Request_Controller extends GetxController {
   final MrnEntrylistFrDate = TextEditingController();
@@ -64,6 +65,7 @@ class MRN_Request_Controller extends GetxController {
   PendingListController pendingListController =
       Get.put(PendingListController());
   SiteController siteController = Get.put(SiteController());
+  ManPowerController manPowerController=Get.put(ManPowerController());
   RxInt selectedMaterialId = 0.obs;
   RxString selectedMaterialName = "".obs;
   RxList Material_itemview_GetDbList = [].obs;
@@ -486,7 +488,6 @@ class MRN_Request_Controller extends GetxController {
 
   //----- POST and PUT JSON Values----
   Future SaveButton_MaterialIntentScreen(BuildContext context, int id) async {
-    getRequestDetList.value.clear();
     await Future.delayed(const Duration(seconds: 0));
     String body = materiasaveResponseToJson(MateriasaveResponse(
       //common
@@ -494,6 +495,8 @@ class MRN_Request_Controller extends GetxController {
       reqOrdNo: autoYearWiseNoController.text.trim(),
       reqOrdDate: RequestDateController.text,
       reqdueDate: DuedateController.text,
+      indentType: "POST",
+      mrnType: int.tryParse(MrnType.value),
       projectId: projectController.selectedProjectId.value,
       siteId: siteController.selectedsiteId.value,
       reqRemarks: RemarksController.text,
@@ -552,7 +555,7 @@ class MRN_Request_Controller extends GetxController {
   }
 
   List<MMatReqMasLink>? getRequestDet(materialReqOrdMasid) {
-    getRequestDetList.value.clear();
+    getRequestDetList.value=[];
     Material_itemview_GetDbList.value.forEach((element) {
       if (element.qty > 0) {
         var list = MMatReqMasLink(
@@ -564,6 +567,7 @@ class MRN_Request_Controller extends GetxController {
           siteId: siteController.selectedsiteId.value,
           reqQty: isSubmit || isResubmit ? element.qty : isVerify ? element.reqQty : element.qty,
           remarks: element.remarks,
+          level3Id: manPowerController.selectedIds.isEmpty?"0": manPowerController.selectedIds.join(','),
           reqDescription: element.desc,
           preApproveStatus: "N",
           approveStatus: "N",
@@ -625,34 +629,71 @@ class MRN_Request_Controller extends GetxController {
   }
 
   Future MaterialIntentList_EditApi(
-      int reqId, int pId, int sId,String MenuName, BuildContext context) async {
+      int reqId,
+      int pId,
+      int sId,
+      String MenuName,
+      BuildContext context,
+      ) async {
     await ClickUtils.run(() async {
-    final value =
-    await Mrn_Req_provider.Material_IntentList_editAPI(reqId);
-    if (value != null) {
-      if (value.success == true) {
-        delete_MaterialIntent_itemlist_Table();
-        Material_EditListApiValue.value = [value.result];
-        if (Material_EditListApiValue.value.isNotEmpty) {
-          Material_Intentlist_editSaveDetTable();
-          getMaterialTablesDatas();
-          saveButton.value = RequestConstant.RESUBMIT;
-          await Navigator.pushReplacement(
+      final value =
+      await Mrn_Req_provider.Material_IntentList_editAPI(reqId);
+
+      if (value != null) {
+        if (value.success == true) {
+          await delete_MaterialIntent_itemlist_Table();
+
+          Material_EditListApiValue.value = [value.result];
+
+          if (Material_EditListApiValue.isNotEmpty) {
+
+            manPowerController.selectedIds.clear();
+
+            for (var item in Material_EditListApiValue[0].requestDet) {
+
+              final level3Ids = item.level3Id?.trim() ?? "";
+
+              if (level3Ids.isNotEmpty && level3Ids != "0") {
+                final ids = level3Ids
+                    .split(',')
+                    .map((e) => int.tryParse(e.trim()))
+                    .whereType<int>()
+                    .toList();
+
+                manPowerController.selectedIds.addAll(ids);
+              }
+            }
+
+            manPowerController.selectedIds.assignAll(
+              manPowerController.selectedIds.toSet().toList(),
+            );
+
+            Material_Intentlist_editSaveDetTable();
+
+            getMaterialTablesDatas();
+
+            saveButton.value = RequestConstant.RESUBMIT;
+
+            await Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                  builder: (context) =>  MRNRequest_Indent_Entry(heading: MenuName,)));
+                builder: (context) => MRNRequest_Indent_Entry(
+                  heading: MenuName,
+                ),
+              ),
+            );
+          } else {
+            BaseUtitiles.showToast("No Data Found");
+          }
         } else {
-          BaseUtitiles.showToast("No Data Found");
+          BaseUtitiles.showToast(
+              value.message ?? 'Something went wrong..');
         }
       } else {
-        BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
+        BaseUtitiles.showToast('Something went wrong..');
       }
-    } else {
-      BaseUtitiles.showToast('Something went wrong..');
-    }
     });
   }
-
 //--Entrylist Delete--
 
   Future<bool> Material_EntryList_DeleteApi(int reqId) async {

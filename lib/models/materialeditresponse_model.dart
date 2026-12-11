@@ -48,6 +48,7 @@ class MaterialEditResult  {
     this.purchaseType,
     this.purchaseVal,
     this.verifyStatus,
+    this.mrnType,
     this.approveStatus,
     this.preApproveStatus,
     this.requestDet,
@@ -68,6 +69,7 @@ class MaterialEditResult  {
   String? purchaseVal;
   String? verifyStatus;
   String? approveStatus;
+  int? mrnType;
   String? preApproveStatus;
   List<RequestDet>? requestDet;
 
@@ -86,6 +88,7 @@ class MaterialEditResult  {
     purchaseType: json["requestType"],
     purchaseVal: json["requestType"],
     verifyStatus: json["verifyStatus"],
+    mrnType: json["mrnType"],
     approveStatus: json["approveStatus"],
     preApproveStatus: json["preApproveStatus"],
     requestDet: List<RequestDet>.from(json["mMatReqMasLink"].map((x) => RequestDet.fromJson(x))),
@@ -107,6 +110,7 @@ class MaterialEditResult  {
     "requestType": purchaseVal,
     "verifyStatus": verifyStatus,
     "approveStatus": approveStatus,
+    "mrnType": mrnType,
     "preApproveStatus": preApproveStatus,
     "mMatReqMasLink": List<dynamic>.from(requestDet!.map((x) => x.toJson())),
   };
@@ -123,6 +127,7 @@ class RequestDet {
     this.reqQty,
     this.balqty,
     this.stockqty,
+    this.level3Id,
     this.detRemarks,
     this.detDescription,
     this.approxDays,
@@ -137,6 +142,7 @@ class RequestDet {
   double? reqQty;
   double? balqty;
   double? stockqty;
+  String? level3Id;
   double? approxDays;
   String? detRemarks;
   String? detDescription;
@@ -152,6 +158,7 @@ class RequestDet {
     balqty: (json["balQty"] as num?)?.toDouble(),
     stockqty: (json["stockQty"] as num?)?.toDouble(),
     detRemarks: json["remarks"],
+    level3Id: json["level3Id"],
     detDescription: json["reqDescription"],
     approxDays: json["approxDays"],
   );
@@ -166,6 +173,7 @@ class RequestDet {
     "reqQty": reqQty,
     "balQty": balqty,
     "stockQty": stockqty,
+    "level3Id": level3Id,
     "remarks": detRemarks,
     "reqDescription": detDescription,
     "approxDays": approxDays,

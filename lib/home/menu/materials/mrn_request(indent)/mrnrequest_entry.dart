@@ -61,6 +61,8 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
     var duration = const Duration(seconds: 0);
     Future.delayed(duration, () async {
       mrn_request_controller.CheckmaterialBalQty();
+      mrn_request_controller.subHeadController.text = "--SELECT--";
+      mrn_request_controller.subHeadId.value = 0;
 
       if (mrn_request_controller.saveButton.value == RequestConstant.SUBMIT) {
         mrn_request_controller.reqId = 0;
@@ -84,8 +86,8 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
         siteController.siteDropdownName.clear();
         mrn_request_controller.MrnTypeController.text = "--SELECT--";
         mrn_request_controller.MrnType.value = "";
-        mrn_request_controller.subHeadController.text = "--SELECT--";
-        mrn_request_controller.subHeadId.value = 0;
+        manPowerController.selectedIds.value=[];
+        manPowerController.manpowerLevel3ItemList.value=[];
         await autoYearWiseNoController.AutoYearWiseNo("MRN INDENT");
         mrn_request_controller.autoYearWiseNoController.text = autoYearWiseNoController.MRNIndent_autoYrsWise.value;
 
@@ -105,6 +107,8 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
           mrn_request_controller.ReqTypeController.text = element.purchaseType=="PO"?"General Items":"Asset Materials";
           mrn_request_controller.ReqType.value = element.purchaseVal.toString();
           mrn_request_controller.RemarksController.text = element.reqRemarks;
+          mrn_request_controller.MrnTypeController.text = element.mrnType.toString()=="0" ?"Direct":"Against Boq";
+          mrn_request_controller.MrnType.value = element.mrnType.toString();
           if(AppClient.isAnusamm && mrn_request_controller.ReqType.value == "PO") {
             mrn_request_controller.CheckBalQtyProAndSite();
           }
@@ -267,7 +271,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
               body: Stack(children: [
                 SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  child: Column(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
                           height:
@@ -647,14 +651,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                             .subHeadList.value);
                                   }
                               },
-                              validator: (value) {
-                                if (value!.isEmpty ||
-                                    value == "--Select--" ||
-                                    value == "--SELECT--") {
-                                  return '\u26A0 ${RequestConstant.VALIDATE}';
-                                }
-                                return null;
-                              },
+
                             ),
                           ),
                         ),
@@ -771,8 +768,10 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                           backgroundColor: Setmybackground,
                                         ),
                                         onPressed: () async {
-                                          // Your Level 3 Items logic
-                                        },
+                                          if (_formKey.currentState!.validate()) {
+                                            await manPowerController.getLevel3ItemList(context,type:"MRN");
+                                          }
+                                          },
                                         child: Obx(() {
                                           return Row(
                                             mainAxisSize: MainAxisSize.min,
@@ -786,8 +785,8 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                               Flexible(
                                                 child: Text(
                                                   manPowerController.selectedIds.isEmpty
-                                                      ? "Level 3 Items"
-                                                      : "Level 3 Items (${manPowerController.selectedIds.length})",
+                                                      ? "Level 3 BOQ"
+                                                      : "Level 3 BOQ (${manPowerController.selectedIds.length})",
                                                   textAlign: TextAlign.center,
                                                   style: TextStyle(
                                                     color: Theme.of(context).primaryColor,
@@ -851,6 +850,17 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                         );
                       }),
 
+                      Obx(() => mrn_request_controller.MrnType.value == "1" && manPowerController.selectedIds.isNotEmpty
+                          ? const Text(
+                        "   ⓘ Note: Tap again to view selected",
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF2E7D32),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      )
+                          : const SizedBox(),
+                      ),
                       SizedBox(height: height),
                     ],
                   ),
@@ -885,7 +895,6 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                         child: Column(
                                           children: [
                                             Container(
-                                                margin: EdgeInsets.only(top: 10),
                                                 child: ListDetails(context, scrollController)),
                                           ],
                                         ),
@@ -1094,12 +1103,11 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
         controller: scrollController,
         child: Column(
           children: [
-            SizedBox(height: BaseUtitiles.getheightofPercentage(context, 5)),
+            SizedBox(height: BaseUtitiles.getheightofPercentage(context, 4)),
             Container(
               height: MediaQuery.of(context).size.height * 0.79,
               child: Obx(() => ListView.builder(
                 shrinkWrap: true,
-                // padding: EdgeInsets.only(bottom: 50   ),
                 physics: BouncingScrollPhysics(),
                 itemCount:mrn_request_controller
                     .Material_itemview_GetDbList
