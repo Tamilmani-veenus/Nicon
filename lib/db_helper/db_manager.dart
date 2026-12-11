@@ -160,6 +160,11 @@ class DBManager {
     return await connection?.update(table, data, where: 'transferDetId=?', whereArgs: [data['transferDetId']]);
   }
 
+  PoRateAmdUpdateTableIdwise(table, data) async {
+    var connection =  _database;
+    return await connection?.update(table, data, where: 'amDetId=?', whereArgs: [data['amDetId']]);
+  }
+
   companyNMrTableIdwise(table, data) async {
     var connection =  _database;
     return await connection?.update(table, data, where: 'labourId=?', whereArgs: [data['labourId']]);

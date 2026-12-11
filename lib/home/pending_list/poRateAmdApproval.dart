@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/services.dart';
 import '../../../../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
@@ -9,11 +7,12 @@ import '../../../constants/ui_constant/icons_const.dart';
 import '../../controller/poRateAmdController.dart';
 import '../../utilities/baseutitiles.dart';
 import '../../utilities/common_date_fields.dart';
+import '../menu/materials/supplier_bill_approval/supplier_bill_entry.dart';
 
 class PORateAmdEntryScreen extends StatefulWidget {
   final String heading;
-
-  const PORateAmdEntryScreen({Key? key,required this.heading}) : super(key: key);
+  final int poId;
+  const PORateAmdEntryScreen({Key? key,required this.heading,required this.poId}) : super(key: key);
 
   @override
   State<PORateAmdEntryScreen> createState() => _PORateAmdEntryScreenState();
@@ -29,7 +28,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
       poRateAmdController.poId.value=0;
       if(poRateAmdController.saveButton.value == RequestConstant.APPROVAL){
         poRateAmdController.poRateAmdMasList.forEach((element) {
-          poRateAmdController.poId.value=element.purOrdmasId;
+          poRateAmdController.poId.value=widget.poId;
           poRateAmdController.amdNoController.text=element.purAmdno;
           poRateAmdController.selectedProjectId.value = element.projectid;
           poRateAmdController.projectController.text=element.projectName.toString();
@@ -37,8 +36,8 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
           poRateAmdController.siteController.text=element.siteName.toString();
           poRateAmdController.supplierController.text=element.supplierName;
           poRateAmdController.poNoController.text=element.purOrdNo;
-          poRateAmdController.poDateController.text = element.purOrdDate;
-          poRateAmdController.amdDateControlelr.text = element.amdDate;
+          poRateAmdController.poDateController.text = CommonDateUtils.formatApiDates(element.purOrdDate);
+          poRateAmdController.amdDateControlelr.text = CommonDateUtils.formatApiDates(element.amdDate);
           poRateAmdController.amdTypeController.text = "DIRECT";
           poRateAmdController.remarksController.text = element.remarks;
         });
@@ -51,6 +50,8 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final double height = MediaQuery.of(context).size.height * 50 / 100;
+
     return GestureDetector(
       onTap: (){
         FocusScopeNode currentFocus = FocusScope.of(context);
@@ -96,11 +97,10 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
           ),
           body: Form(
             key: _formKey,
-            child: SingleChildScrollView(
-              child:
-              Stack(
-                children: [
-                  Column(
+            child: Stack(
+              children: [
+                SingleChildScrollView(
+                  child: Column(
                     children: <Widget>[
                       SizedBox(height: 40),
                       Container(
@@ -125,7 +125,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                           ],
                         ),
                       ),
-
+                              
                       Container(
                         margin: EdgeInsets.only(top: 5, left: 10),
                         child: Card(
@@ -160,7 +160,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                           ),
                         ),
                       ),
-
+                              
                       Container(
                         margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                         child: Card(
@@ -199,12 +199,12 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                                 }
                                 return null;
                               },
-
+                              
                             ),
                           ),
                         ),
                       ),
-
+                              
                       Container(
                         margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                         child: Card(
@@ -239,7 +239,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                           ),
                         ),
                       ),
-
+                              
                       Container(
                         margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                         child: Card(
@@ -277,12 +277,12 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                                 }
                                 return null;
                               },
-
+                              
                             ),
                           ),
                         ),
                       ),
-
+                              
                       Container(
                         margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                         child: Card(
@@ -320,12 +320,12 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                                 }
                                 return null;
                               },
-
+                              
                             ),
                           ),
                         ),
                       ),
-
+                              
                       Container(
                         margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                         child: Card(
@@ -367,7 +367,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                           ),
                         ),
                       ),
-
+                              
                       CommonDateFields(
                         date1: CommonDateFieldConfig(
                           title: "Amendment Date",
@@ -387,7 +387,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                           },
                         ),
                       ),
-
+                              
                       Container(
                         margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                         child: Card(
@@ -425,7 +425,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                                 }
                                 return null;
                               },
-
+                              
                             ),
                           ),
                         ),
@@ -465,74 +465,121 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                           ),
                         ),
                       ),
+                      SizedBox(height: 10,),
+                      InkWell(
+                        child: Container(
+                          margin: EdgeInsets.only(left: 20, right: 20),
+                          width:
+                          BaseUtitiles.getWidthtofPercentage(context, 32),
+                          height:
+                          BaseUtitiles.getheightofPercentage(context, 5),
+                          decoration: BoxDecoration(
+                              borderRadius:
+                              BorderRadius.all(Radius.circular(10)),
+                              color: Theme.of(context).primaryColor),
+                          alignment: Alignment.center,
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Icon(
+                                Icons.image_outlined,
+                                color: Colors.white,
+                                size: 20,
+                              ),
+                              Text(
+                                "View Images",
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: RequestConstant.Lable_Font_SIZE,
+                                    color: Colors.white),
+                              )
+                            ],
+                          ),
+                        ),
+                        onTap: () async {
+                          await poRateAmdController
+                              .getPORateAmdInwImgList(
+                            poRateAmdController
+                                .poRateAmdMasList[0].purOrdmasId
+                          );
+                              
+                          showDialog(
+                            context: context,
+                            builder: (context) => SelectTypeDialog(
+                              imagePaths: poRateAmdController.inwardImageMap[poRateAmdController
+                                  .poRateAmdMasList[0].purOrdmasId] ?? []
+                                  ,type: "Inward",
+                            ),
+                          );
+                        },
+                      ),
+                      SizedBox(height: height),
                     ],
                   ),
-                  Visibility(
-                      // visible: poRateAmdController.poRateAmdDetList.value.isEmpty ? false : true,
-                      child: SizedBox(
-                        height: BaseUtitiles.getheightofPercentage(context, 100),
-                        child: DraggableScrollableSheet(
-                          minChildSize: 0.1,
-                          maxChildSize: 0.9,
-                          initialChildSize: 0.3,
-                          builder: (BuildContext context,
-                              ScrollController scrollController) {
-                            return Container(
-                              decoration: const BoxDecoration(
-                                color: Setmybackground,
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(40.0),
-                                  topRight: Radius.circular(40.0),
-                                ),
-                              ),
-                              child: Stack(
+                ),
+                SizedBox(
+                  height: BaseUtitiles.getheightofPercentage(context, 100),
+                  child: DraggableScrollableSheet(
+                    minChildSize: 0.1,
+                    maxChildSize: 0.9,
+                    initialChildSize: 0.3,
+                    builder: (BuildContext context,
+                        ScrollController scrollController) {
+                      return Container(
+                        decoration: const BoxDecoration(
+                          color: Setmybackground,
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(40.0),
+                            topRight: Radius.circular(40.0),
+                          ),
+                        ),
+                        child: Stack(
+                          children: [
+                            SingleChildScrollView(
+                              controller: scrollController,
+                              child: Column(
                                 children: [
-                                  SingleChildScrollView(
-                                    controller: scrollController,
-                                    child: Column(
-                                      children: [
-                                        const SizedBox(height: 5),
-                                        Container(
-                                            margin: const EdgeInsets.only(top: 10, bottom: 10),
-                                            child: ListDetails(context, scrollController)
-                                          ),
-                                      ],
+                                  const SizedBox(height: 5),
+                                  Container(
+                                      margin: const EdgeInsets.only(top: 10, bottom: 10),
+                                      child: ListDetails(context, scrollController)
                                     ),
-                                  ),
-                                  IgnorePointer(
-                                    child: Container(
-                                      decoration: const BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.only(
-                                          topLeft: Radius.circular(40.0),
-                                          topRight: Radius.circular(40.0),
-                                        ),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                        MainAxisAlignment.center,
-                                        children: [
-                                          Container(
-                                            margin: const EdgeInsets.only(top: 20, bottom: 20),
-                                            height: 5,
-                                            width: 60,
-                                            decoration: BoxDecoration(
-                                                borderRadius:
-                                                BorderRadius.circular(10),
-                                                color: Colors.grey),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
                                 ],
                               ),
-                            );
-                          },
+                            ),
+                            IgnorePointer(
+                              child: Container(
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(40.0),
+                                    topRight: Radius.circular(40.0),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      margin: const EdgeInsets.only(top: 20, bottom: 20),
+                                      height: 5,
+                                      width: 60,
+                                      decoration: BoxDecoration(
+                                          borderRadius:
+                                          BorderRadius.circular(10),
+                                          color: Colors.grey),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      )),
-                ],
-              ),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -608,7 +655,6 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
 
                         Column(
                           children: [
-                            // Row 1
                             Row(
                               children: [
                                 Expanded(
@@ -627,8 +673,6 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                                 ),
                               ],
                             ),
-
-                            // Row 2
                             Row(
                               children: [
                                 Expanded(
@@ -647,8 +691,6 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                                 ),
                               ],
                             ),
-
-                            // Row 3
                             Row(
                               children: [
                                 Expanded(
@@ -667,15 +709,20 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                                 ),
                               ],
                             ),
-
-                            // Row 4
                             Row(
                               children: [
                                 Expanded(
                                   child: horizontalInput(
                                     label: "Amd S-GST%",
                                     controller: poRateAmdController.amdS_GSTListController[index],
-                                    readOnly: false,
+                                    readOnly: poRateAmdController.isIGSTEntered[index],
+                                    onChanged: (value) {
+                                      poRateAmdController.isSGSTEntered[index] = value.trim().isNotEmpty;
+                                      setState(() {
+                                        poRateAmdController.amdC_GSTListController[index].text = value;
+                                        poRateAmdController.updateGSTRevised(index);
+                                      });
+                                    },
                                   ),
                                 ),
                                 Expanded(
@@ -687,15 +734,19 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                                 ),
                               ],
                             ),
-
-                            // Row 5
                             Row(
                               children: [
                                 Expanded(
                                   child: horizontalInput(
                                     label: "Amd I-GST%",
                                     controller: poRateAmdController.amdI_GSTListController[index],
-                                    readOnly: false,
+                                    readOnly: poRateAmdController.isSGSTEntered[index],
+                                    onChanged: (value) {
+                                      poRateAmdController.isIGSTEntered[index] = value.trim().isNotEmpty;
+                                      setState(() {
+                                        poRateAmdController.updateGSTRevised(index);
+                                      });
+                                    },
                                   ),
                                 ),
                                 Expanded(
@@ -721,6 +772,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
     required String label,
     required TextEditingController controller,
     bool readOnly = true,
+    ValueChanged<String>? onChanged,
   }) {
     return Padding(
       padding: const EdgeInsets.only(left: 5, right: 5, top: 6),
@@ -743,6 +795,7 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
               child: TextField(
                 controller: controller,
                 readOnly: readOnly,
+                onChanged: onChanged,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: Colors.black,
@@ -753,7 +806,8 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                   decimal: true,
                 ),
                 decoration: InputDecoration(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 5),
+                  contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 5),
                   enabledBorder: OutlineInputBorder(
                     borderSide: BorderSide(
                       color: Theme.of(context).primaryColor,
@@ -782,28 +836,37 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Flexible(
-          //   child: Text(
-          //     "GST Revised",
-          //     overflow: TextOverflow.ellipsis,
-          //     maxLines: 1,
-          //     style: const TextStyle(
-          //       color: Colors.black,
-          //       fontSize: 9,
-          //       fontWeight: FontWeight.w500,
-          //     ),
-          //   ),
-          // ),
+          Flexible(
+            child: Text(
+              "GST Revised",
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+              style: const TextStyle(
+                color: Colors.black,
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          SizedBox(width: 15,),
           Transform.scale(
-            scale: 0.8,
+            scale: 0.9,
             child: Checkbox(
                 value: poRateAmdController.gstCheckList[index],
                 activeColor: Theme.of(context).primaryColor,
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 visualDensity: VisualDensity.compact,
-                onChanged: (value) {
-                  poRateAmdController.gstCheckList[index] =
-                      value ?? false;
+                onChanged: (value) async {
+                  print("XXXXXXXXX...${poRateAmdController.gstCheckList[index]}");
+                  print("XXXXXXXXX...${value}");
+                  setState(() {
+                    poRateAmdController.gstCheckList[index] =
+                        value ?? false;
+                    poRateAmdController
+                        .readListdata[index]
+                        .gstCheck = value ?? false;
+                  });
+                  await poRateAmdController.updateDetTable();
                 },
             ),
           ),
@@ -844,9 +907,11 @@ class _PORateAmdEntryScreenState extends State<PORateAmdEntryScreen> {
                         onPressed: () async {
                           if (_formKey.currentState!.validate()) {
                             if (await BaseUtitiles.checkNetworkAndShowLoader(context)) {
-                              await poRateAmdController.getPoRateAmdDet(poRateAmdController.poId.value);
-                              // await poRateAmdController.Save_EntryScreen(
-                              //     context, poRateAmdController.poId.value);
+                              // await poRateAmdController.getPoRateAmdDet(poRateAmdController.poId.value);
+                              // await poRateAmdController.SaveDetTable();
+                              await poRateAmdController.getDetTablesDatas();
+                              await poRateAmdController.Save_EntryScreen(
+                                  context, poRateAmdController.poId.value);
                             } }
                         },
                         child: Text(

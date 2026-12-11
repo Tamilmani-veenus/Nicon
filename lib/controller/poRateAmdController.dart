@@ -46,11 +46,15 @@ class PoRateAmdController extends GetxController{
   RxList<MaterialPurOrdAmdDetLink> getTransferDetList = <MaterialPurOrdAmdDetLink>[].obs;
 
   late List<PoRateAmdDetTableModel> poRateAmdDetModelList = <PoRateAmdDetTableModel>[];
+  late List<PoRateAmdDetTableModel> UpdateModelList = <PoRateAmdDetTableModel>[];
+
   List porateAmdDetReadList = <PoRateAmdDetTableModel>[];
   RxList readListdata = [].obs;
   var poRateAmdDetModel = PoRateAmdDetTableModel();
   var porateAmdDetService = PoRateAmdApproval_DetService();
 
+  final RxList<bool> isSGSTEntered = <bool>[].obs;
+  final RxList<bool> isIGSTEntered = <bool>[].obs;
 
   final RxMap<int, List<String>> inwardImageMap =
       <int, List<String>>{}.obs;
@@ -72,7 +76,7 @@ class PoRateAmdController extends GetxController{
             await Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => PORateAmdEntryScreen(heading: MenuName)));
+                    builder: (context) => PORateAmdEntryScreen(heading: MenuName,poId: trId,)));
           } else {
             BaseUtitiles.showToast("No Data Found");
           }
@@ -112,6 +116,7 @@ class PoRateAmdController extends GetxController{
     poRateAmdDetModelList.clear();
     poRateAmdDetList.forEach((val) {
       poRateAmdDetModel = PoRateAmdDetTableModel();
+      poRateAmdDetModel.detId = val.id;
       poRateAmdDetModel.amDetId = val.amdDetId;
       poRateAmdDetModel.itemId = val.itemid;
       poRateAmdDetModel.itemName = val.itemname.toString();
@@ -126,8 +131,7 @@ class PoRateAmdController extends GetxController{
       poRateAmdDetModel.IGSTPercentage=val.igstPercentage;
       poRateAmdDetModel.AMDRate=val.amdRate;
       poRateAmdDetModel.discPer=0.0;
-      poRateAmdDetModel.gstCheck=val.gstChk;
-
+      poRateAmdDetModel.gstCheck=false;
       poRateAmdDetModelList.add(poRateAmdDetModel);
     });
     var savedatas = await porateAmdDetService.PoRateAmd_DetTable_Save(poRateAmdDetModelList);
@@ -141,6 +145,7 @@ class PoRateAmdController extends GetxController{
     porateAmdDetReadList = <PoRateAmdDetTableModel>[];
     datas.forEach((user) {
       poRateAmdDetModel = PoRateAmdDetTableModel();
+      poRateAmdDetModel.detId = user["detId"];
       poRateAmdDetModel.amDetId = user['amDetId'];
       poRateAmdDetModel.itemId = user['itemId'];
       poRateAmdDetModel.itemName = user['itemName'];
@@ -151,17 +156,64 @@ class PoRateAmdController extends GetxController{
       poRateAmdDetModel.CGSTPer = user['CGSTPer'];
       poRateAmdDetModel.IGSTPer = user['IGSTPer'];
       poRateAmdDetModel.AMDRate = user['AMDRate'];
+      poRateAmdDetModel.discPer = user["discPer"];
       poRateAmdDetModel.SGSTPercentage = user['SGSTPercentage'];
       poRateAmdDetModel.CGSTPercentage = user['CGSTPercentage'];
       poRateAmdDetModel.IGSTPercentage = user['IGSTPercentage'];
-      // poRateAmdDetModel.SitChk = user['SitChk'];
+      poRateAmdDetModel.gstCheck = user['gstCheck'] == 1;
       porateAmdDetReadList.add(poRateAmdDetModel);
       readListdata.value = porateAmdDetReadList;
     });
     setTextControllersValue();
   }
 
+  void updateGSTRevised(int index) {
+    final sGST = amdS_GSTListController[index].text.trim();
+    final cGST = amdC_GSTListController[index].text.trim();
+    final iGST = amdI_GSTListController[index].text.trim();
+
+    final isGSTAvailable = sGST.isNotEmpty ||
+        cGST.isNotEmpty ||
+        iGST.isNotEmpty;
+
+    gstCheckList[index] = isGSTAvailable;
+    readListdata[index].gstCheck = isGSTAvailable;
+  }
+
+  updateDetTable() async {
+    UpdateModelList.clear();
+    for (var n = 0; n < readListdata.length; n++) {
+      textControllersInitiate();
+      poRateAmdDetModel = PoRateAmdDetTableModel();
+      poRateAmdDetModel.detId = readListdata[n].detId;
+      poRateAmdDetModel.amDetId = readListdata[n].amDetId;
+      poRateAmdDetModel.itemId = readListdata[n].itemId;
+      poRateAmdDetModel.itemName = readListdata[n].itemName.toString();
+      poRateAmdDetModel.scale = readListdata[n].scale;
+      poRateAmdDetModel.scaleName = readListdata[n].scaleName.toString();
+      poRateAmdDetModel.poRate = readListdata[n].poRate;
+      poRateAmdDetModel.SGSTPer = readListdata[n].SGSTPer;
+      poRateAmdDetModel.CGSTPer = readListdata[n].CGSTPer;
+      poRateAmdDetModel.IGSTPer = readListdata[n].IGSTPer;
+      poRateAmdDetModel.AMDRate = double.parse(amdRateListController[n].text != "" ? amdRateListController[n].text : "0");
+      poRateAmdDetModel.SGSTPercentage = double.parse(amdS_GSTListController[n].text != "" ? amdS_GSTListController[n].text : "0");
+      poRateAmdDetModel.CGSTPercentage = double.parse(amdC_GSTListController[n].text != "" ? amdC_GSTListController[n].text : "0");
+      poRateAmdDetModel.IGSTPercentage = double.parse(amdI_GSTListController[n].text != "" ? amdI_GSTListController[n].text : "0");
+      poRateAmdDetModel.discPer = double.parse(discPerListController[n].text != "" ? discPerListController[n].text : "0");
+      poRateAmdDetModel.gstCheck = gstCheckList[n];
+      UpdateModelList.add(poRateAmdDetModel);
+    }
+    await porateAmdDetService.PoRateAmd_DetTable_Update(UpdateModelList);
+  }
+
   setTextControllersValue() async {
+    isSGSTEntered.clear();
+    isIGSTEntered.clear();
+    gstCheckList.clear();
+    for (int i = 0; i < readListdata.length; i++) {
+      isSGSTEntered.add(false);
+      isIGSTEntered.add(false);
+    }
     for (var index = 0; index < readListdata.length; index++) {
       textControllersInitiate();
       poRateListController[index].text = readListdata[index].poRate.toString();
@@ -173,6 +225,8 @@ class PoRateAmdController extends GetxController{
       amdC_GSTListController[index].text = readListdata[index].CGSTPercentage.toString();
       amdI_GSTListController[index].text = readListdata[index].IGSTPercentage.toString();
       discPerListController[index].text = readListdata[index].IGSTPercentage.toString();
+      gstCheckList.add(readListdata[index].gstCheck);
+      updateGSTRevised(index);
     }
   }
 
@@ -186,6 +240,10 @@ class PoRateAmdController extends GetxController{
     amdI_GSTListController.add(TextEditingController());
     discPerListController.add(TextEditingController());
     c_GSTListController.add(TextEditingController());
+  }
+
+  deleteDetTableDatas() async {
+    await porateAmdDetService.PoRateAmd_Dettable_delete();
   }
 
   Future getPoQtyAmdInwList(poMasId,poDetId,mId) async {
@@ -210,10 +268,10 @@ class PoRateAmdController extends GetxController{
     });
   }
 
-  Future<void> getPOQtyAmdInwImgList(int id) async {
+  Future<void> getPORateAmdInwImgList(int id) async {
     try {
       final value =
-      await PendingListProvider.getPOQtyAmdInwImgList(id);
+      await PendingListProvider.getPOQty_RateAmdInwImgList(id,"Rate");
 
       if (value != null && value.isNotEmpty) {
         inwardImageMap[id] = List<String>.from(
@@ -228,63 +286,63 @@ class PoRateAmdController extends GetxController{
     }
   }
 
-  // Future Save_EntryScreen(BuildContext context,int poId) async {
-  //   await Future.delayed(const Duration(seconds:0));
-  //   String body = poQtyAmdSaveModelToJson(PoQtyAmdSaveModel(
-  //     id: poId,
-  //     amdNo: amdNoController.text,
-  //     amdDate: amdDateControlelr.text,
-  //     amdType: poQtyAmdMasList.value[0].amdType.toString().trim(),
-  //     inwardType: poQtyAmdMasList.value[0].inwardType.toString().trim(),
-  //     projectId: selectedProjectId.value,
-  //     siteId: selectedSiteId.value,
-  //     purOrdMasId: poQtyAmdMasList.value[0].purOrdMasId,
-  //     workOrdMasId: poQtyAmdMasList.value[0].workOrdMasId,
-  //     inwardId: poQtyAmdMasList.value[0].inwardId,
-  //     amdStatus: "Y",
-  //     totalAmount: 0,
-  //     remarks: remarksController.text,
-  //     materialPurOrdAmdDetLink: getDetDetails(poId),
-  //   ));
-  //   final list = await PendingListProvider.poQtyAmd_SaveApi(poId,body);
-  //   if (list != null) {
-  //     if(list["success"] == true){
-  //       BaseUtitiles.showToast(list["result"]);
-  //       BaseUtitiles.popMultiple(context, count: 4);
-  //       await pendingListController.getPendingList();
-  //     }
-  //     else {
-  //       BaseUtitiles.showToast(list["message"] ?? 'Something went wrong..');
-  //       BaseUtitiles.popMultiple(context, count: 2);
-  //     }
-  //   }
-  //   else {
-  //     BaseUtitiles.showToast("Something went wrong..");
-  //     BaseUtitiles.popMultiple(context, count: 3);
-  //   }
-  // }
-  //
-  // List<MaterialPurOrdAmdDetLink>? getDetDetails(poId) {
-  //   getTransferDetList.clear();
-  //   for (int index = 0; index < poQtyAmdDetList.length; index++) {
-  //     var list = MaterialPurOrdAmdDetLink(
-  //       id: poId,
-  //       materialPurOrdAmdMasId: poId,
-  //       purOrdDetId: poQtyAmdDetList[index].purOrdDetId,
-  //       workOrdDetId: poQtyAmdDetList[index].workOrdDetId,
-  //       materialId: poQtyAmdDetList[index].materialid,
-  //       scaleId: poQtyAmdDetList[index].scale,
-  //       addQty: poQtyAmdDetList[index].adDqty,
-  //       lessQty: poQtyAmdDetList[index].lesSqty,
-  //       rate: poQtyAmdDetList[index].rate,
-  //       sgstPercentage: poQtyAmdDetList[index].sgstPercentage,
-  //       cgstPercentage: poQtyAmdDetList[index].cgstPercentage,
-  //       igstPercentage: poQtyAmdDetList[index].igstPercentage,
-  //       discntPercentage: poQtyAmdDetList[index].discntPercentage,
-  //       gstRevised: poQtyAmdDetList[index].gstRevised,
-  //     );
-  //     getTransferDetList.add(list);
-  //   }
-  //   return getTransferDetList.value;
-  // }
+  Future Save_EntryScreen(BuildContext context,int poId) async {
+    await Future.delayed(const Duration(seconds:0));
+    String body = poQtyAmdSaveModelToJson(PoQtyAmdSaveModel(
+      id: poId,
+      amdNo: amdNoController.text,
+      amdDate: amdDateControlelr.text,
+      amdType: "R",
+      inwardType: "P",
+      projectId: selectedProjectId.value,
+      siteId: selectedSiteId.value,
+      purOrdMasId: poRateAmdMasList.value[0].purOrdmasId,
+      workOrdMasId: 0,
+      inwardId: 0,
+      amdStatus: "Y",
+      totalAmount: 0,
+      remarks: remarksController.text,
+      materialPurOrdAmdDetLink: getDetDetails(poId),
+    ));
+    final list = await PendingListProvider.poQtyAmd_SaveApi(poId,body);
+    if (list != null) {
+      if(list["success"] == true){
+        BaseUtitiles.showToast(list["result"]);
+        BaseUtitiles.popMultiple(context, count: 4);
+        await pendingListController.getPendingList();
+      }
+      else {
+        BaseUtitiles.showToast(list["message"] ?? 'Something went wrong..');
+        BaseUtitiles.popMultiple(context, count: 2);
+      }
+    }
+    else {
+      BaseUtitiles.showToast("Something went wrong..");
+      BaseUtitiles.popMultiple(context, count: 3);
+    }
+  }
+
+  List<MaterialPurOrdAmdDetLink>? getDetDetails(poId) {
+    getTransferDetList.clear();
+    for (int index = 0; index < readListdata.length; index++) {
+      var list = MaterialPurOrdAmdDetLink(
+        detId: readListdata[index].detId,
+        materialPurOrdAmdMasId: poId,
+        purOrdDetId: readListdata[index].detId,
+        workOrdDetId: 0,
+        materialId: readListdata[index].itemId,
+        scaleId: readListdata[index].scale,
+        addQty: 0,
+        lessQty: 0,
+        rate: readListdata[index].AMDRate,
+        sgstPercentage: readListdata[index].SGSTPercentage,
+        cgstPercentage: readListdata[index].CGSTPercentage,
+        igstPercentage: readListdata[index].IGSTPercentage,
+        discntPercentage: readListdata[index].discPer,
+        gstRevised: readListdata[index].gstCheck,
+      );
+      getTransferDetList.add(list);
+    }
+    return getTransferDetList.value;
+  }
 }

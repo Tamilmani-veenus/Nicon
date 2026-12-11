@@ -182,9 +182,14 @@ class PendingListProvider {
     }
   }
 
-  static Future<dynamic> getPOQtyAmdInwImgList(int id) async {
+  static Future<dynamic> getPOQty_RateAmdInwImgList(int id,type) async {
     try {
-      final value = await ApiManager.getAPICall(ApiConstant.GETPPOQTYAMD_IMWIMGLIST + "?id=$id");
+      final value = await ApiManager.getAPICall(
+        (type == "Qty"
+            ? ApiConstant.GETPPOQTYAMD_IMWIMGLIST
+            : ApiConstant.GETPPORATEAMD_IMWIMGLIST) +
+            "?id=$id",
+      );
       print('API Response: ${value}');
       return jsonDecode(value);
 
