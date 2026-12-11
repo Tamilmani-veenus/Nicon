@@ -1257,20 +1257,28 @@ class BaseUtitiles {
     }
   }
 
-  static sitePopupAlert(String value,list)  {
+  static sitePopupAlert(String value, list, {type}) {
     dummyListData.value.clear();
-    if (value.isNotEmpty) {
+
+    if (value.trim().isNotEmpty) {
+      final searchValue = value.trim().toLowerCase();
+
       list.forEach((item) {
-        if (item.siteName.toString().toLowerCase().contains(value) ||
-            item.siteName.toString().toUpperCase().contains(value))
-        {
-          dummyListData.value.add(item);
+        if (type == "SubHead") {
+          if (item['id'].toString().toLowerCase().contains(searchValue) ||
+              item['subName'].toString().trim().toLowerCase().contains(searchValue)) {
+            dummyListData.value.add(item);
+          }
+        } else {
+          if (item.siteName.toString().trim().toLowerCase().contains(searchValue)) {
+            dummyListData.value.add(item);
+          }
         }
       });
-      return  dummyListData.value;
-    }
-    else {
-      return  list;
+
+      return dummyListData.value;
+    } else {
+      return list;
     }
   }
 

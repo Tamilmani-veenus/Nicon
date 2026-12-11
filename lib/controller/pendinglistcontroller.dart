@@ -328,7 +328,6 @@ class PendingListController extends GetxController {
         "approveStatus": "Y",
       };
     }).toList();
-    print("eeeee...${body}");
 
     var response =
         await PendingListProvider.putListApproval(jsonEncode(body), type);

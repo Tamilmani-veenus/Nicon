@@ -241,7 +241,6 @@ class MachineryBillProvider {
       else {
         response = await ApiManager.putUpdateAPIButton("${ApiConstant.MACHINERY_BILL_UPDATE}?id=$reqId", body);
       }
-      print("eeeee...${response}");
       return jsonDecode(response);
     }
     catch (error) {

@@ -30,9 +30,13 @@ class MRN_Request_Controller extends GetxController {
   final DuedateController = TextEditingController();
   final preparedbyController = TextEditingController();
   final ReqTypeController = TextEditingController();
+  final MrnTypeController = TextEditingController();
+  final subHeadController = TextEditingController();
 
   RxString ReqType = "".obs;
+  RxString MrnType = "".obs;
   int checklist = 0;
+  RxInt subHeadId = 0.obs;
   bool quaCheck = false;
   bool willPop = false;
 
@@ -69,6 +73,7 @@ class MRN_Request_Controller extends GetxController {
   RxList getmaterialvalue = [].obs;
   RxList MrnReqEtyList = [].obs;
   RxList mainEtyList = [].obs;
+  RxList subHeadList = [].obs;
   RxList StoreList = [].obs;
   RxList Material_EditListApiValue = [].obs;
   RxList pendingAllDatasList = [].obs;
@@ -107,6 +112,24 @@ class MRN_Request_Controller extends GetxController {
         }
       } else {
         BaseUtitiles.showToast(response.message ?? "Something went wrong..");
+      }
+    } else {
+      BaseUtitiles.showToast("Something went wrong..");
+    }
+  }
+
+  Future getSubHeadList() async {
+    subHeadList.value=[];
+    var response = await Mrn_Req_provider.getSubHeadAPIList(ReqType.value=="CP");
+    if (response != null) {
+      if (response["success"] == true) {
+        if (response["result"].isNotEmpty) {
+          subHeadList.assignAll(response["result"]);
+        } else {
+          BaseUtitiles.showToast("No Data Found");
+        }
+      } else {
+        BaseUtitiles.showToast(response["message"] ?? "Something went wrong..");
       }
     } else {
       BaseUtitiles.showToast("Something went wrong..");
@@ -356,7 +379,6 @@ class MRN_Request_Controller extends GetxController {
     if(itemcount>0){
       BaseUtitiles.showToast(itemcount.toString() + " Materials doesn't have a balqty");
     }
-    print("eeeee...${materialTableList.length}");
     return Navigator.pop(context, savedatas);
   }
 

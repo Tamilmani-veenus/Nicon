@@ -26,6 +26,16 @@ class Mrn_Req_provider{
     }
   }
 
+  static Future getSubHeadAPIList(bool type) async {
+    try {
+      var value = await ApiManager.getAPICall("${ApiConstant.GETSUBHEAD_LIST}?asset=$type");
+      return jsonDecode(value);
+    } catch (error) {
+      print(error);
+      return null;
+    }
+  }
+
   static Future<dynamic> getCheckApprovalLevel() async {
     try {
       var value = await ApiManager.getAPICall(ApiConstant.GET_CHECKAPPROVALLEVELAPI);
