@@ -9,10 +9,11 @@ class PoRateAmdDetTableModel{
   double? CGSTPer;
   double? IGSTPer;
   double? AMDRate;
+  double? discPer;
   double? SGSTPercentage;
   double? CGSTPercentage;
   double? IGSTPercentage;
-  // bool? SitChk;
+  bool? gstCheck;
 
   PoRateAmdDetTableModelMap() {
     var mapping = Map<String, dynamic>();
@@ -26,10 +27,11 @@ class PoRateAmdDetTableModel{
     mapping['CGSTPer'] = CGSTPer != null ? CGSTPer : null;
     mapping['IGSTPer'] = IGSTPer != null ? IGSTPer : null;
     mapping['AMDRate'] = AMDRate != null ? AMDRate : null;
+    mapping['discPer'] = discPer != null ? discPer : null;
     mapping['SGSTPercentage'] = SGSTPercentage != null ? SGSTPercentage : null;
     mapping['CGSTPercentage'] = CGSTPercentage != null ? CGSTPercentage : null;
     mapping['IGSTPercentage'] = IGSTPercentage != null ? IGSTPercentage : null;
-    // mapping['SitChk'] = SitChk != null ? SitChk : null;
+    mapping['gstCheck'] = gstCheck != null ? gstCheck : null;
     return mapping;
   }
 }

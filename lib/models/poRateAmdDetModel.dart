@@ -47,7 +47,7 @@ class Result {
   double? sgstPercentage;
   double? cgstPercentage;
   double? igstPercentage;
-  bool? sitChk;
+  bool? gstChk;
 
   Result({
     this.id,
@@ -64,7 +64,7 @@ class Result {
     this.sgstPercentage,
     this.cgstPercentage,
     this.igstPercentage,
-    this.sitChk,
+    this.gstChk,
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
@@ -82,7 +82,7 @@ class Result {
     sgstPercentage: json["SGSTPercentage"],
     cgstPercentage: json["CGSTPercentage"],
     igstPercentage: json["IGSTPercentage"],
-    sitChk: json["SitChk"],
+    gstChk: json["SitChk"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -100,6 +100,6 @@ class Result {
     "SGSTPercentage": sgstPercentage,
     "CGSTPercentage": cgstPercentage,
     "IGSTPercentage": igstPercentage,
-    "SitChk": sitChk,
+    "SitChk": gstChk,
   };
 }

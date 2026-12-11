@@ -41,6 +41,7 @@ class PoRateAmdController extends GetxController{
   List<TextEditingController> amdC_GSTListController = [];
   List<TextEditingController> amdI_GSTListController = [];
   List<TextEditingController> poRateListController = [];
+  List<bool> gstCheckList = [];
 
   RxList<MaterialPurOrdAmdDetLink> getTransferDetList = <MaterialPurOrdAmdDetLink>[].obs;
 
@@ -124,7 +125,8 @@ class PoRateAmdController extends GetxController{
       poRateAmdDetModel.CGSTPercentage=val.cgstPercentage;
       poRateAmdDetModel.IGSTPercentage=val.igstPercentage;
       poRateAmdDetModel.AMDRate=val.amdRate;
-      // poRateAmdDetModel.SGSTPer=val.ackRemarks;
+      poRateAmdDetModel.discPer=0.0;
+      poRateAmdDetModel.gstCheck=val.gstChk;
 
       poRateAmdDetModelList.add(poRateAmdDetModel);
     });
@@ -163,14 +165,14 @@ class PoRateAmdController extends GetxController{
     for (var index = 0; index < readListdata.length; index++) {
       textControllersInitiate();
       poRateListController[index].text = readListdata[index].poRate.toString();
-      s_GSTListController[index].text = readListdata[index].sgstPer.toString();
-      c_GSTListController[index].text = readListdata[index].cgstPer.toString();
-      i_GSTListController[index].text = readListdata[index].igstPer.toString();
-      amdRateListController[index].text = readListdata[index].amdRate.toString();
-      amdS_GSTListController[index].text = readListdata[index].sgstPercentage.toString();
-      amdC_GSTListController[index].text = readListdata[index].cgstPercentage.toString();
-      amdI_GSTListController[index].text = readListdata[index].igstPercentage.toString();
-      discPerListController[index].text = readListdata[index].detRemarks.toString();
+      s_GSTListController[index].text = readListdata[index].SGSTPer.toString();
+      c_GSTListController[index].text = readListdata[index].CGSTPer.toString();
+      i_GSTListController[index].text = readListdata[index].IGSTPer.toString();
+      amdRateListController[index].text = readListdata[index].AMDRate.toString();
+      amdS_GSTListController[index].text = readListdata[index].SGSTPercentage.toString();
+      amdC_GSTListController[index].text = readListdata[index].CGSTPercentage.toString();
+      amdI_GSTListController[index].text = readListdata[index].IGSTPercentage.toString();
+      discPerListController[index].text = readListdata[index].IGSTPercentage.toString();
     }
   }
 
