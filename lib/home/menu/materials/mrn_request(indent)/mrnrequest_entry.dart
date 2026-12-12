@@ -94,7 +94,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
       }
 
       if (mrn_request_controller.saveButton.value == RequestConstant.RESUBMIT) {
-        mrn_request_controller.Material_EditListApiValue.forEach((element) {
+        for (var element in mrn_request_controller.Material_EditListApiValue) {
           mrn_request_controller.reqId = element.reqId;
           mrn_request_controller.autoYearWiseNoController.text = element.reqNo;
           mrn_request_controller.RequestDateController.text = element.reqDate;
@@ -112,7 +112,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
           if(AppClient.isAnusamm && mrn_request_controller.ReqType.value == "PO") {
             mrn_request_controller.CheckBalQtyProAndSite();
           }
-        });
+        }
       }
 
       if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY) {
@@ -129,6 +129,8 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
           mrn_request_controller.ReqTypeController.text = element.purchaseType == "PO" ? "General Items" : "Asset Materials";
           mrn_request_controller.ReqType.value = element.purchaseVal.toString();
           mrn_request_controller.RemarksController.text = element.reqRemarks;
+          mrn_request_controller.MrnTypeController.text = element.mrnType.toString()=="0" ?"Direct":"Against Boq";
+          mrn_request_controller.MrnType.value = element.mrnType.toString();
           if(AppClient.isAnusamm && mrn_request_controller.ReqType.value == "PO") {
             mrn_request_controller.CheckBalQtyProAndSite();
           }
@@ -549,113 +551,120 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           ),
                         ),
                       ),
-                      Container(
-                        margin:
-                        const EdgeInsets.only(top: 2, left: 10, right: 10),
-                        child: Card(
-                          shape: RoundedRectangleBorder(
-                            side: const BorderSide(
-                                color: Colors.white70, width: 1),
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          elevation: 3,
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                                top: 3, left: 10, bottom: 5),
-                            child: TextFormField(
-                              autovalidateMode:
-                              AutovalidateMode.always,
-                              readOnly: true,
-                              controller: mrn_request_controller.MrnTypeController,
-                              cursorColor: Colors.black,
-                              style: const TextStyle(color: Colors.black),
-                              decoration: const InputDecoration(
-                                contentPadding: EdgeInsets.zero,
-                                border: InputBorder.none,
-                                labelText: "Mrn Type",
-                                labelStyle: TextStyle(
-                                  color: Colors.grey,
-                                  fontSize: RequestConstant.Lable_Font_SIZE,
+                      if(AppClient.isNicon)...[
+                        Container(
+                          margin:
+                          const EdgeInsets.only(top: 2, left: 10, right: 10),
+                          child: Card(
+                            shape: RoundedRectangleBorder(
+                              side: const BorderSide(
+                                  color: Colors.white70, width: 1),
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                            elevation: 3,
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                  top: 3, left: 10, bottom: 5),
+                              child: TextFormField(
+                                autovalidateMode:
+                                AutovalidateMode.always,
+                                readOnly: true,
+                                controller: mrn_request_controller
+                                    .MrnTypeController,
+                                cursorColor: Colors.black,
+                                style: const TextStyle(color: Colors.black),
+                                decoration: const InputDecoration(
+                                  contentPadding: EdgeInsets.zero,
+                                  border: InputBorder.none,
+                                  labelText: "Mrn Type",
+                                  labelStyle: TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: RequestConstant.Lable_Font_SIZE,
+                                  ),
+                                  prefixIconConstraints:
+                                  BoxConstraints(minWidth: 0, minHeight: 0),
+                                  prefixIcon: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 8, horizontal: 8),
+                                    child: ConstIcons.types,
+                                  ),
                                 ),
-                                prefixIconConstraints:
-                                BoxConstraints(minWidth: 0, minHeight: 0),
-                                prefixIcon: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      vertical: 8, horizontal: 8),
-                                  child: ConstIcons.types,
-                                ),
+                                onTap: () async {
+                                  if (mrn_request_controller.saveButton.value ==
+                                      RequestConstant.VERIFY) {} else {
+                                    showDialog(
+                                        context: context,
+                                        builder: (BuildContext context) {
+                                          return const RequestType_Alert(
+                                              type: "Mrn Type");
+                                        });
+                                  }
+                                },
+                                validator: (value) {
+                                  if (value!.isEmpty ||
+                                      value == "--Select--" ||
+                                      value == "--SELECT--") {
+                                    return '\u26A0 ${RequestConstant.VALIDATE}';
+                                  }
+                                  return null;
+                                },
                               ),
-                              onTap: () async {
-                                if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY) {
-                                } else {
-                                  showDialog(
-                                      context: context,
-                                      builder: (BuildContext context) {
-                                        return const RequestType_Alert(type: "Mrn Type");
-                                      });
-                                }
-                              },
-                              validator: (value) {
-                                if (value!.isEmpty ||
-                                    value == "--Select--" ||
-                                    value == "--SELECT--") {
-                                  return '\u26A0 ${RequestConstant.VALIDATE}';
-                                }
-                                return null;
-                              },
                             ),
                           ),
                         ),
-                      ),
-                      Container(
-                        margin:
-                        const EdgeInsets.only(top: 2, left: 10, right: 10),
-                        child: Card(
-                          shape: RoundedRectangleBorder(
-                            side: const BorderSide(
-                                color: Colors.white70, width: 1),
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          elevation: 3,
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                                top: 3, left: 10, bottom: 5),
-                            child: TextFormField(
-                              autovalidateMode:
-                              AutovalidateMode.always,
-                              readOnly: true,
-                              controller: mrn_request_controller.subHeadController,
-                              cursorColor: Colors.black,
-                              style: const TextStyle(color: Colors.black),
-                              decoration: const InputDecoration(
-                                contentPadding: EdgeInsets.zero,
-                                border: InputBorder.none,
-                                labelText: "Sub Head Name",
-                                labelStyle: TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: RequestConstant.Lable_Font_SIZE),
-                                prefixIconConstraints:
-                                BoxConstraints(minWidth: 0, minHeight: 0),
-                                prefixIcon: Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: 8, horizontal: 8),
-                                    child: ConstIcons.supplierName),
-                              ),
-                              onTap: () async {
-                                  if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY) {
-                                  } else {
-                                    await mrn_request_controller.getSubHeadList();
+                        Container(
+                          margin:
+                          const EdgeInsets.only(top: 2, left: 10, right: 10),
+                          child: Card(
+                            shape: RoundedRectangleBorder(
+                              side: const BorderSide(
+                                  color: Colors.white70, width: 1),
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                            elevation: 3,
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                  top: 3, left: 10, bottom: 5),
+                              child: TextFormField(
+                                autovalidateMode:
+                                AutovalidateMode.always,
+                                readOnly: true,
+                                controller: mrn_request_controller
+                                    .subHeadController,
+                                cursorColor: Colors.black,
+                                style: const TextStyle(color: Colors.black),
+                                decoration: const InputDecoration(
+                                  contentPadding: EdgeInsets.zero,
+                                  border: InputBorder.none,
+                                  labelText: "Sub Head Name",
+                                  labelStyle: TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: RequestConstant
+                                          .Lable_Font_SIZE),
+                                  prefixIconConstraints:
+                                  BoxConstraints(minWidth: 0, minHeight: 0),
+                                  prefixIcon: Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: 8, horizontal: 8),
+                                      child: ConstIcons.supplierName),
+                                ),
+                                onTap: () async {
+                                  if (mrn_request_controller.saveButton.value ==
+                                      RequestConstant.VERIFY) {} else {
+                                    await mrn_request_controller
+                                        .getSubHeadList();
                                     bottomsheetControllers.SubHeadName(
                                         context,
                                         mrn_request_controller
                                             .subHeadList.value);
                                   }
-                              },
+                                },
 
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                      ],
                       Container(
                         margin:
                             const EdgeInsets.only(top: 2, left: 10, right: 10),
@@ -850,7 +859,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                         );
                       }),
 
-                      Obx(() => mrn_request_controller.MrnType.value == "1" && manPowerController.selectedIds.isNotEmpty
+                      Obx(() => (mrn_request_controller.MrnType.value == "1" && manPowerController.selectedIds.isNotEmpty)
                           ? const Text(
                         "   ⓘ Note: Tap again to view selected",
                         style: TextStyle(
