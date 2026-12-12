@@ -533,7 +533,8 @@ class _Subcont_Nmr_EntryScreenState_Site
                               bottomsheetControllers.CompanyName(context,
                                   reportsController.getCompanyDropDownvalue
                                       .value, type: "cashbook");
-                            }},
+                            }
+                            },
                         ),
                       ),
                     ),

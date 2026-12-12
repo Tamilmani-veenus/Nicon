@@ -45,7 +45,6 @@ class SubContAttendanceProvider {
   static Future<dynamic> saveSubContScreenEntryAPI(SubcontEntryScreenSaveRequest data, imagesPath) async {
     try {
       final url =  ApiConstant.SUBCONTLABATTAENDANCE_SAVE_API;
-      print("eeeee....${url}");
 
       final request = http.MultipartRequest(
         'POST',

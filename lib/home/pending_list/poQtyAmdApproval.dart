@@ -597,9 +597,8 @@ class _POQtyAmdEntryScreenState extends State<POQtyAmdEntryScreen> {
                                     item.purOrdDetId,
                                     item.materialid,
                                   );
-                                  await poQtyAmdController.getPOQtyAmdInwImgList(poQtyAmdController.poQtyAmdInwList[0].materialInwardMasId);
-                                  if (context.mounted &&
-                                      poQtyAmdController.poQtyAmdInwList.isNotEmpty) {
+                                  if (context.mounted && poQtyAmdController.poQtyAmdInwList.isNotEmpty) {
+                                    await poQtyAmdController.getPOQtyAmdInwImgList(poQtyAmdController.poQtyAmdInwList[0].materialInwardMasId);
                                     showInwardDetailsDialog(context, item);
                                   }
                                 },

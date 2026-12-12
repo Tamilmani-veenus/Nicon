@@ -13,6 +13,7 @@ import '../../../../controller/bottomsheet_Controllers.dart';
 import '../../../../controller/commonvoucher_controller.dart';
 import '../../../../controller/logincontroller.dart';
 import '../../../../controller/projectcontroller.dart';
+import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/common_date_fields.dart';
 import '../../../../utilities/requestconstant.dart';
@@ -69,7 +70,6 @@ class _AdvReq_voucher_NewState extends State<AdvReq_voucher_New> {
         advanceReqVoucherController_new.createdById.value = 0;
         await autoYearWiseNoController.AutoYearWiseNo("ADVANCE REQ VOUCHER");
         advanceReqVoucherController_new.autoYearWiseNoController.text = autoYearWiseNoController.AdvReqautoYrsWise.value;
-
       }
 
       else if (advanceReqVoucherController_new.saveButton.value == RequestConstant.RESUBMIT || advanceReqVoucherController_new.saveButton.value == RequestConstant.VERIFY
@@ -709,12 +709,12 @@ class _AdvReq_voucher_NewState extends State<AdvReq_voucher_New> {
                                       vertical: 8, horizontal: 8),
                                   child: ConstIcons.remarks),
                             ),
-                            // validator: (value) {
-                            //   if (value!.isEmpty) {
-                            //     return '\u26A0 ${RequestConstant.VALIDATE}';
-                            //   }
-                            //   return null;
-                            // },
+                            validator: (value) {
+                              if (value!.isEmpty && AppClient.isRishi) {
+                                return '\u26A0 ${RequestConstant.VALIDATE}';
+                              }
+                              return null;
+                            },
                           ),
                         ),
                       ),

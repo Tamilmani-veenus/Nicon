@@ -102,8 +102,6 @@ class ApiConstant {
   static String BASE_URL_CORE = "";
   static String Web_URL = "";
 
-
-
   /// ---- Get API's ----
 
   static String get AUTHENTICATION => BASE_URL_CORE + "api/Login/LoginUser";
@@ -219,6 +217,7 @@ class ApiConstant {
   static String get GET_BOQBILL_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetAllSubContractorWorkQty";
   static String get GET_MANPOWER_ENTRY_LIST => BASE_URL_CORE + "api/ManPower/GetAllManPower";
   static String get GET_MANPOWER_LEVEL3_LIST => BASE_URL_CORE + "api/ManPower/GetLevel3ItemManPower";
+  static String get GET_LEVEL3_MRN_LIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetLevel3itemforMRN";
   static String get GETMAC_INDENT_ENTRY_LIST => BASE_URL_CORE + "api/Machinery/GetAllMachineryMaterialMRN";
   static String get GETMAC_DPR_ENTRY_LIST => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/GetAllMachineryDailyWorkMas";
   static String get GETMAC_BILL_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorMachineryBill/GetAllSubContractorMachineryWorkQty";
@@ -280,6 +279,7 @@ class ApiConstant {
   static String get GET_STAFFVOUCHERSITE_EDIT_API => BASE_URL_CORE + "api/StaffVoucher/GetStafVoucherById";
   static String get GET_STAFFVOUCHER_BANKNAMELIST_API => BASE_URL_CORE + "api/GenericMaster/GetBank";
   static String get GETMRNREQUEST_ENTRY_LIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetAllReqOrdMas";
+  static String get GETSUBHEAD_LIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetSubNameBasedonRequestType";
   static String get GET_MATERIAL_EDIT_API => BASE_URL_CORE + "api/MaterialReqOrdMas/GetReqOrdMasById";
   static String get GET_SUPP_BILL_APP_EDIT_API => BASE_URL_CORE + "api/MaterialPurOrdBill/GetMaterialPurchaseOrdBillById";
   static String get GET_SUPP_BILL_DIRECT_APP_EDIT_API => BASE_URL_CORE + "api/MaterialPurOrdBillDirect/GetbyIdMaterialPurchaseOrdBillDirect";

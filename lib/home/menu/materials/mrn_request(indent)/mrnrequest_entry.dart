@@ -18,6 +18,7 @@ import '../../../../../controller/subcontcontroller.dart';
 import '../../../../../utilities/baseutitiles.dart';
 import '../../../../../utilities/requestconstant.dart';
 import '../../../../commonpopup/requesttype_alert.dart';
+import '../../../../controller/man_power_controller.dart';
 import '../../../../controller/menu_controller.dart';
 import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/common_date_fields.dart';
@@ -49,6 +50,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
   BottomsheetControllers bottomsheetControllers =
       Get.put(BottomsheetControllers());
   Menu_Controller menuController = Get.put(Menu_Controller());
+  ManPowerController manPowerController=Get.put(ManPowerController());
 
   final ScrollController scrollController = ScrollController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -59,10 +61,10 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
     var duration = const Duration(seconds: 0);
     Future.delayed(duration, () async {
       mrn_request_controller.CheckmaterialBalQty();
+      mrn_request_controller.subHeadController.text = "--SELECT--";
+      mrn_request_controller.subHeadId.value = 0;
 
       if (mrn_request_controller.saveButton.value == RequestConstant.SUBMIT) {
-        await autoYearWiseNoController.AutoYearWiseNo("MRN INDENT");
-        mrn_request_controller.autoYearWiseNoController.text = autoYearWiseNoController.MRNIndent_autoYrsWise.value;
         mrn_request_controller.reqId = 0;
         mrn_request_controller.delete_MaterialIntent_itemlist_Table();
         mrn_request_controller.Material_itemview_GetDbList.clear();
@@ -82,7 +84,13 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
         siteController.getSiteDropdownvalue.value.clear();
         siteController.Sitename.text = RequestConstant.SELECT;
         siteController.siteDropdownName.clear();
-        bottomsheetControllers.searchcontroller.text = "";
+        mrn_request_controller.MrnTypeController.text = "--SELECT--";
+        mrn_request_controller.MrnType.value = "";
+        manPowerController.selectedIds.value=[];
+        manPowerController.manpowerLevel3ItemList.value=[];
+        await autoYearWiseNoController.AutoYearWiseNo("MRN INDENT");
+        mrn_request_controller.autoYearWiseNoController.text = autoYearWiseNoController.MRNIndent_autoYrsWise.value;
+
       }
 
       if (mrn_request_controller.saveButton.value == RequestConstant.RESUBMIT) {
@@ -99,6 +107,8 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
           mrn_request_controller.ReqTypeController.text = element.purchaseType=="PO"?"General Items":"Asset Materials";
           mrn_request_controller.ReqType.value = element.purchaseVal.toString();
           mrn_request_controller.RemarksController.text = element.reqRemarks;
+          mrn_request_controller.MrnTypeController.text = element.mrnType.toString()=="0" ?"Direct":"Against Boq";
+          mrn_request_controller.MrnType.value = element.mrnType.toString();
           if(AppClient.isAnusamm && mrn_request_controller.ReqType.value == "PO") {
             mrn_request_controller.CheckBalQtyProAndSite();
           }
@@ -106,7 +116,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
       }
 
       if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY) {
-        mrn_request_controller.pendingAllDatasList.forEach((element) {
+        for (var element in mrn_request_controller.pendingAllDatasList) {
           mrn_request_controller.reqId = element.reqId;
           mrn_request_controller.autoYearWiseNoController.text = element.reqNo;
           mrn_request_controller.RequestDateController.text = element.reqDate;
@@ -122,7 +132,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
           if(AppClient.isAnusamm && mrn_request_controller.ReqType.value == "PO") {
             mrn_request_controller.CheckBalQtyProAndSite();
           }
-        });
+        }
       }
 
       if (!mounted) return;
@@ -261,7 +271,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
               body: Stack(children: [
                 SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  child: Column(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
                           height:
@@ -386,8 +396,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                               autovalidateMode:
                                   AutovalidateMode.always,
                               readOnly: true,
-                              controller:
-                                  mrn_request_controller.ReqTypeController,
+                              controller: mrn_request_controller.ReqTypeController,
                               cursorColor: Colors.black,
                               style: const TextStyle(color: Colors.black),
                               decoration: const InputDecoration(
@@ -462,11 +471,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                     child: ConstIcons.projectName),
                               ),
                               onTap: () async {
-                                if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY ||
-                                      mrn_request_controller
-                                          .Material_itemview_GetDbList
-                                          .value
-                                          .isNotEmpty) {
+                                if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY) {
                                 } else {
                                     await projectController.getProjectList();
                                     bottomsheetControllers.ProjectName(
@@ -523,11 +528,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                               ),
                               onTap: () {
                                 setState(() {
-                                  if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY ||
-                                      mrn_request_controller
-                                          .Material_itemview_GetDbList
-                                          .value
-                                          .isNotEmpty) {
+                                  if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY) {
                                   } else {
                                     bottomsheetControllers.SiteName(
                                         context,
@@ -544,6 +545,113 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                 }
                                 return null;
                               },
+                            ),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        margin:
+                        const EdgeInsets.only(top: 2, left: 10, right: 10),
+                        child: Card(
+                          shape: RoundedRectangleBorder(
+                            side: const BorderSide(
+                                color: Colors.white70, width: 1),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          elevation: 3,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                                top: 3, left: 10, bottom: 5),
+                            child: TextFormField(
+                              autovalidateMode:
+                              AutovalidateMode.always,
+                              readOnly: true,
+                              controller: mrn_request_controller.MrnTypeController,
+                              cursorColor: Colors.black,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                labelText: "Mrn Type",
+                                labelStyle: TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: RequestConstant.Lable_Font_SIZE,
+                                ),
+                                prefixIconConstraints:
+                                BoxConstraints(minWidth: 0, minHeight: 0),
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: 8, horizontal: 8),
+                                  child: ConstIcons.types,
+                                ),
+                              ),
+                              onTap: () async {
+                                if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY) {
+                                } else {
+                                  showDialog(
+                                      context: context,
+                                      builder: (BuildContext context) {
+                                        return const RequestType_Alert(type: "Mrn Type");
+                                      });
+                                }
+                              },
+                              validator: (value) {
+                                if (value!.isEmpty ||
+                                    value == "--Select--" ||
+                                    value == "--SELECT--") {
+                                  return '\u26A0 ${RequestConstant.VALIDATE}';
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        margin:
+                        const EdgeInsets.only(top: 2, left: 10, right: 10),
+                        child: Card(
+                          shape: RoundedRectangleBorder(
+                            side: const BorderSide(
+                                color: Colors.white70, width: 1),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          elevation: 3,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                                top: 3, left: 10, bottom: 5),
+                            child: TextFormField(
+                              autovalidateMode:
+                              AutovalidateMode.always,
+                              readOnly: true,
+                              controller: mrn_request_controller.subHeadController,
+                              cursorColor: Colors.black,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                labelText: "Sub Head Name",
+                                labelStyle: TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: RequestConstant.Lable_Font_SIZE),
+                                prefixIconConstraints:
+                                BoxConstraints(minWidth: 0, minHeight: 0),
+                                prefixIcon: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 8, horizontal: 8),
+                                    child: ConstIcons.supplierName),
+                              ),
+                              onTap: () async {
+                                  if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY) {
+                                  } else {
+                                    await mrn_request_controller.getSubHeadList();
+                                    bottomsheetControllers.SubHeadName(
+                                        context,
+                                        mrn_request_controller
+                                            .subHeadList.value);
+                                  }
+                              },
+
                             ),
                           ),
                         ),
@@ -633,45 +741,125 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                       SizedBox(
                           height:
                               BaseUtitiles.getheightofPercentage(context, 1)),
-                      Visibility(
-                        visible: AppClient.isNicon
-                            ? true  : mrn_request_controller.saveButton.value != RequestConstant.VERIFY
-                            ? true : false,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                  primary: Setmybackground,
-                                ),
-                                onPressed: () {
-                                  if (_formKey.currentState!.validate()) {
-                                    mrn_request_controller.getMaterialList(
-                                        context,
-                                        mrn_request_controller.ReqType.value
-                                            .toString(),
-                                        projectController.selectedProjectId.value,
-                                        siteController.selectedsiteId.value);
-                                  }
-                                },
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    Icon(
-                                      Icons.add,
-                                      color: Theme.of(context).primaryColor,
+                      Obx(() {
+                        final showLevel3 = mrn_request_controller.MrnType.value == "1";
+
+                        final showMaterials = AppClient.isNicon ||
+                            mrn_request_controller.saveButton.value !=
+                                RequestConstant.VERIFY;
+
+                        return LayoutBuilder(
+                          builder: (context, constraints) {
+                            final availableWidth = constraints.maxWidth - 20;
+                            final buttonWidth = (availableWidth - 14) / 2;
+
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 10),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+
+                                  // Level 3 Items Button
+                                  if (showLevel3)
+                                    SizedBox(
+                                      width: buttonWidth,
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Setmybackground,
+                                        ),
+                                        onPressed: () async {
+                                          if (_formKey.currentState!.validate()) {
+                                            await manPowerController.getLevel3ItemList(context,type:"MRN");
+                                          }
+                                          },
+                                        child: Obx(() {
+                                          return Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Icon(
+                                                Icons.add,
+                                                color: Theme.of(context).primaryColor,
+                                              ),
+                                              const SizedBox(width: 4),
+                                              Flexible(
+                                                child: Text(
+                                                  manPowerController.selectedIds.isEmpty
+                                                      ? "Level 3 BOQ"
+                                                      : "Level 3 BOQ (${manPowerController.selectedIds.length})",
+                                                  textAlign: TextAlign.center,
+                                                  style: TextStyle(
+                                                    color: Theme.of(context).primaryColor,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          );
+                                        }),
+                                      ),
                                     ),
-                                    const SizedBox(width: 5),
-                                    Text("Add Materials",
-                                        style: TextStyle(
-                                            color:
-                                                Theme.of(context).primaryColor)),
-                                  ],
-                                )
-                            ),
-                          ],
+
+                                  // Button Spacing
+                                  if (showLevel3 && showMaterials)
+                                    const SizedBox(width: 14),
+
+                                  // Add Materials Button
+                                  if (showMaterials)
+                                    SizedBox(
+                                      width: buttonWidth,
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Setmybackground,
+                                        ),
+                                        onPressed: () async {
+                                          if (_formKey.currentState!.validate()) {
+                                            mrn_request_controller.getMaterialList(
+                                              context,
+                                              mrn_request_controller.ReqType.value.toString(),
+                                              projectController.selectedProjectId.value,
+                                              siteController.selectedsiteId.value,
+                                            );
+                                          }
+                                        },
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.add,
+                                              color: Theme.of(context).primaryColor,
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Flexible(
+                                              child: Text(
+                                                "Add Materials",
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  color: Theme.of(context).primaryColor,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      }),
+
+                      Obx(() => mrn_request_controller.MrnType.value == "1" && manPowerController.selectedIds.isNotEmpty
+                          ? const Text(
+                        "   ⓘ Note: Tap again to view selected",
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF2E7D32),
+                          fontWeight: FontWeight.w500,
                         ),
+                      )
+                          : const SizedBox(),
                       ),
                       SizedBox(height: height),
                     ],
@@ -707,7 +895,6 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                         child: Column(
                                           children: [
                                             Container(
-                                                margin: EdgeInsets.only(top: 10),
                                                 child: ListDetails(context, scrollController)),
                                           ],
                                         ),
@@ -916,12 +1103,11 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
         controller: scrollController,
         child: Column(
           children: [
-            SizedBox(height: BaseUtitiles.getheightofPercentage(context, 5)),
+            SizedBox(height: BaseUtitiles.getheightofPercentage(context, 4)),
             Container(
               height: MediaQuery.of(context).size.height * 0.79,
               child: Obx(() => ListView.builder(
                 shrinkWrap: true,
-                // padding: EdgeInsets.only(bottom: 50   ),
                 physics: BouncingScrollPhysics(),
                 itemCount:mrn_request_controller
                     .Material_itemview_GetDbList

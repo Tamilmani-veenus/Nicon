@@ -129,6 +129,8 @@ class MateriasaveResponse {
   String? reqOrdNo;
   String? reqOrdDate;
   String? reqdueDate;
+  String? indentType;
+  int? mrnType;
   int? projectId;
   int? siteId;
   String? reqRemarks;
@@ -162,6 +164,8 @@ class MateriasaveResponse {
     this.reqOrdNo,
     this.reqOrdDate,
     this.reqdueDate,
+    this.indentType,
+    this.mrnType,
     this.projectId,
     this.siteId,
     this.reqRemarks,
@@ -195,6 +199,8 @@ class MateriasaveResponse {
     id: json["id"],
     reqOrdNo: json["reqOrdNo"],
     reqOrdDate: json["reqOrdDate"],
+    indentType: json["indentType"],
+    mrnType: json["mrnType"],
     reqdueDate: json["reqdueDate"],
     projectId: json["projectID"],
     siteId: json["siteID"],
@@ -231,6 +237,8 @@ class MateriasaveResponse {
       "reqOrdNo": reqOrdNo,
       "reqOrdDate": reqOrdDate,
       "reqdueDate": reqdueDate,
+      "indentType": indentType,
+      "mrnType": mrnType,
       "projectID": projectId,
       "siteID": siteId,
       "reqRemarks": reqRemarks,
@@ -283,6 +291,7 @@ class MMatReqMasLink {
   String? preApproveStatus;
   String? materialName;
   String? scaleName;
+  String? level3Id;
   String? refProjectName;
 
   MMatReqMasLink({
@@ -303,6 +312,7 @@ class MMatReqMasLink {
     this.preApproveStatus,
     this.materialName,
     this.scaleName,
+    this.level3Id,
     this.refProjectName,
   });
 
@@ -324,6 +334,7 @@ class MMatReqMasLink {
     preApproveStatus: json["preApproveStatus"],
     materialName: json["materialName"],
     scaleName: json["scaleName"],
+    level3Id: json["level3Id"],
     refProjectName: json["refProjectName"],
   );
 
@@ -346,6 +357,7 @@ class MMatReqMasLink {
       "preApproveStatus": preApproveStatus,
       "materialName": materialName,
       "scaleName": scaleName,
+      "level3Id": level3Id,
       "refProjectName": refProjectName,
     };
 

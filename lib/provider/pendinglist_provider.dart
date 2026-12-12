@@ -153,7 +153,6 @@ class PendingListProvider {
       return poQtyAmdDetModelFromJson(response);
     } catch (error,e) {
       print("Error == $error");
-      print("eeeeeeeee...${e}");
       return null;
     }
   }
@@ -165,7 +164,6 @@ class PendingListProvider {
       return poRateAmdDetResFromJson(response);
     } catch (error,e) {
       print("Error == $error");
-      print("eeeeeeeee...${e}");
       return null;
     }
   }
@@ -177,7 +175,6 @@ class PendingListProvider {
       return poQtyAmdInwListModelFromJson(response);
     } catch (error,e) {
       print("Error == $error");
-      print("eeeeeeeee...${e}");
       return null;
     }
   }

@@ -20,6 +20,7 @@ import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'logincontroller.dart';
+import 'man_power_controller.dart';
 
 class MRN_Request_Controller extends GetxController {
   final MrnEntrylistFrDate = TextEditingController();
@@ -30,9 +31,13 @@ class MRN_Request_Controller extends GetxController {
   final DuedateController = TextEditingController();
   final preparedbyController = TextEditingController();
   final ReqTypeController = TextEditingController();
+  final MrnTypeController = TextEditingController();
+  final subHeadController = TextEditingController();
 
   RxString ReqType = "".obs;
+  RxString MrnType = "".obs;
   int checklist = 0;
+  RxInt subHeadId = 0.obs;
   bool quaCheck = false;
   bool willPop = false;
 
@@ -60,6 +65,7 @@ class MRN_Request_Controller extends GetxController {
   PendingListController pendingListController =
       Get.put(PendingListController());
   SiteController siteController = Get.put(SiteController());
+  ManPowerController manPowerController=Get.put(ManPowerController());
   RxInt selectedMaterialId = 0.obs;
   RxString selectedMaterialName = "".obs;
   RxList Material_itemview_GetDbList = [].obs;
@@ -69,6 +75,7 @@ class MRN_Request_Controller extends GetxController {
   RxList getmaterialvalue = [].obs;
   RxList MrnReqEtyList = [].obs;
   RxList mainEtyList = [].obs;
+  RxList subHeadList = [].obs;
   RxList StoreList = [].obs;
   RxList Material_EditListApiValue = [].obs;
   RxList pendingAllDatasList = [].obs;
@@ -107,6 +114,24 @@ class MRN_Request_Controller extends GetxController {
         }
       } else {
         BaseUtitiles.showToast(response.message ?? "Something went wrong..");
+      }
+    } else {
+      BaseUtitiles.showToast("Something went wrong..");
+    }
+  }
+
+  Future getSubHeadList() async {
+    subHeadList.value=[];
+    var response = await Mrn_Req_provider.getSubHeadAPIList(ReqType.value=="CP");
+    if (response != null) {
+      if (response["success"] == true) {
+        if (response["result"].isNotEmpty) {
+          subHeadList.assignAll(response["result"]);
+        } else {
+          BaseUtitiles.showToast("No Data Found");
+        }
+      } else {
+        BaseUtitiles.showToast(response["message"] ?? "Something went wrong..");
       }
     } else {
       BaseUtitiles.showToast("Something went wrong..");
@@ -356,7 +381,6 @@ class MRN_Request_Controller extends GetxController {
     if(itemcount>0){
       BaseUtitiles.showToast(itemcount.toString() + " Materials doesn't have a balqty");
     }
-    print("eeeee...${materialTableList.length}");
     return Navigator.pop(context, savedatas);
   }
 
@@ -464,7 +488,6 @@ class MRN_Request_Controller extends GetxController {
 
   //----- POST and PUT JSON Values----
   Future SaveButton_MaterialIntentScreen(BuildContext context, int id) async {
-    getRequestDetList.value.clear();
     await Future.delayed(const Duration(seconds: 0));
     String body = materiasaveResponseToJson(MateriasaveResponse(
       //common
@@ -472,6 +495,8 @@ class MRN_Request_Controller extends GetxController {
       reqOrdNo: autoYearWiseNoController.text.trim(),
       reqOrdDate: RequestDateController.text,
       reqdueDate: DuedateController.text,
+      indentType: "POST",
+      mrnType: int.tryParse(MrnType.value),
       projectId: projectController.selectedProjectId.value,
       siteId: siteController.selectedsiteId.value,
       reqRemarks: RemarksController.text,
@@ -530,7 +555,7 @@ class MRN_Request_Controller extends GetxController {
   }
 
   List<MMatReqMasLink>? getRequestDet(materialReqOrdMasid) {
-    getRequestDetList.value.clear();
+    getRequestDetList.value=[];
     Material_itemview_GetDbList.value.forEach((element) {
       if (element.qty > 0) {
         var list = MMatReqMasLink(
@@ -542,6 +567,7 @@ class MRN_Request_Controller extends GetxController {
           siteId: siteController.selectedsiteId.value,
           reqQty: isSubmit || isResubmit ? element.qty : isVerify ? element.reqQty : element.qty,
           remarks: element.remarks,
+          level3Id: manPowerController.selectedIds.isEmpty?"0": manPowerController.selectedIds.join(','),
           reqDescription: element.desc,
           preApproveStatus: "N",
           approveStatus: "N",
@@ -603,34 +629,71 @@ class MRN_Request_Controller extends GetxController {
   }
 
   Future MaterialIntentList_EditApi(
-      int reqId, int pId, int sId,String MenuName, BuildContext context) async {
+      int reqId,
+      int pId,
+      int sId,
+      String MenuName,
+      BuildContext context,
+      ) async {
     await ClickUtils.run(() async {
-    final value =
-    await Mrn_Req_provider.Material_IntentList_editAPI(reqId);
-    if (value != null) {
-      if (value.success == true) {
-        delete_MaterialIntent_itemlist_Table();
-        Material_EditListApiValue.value = [value.result];
-        if (Material_EditListApiValue.value.isNotEmpty) {
-          Material_Intentlist_editSaveDetTable();
-          getMaterialTablesDatas();
-          saveButton.value = RequestConstant.RESUBMIT;
-          await Navigator.pushReplacement(
+      final value =
+      await Mrn_Req_provider.Material_IntentList_editAPI(reqId);
+
+      if (value != null) {
+        if (value.success == true) {
+          await delete_MaterialIntent_itemlist_Table();
+
+          Material_EditListApiValue.value = [value.result];
+
+          if (Material_EditListApiValue.isNotEmpty) {
+
+            manPowerController.selectedIds.clear();
+
+            for (var item in Material_EditListApiValue[0].requestDet) {
+
+              final level3Ids = item.level3Id?.trim() ?? "";
+
+              if (level3Ids.isNotEmpty && level3Ids != "0") {
+                final ids = level3Ids
+                    .split(',')
+                    .map((e) => int.tryParse(e.trim()))
+                    .whereType<int>()
+                    .toList();
+
+                manPowerController.selectedIds.addAll(ids);
+              }
+            }
+
+            manPowerController.selectedIds.assignAll(
+              manPowerController.selectedIds.toSet().toList(),
+            );
+
+            Material_Intentlist_editSaveDetTable();
+
+            getMaterialTablesDatas();
+
+            saveButton.value = RequestConstant.RESUBMIT;
+
+            await Navigator.pushReplacement(
               context,
               MaterialPageRoute(
-                  builder: (context) =>  MRNRequest_Indent_Entry(heading: MenuName,)));
+                builder: (context) => MRNRequest_Indent_Entry(
+                  heading: MenuName,
+                ),
+              ),
+            );
+          } else {
+            BaseUtitiles.showToast("No Data Found");
+          }
         } else {
-          BaseUtitiles.showToast("No Data Found");
+          BaseUtitiles.showToast(
+              value.message ?? 'Something went wrong..');
         }
       } else {
-        BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
+        BaseUtitiles.showToast('Something went wrong..');
       }
-    } else {
-      BaseUtitiles.showToast('Something went wrong..');
-    }
     });
   }
-
 //--Entrylist Delete--
 
   Future<bool> Material_EntryList_DeleteApi(int reqId) async {
