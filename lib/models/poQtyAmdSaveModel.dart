@@ -97,7 +97,7 @@ class PoQtyAmdSaveModel {
 }
 
 class MaterialPurOrdAmdDetLink {
-  int? id;
+  int? detId;
   int? materialPurOrdAmdMasId;
   int? purOrdDetId;
   int? workOrdDetId;
@@ -113,7 +113,7 @@ class MaterialPurOrdAmdDetLink {
   bool? gstRevised;
 
   MaterialPurOrdAmdDetLink({
-    this.id,
+    this.detId,
     this.materialPurOrdAmdMasId,
     this.purOrdDetId,
     this.workOrdDetId,
@@ -130,7 +130,7 @@ class MaterialPurOrdAmdDetLink {
   });
 
   factory MaterialPurOrdAmdDetLink.fromJson(Map<String, dynamic> json) => MaterialPurOrdAmdDetLink(
-    id: json["id"],
+    detId: json["id"],
     materialPurOrdAmdMasId: json["materialPurOrdAmdMasID"],
     purOrdDetId: json["purOrdDetId"],
     workOrdDetId: json["workOrdDetId"],
@@ -147,7 +147,7 @@ class MaterialPurOrdAmdDetLink {
   );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
+    "id": detId,
     "materialPurOrdAmdMasID": materialPurOrdAmdMasId,
     "purOrdDetId": purOrdDetId,
     "workOrdDetId": workOrdDetId,

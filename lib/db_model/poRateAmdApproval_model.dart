@@ -1,4 +1,5 @@
 class PoRateAmdDetTableModel{
+  int? detId;
   int? amDetId;
   int? itemId;
   String? itemName;
@@ -17,6 +18,8 @@ class PoRateAmdDetTableModel{
 
   PoRateAmdDetTableModelMap() {
     var mapping = Map<String, dynamic>();
+
+    mapping['detId'] = detId != null ? detId : null;
     mapping['amDetId'] = amDetId != null ? amDetId : null;
     mapping['itemName'] = itemName != null ? itemName : null;
     mapping['itemId'] = itemId != null ? itemId : null;

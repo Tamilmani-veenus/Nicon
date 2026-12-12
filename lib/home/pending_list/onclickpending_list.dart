@@ -9249,7 +9249,7 @@ class _PoQtyAmdDesignState extends State<PoQtyAmdDesign> {
                         itemCount: pendingListController.mainlist.length,
                         itemBuilder: (context, index) {
                           return InkWell(
-                            onTap: () {
+                            onTap: () async {
                               if(widget.checkheading == "PO QTY AMENDMENT APPROVAL"){
                                 poQtyAmdController.getPoQtyAmdMas(pendingListController
                                     .mainlist
@@ -9258,7 +9258,11 @@ class _PoQtyAmdDesignState extends State<PoQtyAmdDesign> {
                                     .value[index].against);
                               }
                               else{
-                                poRateAmdController.getPoRateAmdMas(pendingListController
+                                await poRateAmdController.deleteDetTableDatas();
+                                poRateAmdController
+                                    .readListdata.value
+                                    .clear();
+                                await poRateAmdController.getPoRateAmdMas(pendingListController
                                     .mainlist
                                     .value[index].id, widget.checkheading, context,pendingListController
                                     .mainlist
@@ -9578,7 +9582,7 @@ class _PoQtyAmdDesignState extends State<PoQtyAmdDesign> {
             Text('Alert!'),
             Container(
               child: Text(
-                pendingListController.mainlist.value[index].PurchaseOrdNo
+                pendingListController.mainlist.value[index].amdNo
                     .toString(),
                 style: TextStyle(
                   fontWeight: FontWeight.bold,

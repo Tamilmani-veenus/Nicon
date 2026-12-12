@@ -112,7 +112,7 @@ class PoQtyAmdController extends GetxController{
   Future<void> getPOQtyAmdInwImgList(int id) async {
     try {
       final value =
-      await PendingListProvider.getPOQtyAmdInwImgList(id);
+      await PendingListProvider.getPOQty_RateAmdInwImgList(id,"Qty");
 
       if (value != null && value.isNotEmpty) {
         inwardImageMap[id] = List<String>.from(
@@ -167,7 +167,7 @@ class PoQtyAmdController extends GetxController{
     getTransferDetList.clear();
     for (int index = 0; index < poQtyAmdDetList.length; index++) {
       var list = MaterialPurOrdAmdDetLink(
-          id: poId,
+          detId: poId,
           materialPurOrdAmdMasId: poId,
           purOrdDetId: poQtyAmdDetList[index].purOrdDetId,
           workOrdDetId: poQtyAmdDetList[index].workOrdDetId,

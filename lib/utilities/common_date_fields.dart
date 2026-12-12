@@ -452,6 +452,29 @@ class CommonDateUtils {
         "${date.day.toString().padLeft(2, '0')}";
   }
 
+  static String formatApiDates(dynamic date) {
+    if (date == null || date.toString().trim().isEmpty) {
+      return "";
+    }
+
+    DateTime parsedDate;
+
+    if (date is DateTime) {
+      parsedDate = date;
+    } else {
+      final dateString = date.toString().trim();
+
+      try {
+        parsedDate = DateFormat("dd-MMM-yyyy", "en_US")
+            .parseStrict(dateString);
+      } catch (e) {
+        parsedDate = DateTime.parse(dateString);
+      }
+    }
+
+    return DateFormat("yyyy-MM-dd").format(parsedDate);
+  }
+
   static DateTime parseApiDate(String date) {
     if (date
         .trim()

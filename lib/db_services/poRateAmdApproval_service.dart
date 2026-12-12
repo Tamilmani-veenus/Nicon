@@ -24,7 +24,7 @@ class PoRateAmdApproval_DetService {
   PoRateAmd_DetTable_Update(
       List<PoRateAmdDetTableModel> transferAckDetTableModel) async {
     transferAckDetTableModel.forEach((element) async {
-      return await _dbManager.TransAckUpdateTableIdwise('poRateAmdApproveDetTableTable', element.PoRateAmdDetTableModelMap());
+      return await _dbManager.PoRateAmdUpdateTableIdwise('poRateAmdApproveDetTableTable', element.PoRateAmdDetTableModelMap());
     });
   }
 
@@ -38,14 +38,6 @@ class PoRateAmdApproval_DetService {
 
   PoRateAmd_Dettable_delete() async {
     return await _dbManager.delete('poRateAmdApproveDetTableTable');
-  }
-
-  PoRateAmd_Dettable_OrderBy(
-      List<PoRateAmdDetTableModel> transferAckDetTableModel) async {
-    transferAckDetTableModel.forEach((element) async {
-      return await _dbManager.orderBy(
-          'poRateAmdApproveDetTableTable', element.PoRateAmdDetTableModelMap());
-    });
   }
 
 
