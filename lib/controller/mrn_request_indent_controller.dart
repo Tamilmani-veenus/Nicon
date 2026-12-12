@@ -615,7 +615,7 @@ class MRN_Request_Controller extends GetxController {
           Material_EditListApiValue.value = [value.result];
 
           if (Material_EditListApiValue.isNotEmpty) {
-            if (AppClient.isNicon){
+            if (AppClient.isIosProjects){
               manPowerController.selectedIds.clear();
             for (var item in Material_EditListApiValue[0].requestDet) {
               final level3Ids = item.level3Id?.trim() ?? "";

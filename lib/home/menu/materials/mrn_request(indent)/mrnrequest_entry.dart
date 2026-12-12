@@ -551,7 +551,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           ),
                         ),
                       ),
-                      if(AppClient.isNicon)...[
+                      if(AppClient.isIosProjects)...[
                         Container(
                           margin:
                           const EdgeInsets.only(top: 2, left: 10, right: 10),
