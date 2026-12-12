@@ -273,6 +273,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                           const SizedBox(
                             height: 10,
                           ),
+                          if(!AppClient.isPrahkurti && !AppClient.isAaraa)
                           _pinSiteLocationCard(context),
 
                           if(AppClient.isNicon)

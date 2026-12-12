@@ -1011,7 +1011,7 @@ class _SiteVoucher_EntryScreenState extends State<SiteVoucher_EntryScreen> {
                             onPressed: () async {
                               if (_formKey.currentState!.validate()) {
                                 _formKey.currentState!.save();
-                                if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isAaraa) {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(

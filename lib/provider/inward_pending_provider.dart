@@ -219,6 +219,8 @@ class Inward_Pending_provider {
 
         final response = await request.send();
           final responseBody = await response.stream.bytesToString();
+        print("XXXXXXXXXXX.....${response}");
+        print("XXXXXXXXXXX.....${responseBody}");
           return jsonDecode(responseBody);
 
       } catch (error) {

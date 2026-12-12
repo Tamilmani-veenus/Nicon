@@ -43,6 +43,7 @@ class Result {
   String? partyDcdate;
   String? dcDate;
   String? dcNo;
+  String? expenseType;
   int? projectId;
   String? vechileName;
   String? driverName;
@@ -97,6 +98,7 @@ class Result {
     this.partyDcdate,
     this.dcDate,
     this.dcNo,
+    this.expenseType,
     this.projectId,
     this.vechileName,
     this.driverName,
@@ -155,6 +157,7 @@ class Result {
     supplierName: json["SupplierName"],
     dcDate: (json["DcDate"]),
     dcNo: json["dcNo"],
+    expenseType: json["ExpenseType"],
     projectId: json["ProjectID"],
     vechileName: json["vechileName"],
     driverName: json["driverName"],
@@ -210,6 +213,7 @@ class Result {
     "ProjectName": projectName,
     "SiteName": siteName,
     "SupplierName": supplierName,
+    "ExpenseType": expenseType,
     "ProjectID": projectId,
     "vechileName": vechileName,
     "driverName": driverName,

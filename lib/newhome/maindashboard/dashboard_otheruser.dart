@@ -327,7 +327,7 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
     punchInController.onPunchCompleted =
         widget.onPunchCompleted;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!AppClient.isPrahkurti) {
+      if (!AppClient.isPrahkurti && !AppClient.isAaraa) {
         punchInController.getPunchTypeList();
         punchInController.getProjectPunchInSts();
       }
@@ -388,7 +388,7 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  SizedBox(height:!AppClient.isPrahkurti? 80:150),
+                  SizedBox(height:!AppClient.isPrahkurti && !AppClient.isAaraa ? 80:150),
                   Column(
                     children: [
                       FadeAnimation(1.2,
@@ -439,7 +439,7 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
                           const SizedBox(height: 20,),
                         ],
                       )),
-                      if (!AppClient.isPrahkurti)
+                      if (!AppClient.isPrahkurti && !AppClient.isAaraa)
                           Obx(() {
                             return punchInController.punchTypeList.isNotEmpty
                                 ? FadeAnimation(
