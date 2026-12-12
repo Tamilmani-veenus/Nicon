@@ -232,31 +232,6 @@ class MRN_Request_Controller extends GetxController {
     }
   }
 
-
-  // MaterialItemlistBal_clickEdit(int index) {
-  //   double balQty = double.parse(
-  //       Material_itemview_GetDbList.value[index].balqty.toString());
-  //
-  //   double enteredQty = Addwork_qtyControllers[index].value.text.isEmpty
-  //       ? 0
-  //       : double.parse(Addwork_qtyControllers[index].value.text);
-  //   if(ReqType.value == "PO")
-  //   {
-  //     if ( (AppClient.isAnusamm && balQtyForProAndSite.value == true) && enteredQty > balQty) {
-  //       enteredQty = 0;
-  //       Addwork_qtyControllers[index].text = "0.0";
-  //       BaseUtitiles.showToast("More than Bal Qty, Not Allowed");
-  //     }
-  //     else {
-  //       // If none of the above conditions are met, call updateConsumTables()
-  //       updateConsumTables();
-  //     }
-  //   }
-  //   else {
-  //     updateConsumTables();
-  //   }
-  // }
-
   MaterialItemlistBal_clickEdit(int index) {
     double balQty = double.parse(
       Material_itemview_GetDbList.value[index].balqty.toString(),
@@ -628,13 +603,7 @@ class MRN_Request_Controller extends GetxController {
     return savedatas;
   }
 
-  Future MaterialIntentList_EditApi(
-      int reqId,
-      int pId,
-      int sId,
-      String MenuName,
-      BuildContext context,
-      ) async {
+  Future MaterialIntentList_EditApi(int reqId, int pId, int sId, String MenuName, BuildContext context) async {
     await ClickUtils.run(() async {
       final value =
       await Mrn_Req_provider.Material_IntentList_editAPI(reqId);
@@ -646,11 +615,9 @@ class MRN_Request_Controller extends GetxController {
           Material_EditListApiValue.value = [value.result];
 
           if (Material_EditListApiValue.isNotEmpty) {
-
-            manPowerController.selectedIds.clear();
-
+            if (AppClient.isIosProjects){
+              manPowerController.selectedIds.clear();
             for (var item in Material_EditListApiValue[0].requestDet) {
-
               final level3Ids = item.level3Id?.trim() ?? "";
 
               if (level3Ids.isNotEmpty && level3Ids != "0") {
@@ -663,11 +630,10 @@ class MRN_Request_Controller extends GetxController {
                 manPowerController.selectedIds.addAll(ids);
               }
             }
-
             manPowerController.selectedIds.assignAll(
               manPowerController.selectedIds.toSet().toList(),
             );
-
+          }
             Material_Intentlist_editSaveDetTable();
 
             getMaterialTablesDatas();
@@ -708,6 +674,25 @@ class MRN_Request_Controller extends GetxController {
       if (value.success == true) {
         pendingAllDatasList.value = [value.result];
         if (pendingAllDatasList.value.isNotEmpty) {
+          if (AppClient.isNicon){
+            manPowerController.selectedIds.clear();
+            for (var item in pendingAllDatasList[0].requestDet) {
+              final level3Ids = item.level3Id?.trim() ?? "";
+
+              if (level3Ids.isNotEmpty && level3Ids != "0") {
+                final ids = level3Ids
+                    .split(',')
+                    .map((e) => int.tryParse(e.trim()))
+                    .whereType<int>()
+                    .toList();
+
+                manPowerController.selectedIds.addAll(ids);
+              }
+            }
+            manPowerController.selectedIds.assignAll(
+              manPowerController.selectedIds.toSet().toList(),
+            );
+          }
           pendingIntentAlldatas_SaveDetTable();
           getMaterialTablesDatas();
           saveButton.value = RequestConstant.VERIFY;

@@ -287,7 +287,7 @@ class AttendancePopup extends StatelessWidget {
                   );
                 },
               ),
-            ),
+            )
           ]),
     );
   }
