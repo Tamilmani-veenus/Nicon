@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../models/poamdapproveres_model.dart';
 import '../provider/inward_pending_provider.dart';
+import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'logincontroller.dart';
@@ -98,7 +99,7 @@ class InwardPending_Controller extends GetxController
   int siteId = 0;
   int supId = 0;
   int inwardID = 0;
-
+  var radioValue = ''.obs;
   RxString saveButton = RequestConstant.SUBMIT.obs;
 
   clearDatas() {
@@ -444,6 +445,7 @@ class InwardPending_Controller extends GetxController
       inwardNo: InwardAutoyearText.text,
       entryDate: InwardEntryDateText.text,
       inwType: type == "INWARD PENDING - WO" ? "O" : "P",
+      expenseType: AppClient.isNeoHeights ? radioValue == "Inward_usage" ? "EXP" : "NOU" : null,
       projectID: projectId,
       siteID: siteId,
       supplierID: supId,

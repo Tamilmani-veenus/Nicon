@@ -46,6 +46,9 @@ class _InwardState extends State<Inward_entry> {
       inward_controller.imageFiles.value=[];
 
       if (inward_controller.saveButton.value == RequestConstant.SUBMIT) {
+        if(AppClient.isNeoHeights){
+          inward_controller.radioValue.value="Inward_usage";
+        }
         await autoYearWiseNoController.AutoYearWiseNo("INWARD");
         inward_controller.InwardAutoyearText.text = autoYearWiseNoController.InwardPendingautoYrsWise.value.toString();
         inward_controller.InwardNetAmtText.text = "0";
@@ -104,6 +107,8 @@ class _InwardState extends State<Inward_entry> {
           inward_controller.supId = element.supplierId;
           inward_controller.createdById.value=element.createdBy;
           inward_controller.InwardRemarksText.text = element.remarks == null ? "" : element.remarks.toString();
+          if(AppClient.isNeoHeights)
+          inward_controller.radioValue.value=element.expenseType=="EXP"?"Inward_usage":"Inward";
         });
       }
       // await commanController.getDateCount(widget.menuId);
@@ -741,6 +746,40 @@ class _InwardState extends State<Inward_entry> {
                   ),
 
                   const SizedBox(height: 5),
+                  if(AppClient.isNeoHeights)
+                  Obx(()=>
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          SizedBox(width: 15),
+                          Row(
+                              children: [
+                                Radio<String>(
+                                  value: 'Inward_usage',
+                                  groupValue: inward_controller.radioValue.value,
+                                  fillColor: MaterialStateColor.resolveWith((states) => Theme.of(context).primaryColor),
+                                  onChanged: (value) {
+                                    inward_controller.radioValue.value = value!;
+                                  },
+                                ),
+                                Container( child: const Text('Inward and Usage')),
+                              ]),
+                          Spacer(),
+                          Row(
+                            children: [
+                              Radio<String>(
+                                value: 'Inward',
+                                groupValue: inward_controller.radioValue.value,
+                                fillColor: MaterialStateColor.resolveWith((states) => Theme.of(context).primaryColor),
+                                onChanged: (value) {
+                                  inward_controller.radioValue.value = value!;
+                                },
+                              ),
+                              Container( child: const Text('Inward')),
+                            ],),
+                          Spacer(),
+                        ],),
+                  ),
                 ],
               ),
             ),

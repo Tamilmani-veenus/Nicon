@@ -585,7 +585,7 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
                                           msg:
                                               "Image cannot be added for 'NO WORK'.");
                                     } else {
-                                      if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isNicon) {
+                                      if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isNicon && !AppClient.isAaraa) {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(

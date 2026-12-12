@@ -14,6 +14,7 @@ class InwardPendingSaveReq {
   String? entryDate;
   String? entryTime;
   String? inwType;
+  String? expenseType;
   int? projectID;
   int? siteID;
   int? supplierID;
@@ -28,6 +29,7 @@ class InwardPendingSaveReq {
   String? driverName;
   String? remarks;
   int? createdBy;
+
   // String? createdDt;
   String? selectedNo;
   List<InwardDet>? inwardDet;
@@ -38,6 +40,7 @@ class InwardPendingSaveReq {
     this.entryDate,
     this.entryTime,
     this.inwType,
+    this.expenseType,
     this.projectID,
     this.siteID,
     this.supplierID,
@@ -65,6 +68,7 @@ class InwardPendingSaveReq {
       entryDate: json['EntryDate'],
       entryTime: json['EntryTime'],
       inwType: json['InwType'],
+      expenseType: json["ExpenseType"],
       projectID: json['ProjectID'],
       siteID: json['SiteID'],
       supplierID: json['SupplierID'],
@@ -90,13 +94,15 @@ class InwardPendingSaveReq {
   }
 
   /// TO JSON
+// TO JSON
   Map<String, dynamic> toJson() {
-    return {
+    final data = {
       "id": id,
       "InwardNo": inwardNo,
       "EntryDate": entryDate,
       "EntryTime": entryTime,
       "InwType": inwType,
+      "ExpenseType": expenseType,
       "ProjectID": projectID,
       "SiteID": siteID,
       "SupplierID": supplierID,
@@ -117,8 +123,13 @@ class InwardPendingSaveReq {
           ? inwardDet!.map((e) => e.toJson()).toList()
           : [],
     };
+
+    data.removeWhere((key, value) => value == null);
+
+    return data;
   }
 }
+
 class InwardDet {
   int? id;
   int? materialInwardMasID;

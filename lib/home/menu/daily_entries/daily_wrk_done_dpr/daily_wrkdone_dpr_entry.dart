@@ -541,7 +541,7 @@ class _DailyWork_done_DPR_EntryState extends State<DailyWork_done_DPR_Entry> {
                                   primary: Setmybackground,
                                 ),
                                 onPressed: () async {
-                                  if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                  if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isAaraa) {
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(

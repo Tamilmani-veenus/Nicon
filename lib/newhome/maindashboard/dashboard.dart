@@ -1023,7 +1023,7 @@ class _Home_DashboardState extends State<Home_Dashboard> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      if (!AppClient.isPrahkurti)
+                      if (!AppClient.isPrahkurti && !AppClient.isAaraa)
                       Container(
                         margin: const EdgeInsets.only(left: 15),
                         child: Row(

@@ -8,7 +8,7 @@ class ApiConfig {
 
   static const String LIVE_ENDPOINT_2 = "http://122.173.84.247:8080/";
 
-  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "VishaalAPI/";
+  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "NeoheightsAPI/";
 
   static String APIURL = "";
   static String WebURL = "";
@@ -20,7 +20,7 @@ class ApiConfig {
 
     if (liveEndpoint != null) {
 
-      APIURL = "${liveEndpoint}VishaalAPI/";
+      APIURL = "${liveEndpoint}NeoheightsAPI/";
       WebURL = "${liveEndpoint}Nicon/";
 
     } else {
@@ -94,7 +94,7 @@ class AppClient {
   static bool get isKc => packageName == "com.veenus.karthickcont";
   static bool get isNeoHeights => packageName == "com.veenus.neoheightserp";
   static bool get isRishi => packageName == "com.veenus.rishi";
-
+  static bool get isAaraa => packageName == "com.veenus.aaraa";
 }
 
 class ApiConstant {

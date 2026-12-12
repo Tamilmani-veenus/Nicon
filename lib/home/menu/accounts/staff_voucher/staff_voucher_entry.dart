@@ -1257,7 +1257,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                             onPressed: () async {
                               if (_formKey.currentState!.validate()) {
                                 _formKey.currentState!.save();
-                                if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isAaraa) {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
