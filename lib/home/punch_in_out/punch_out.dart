@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -11,11 +10,13 @@ import 'package:latlong2/latlong.dart';
 import 'package:lottie/lottie.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:nicon/home/punch_in_out/punch_in.dart';
+import '../../constants/ui_constant/icons_const.dart';
 import '../../controller/punch_in_controller.dart';
 import '../../utilities/apiconstant.dart';
 import '../../utilities/baseutitiles.dart';
 import '../../utilities/print_logger.dart';
 import 'package:http/http.dart' as http;
+import '../../utilities/requestconstant.dart';
 import 'camera_screen.dart';
 
 class PunchOut extends StatefulWidget {
@@ -251,7 +252,7 @@ class _PunchOutState extends State<PunchOut> {
               ? loading == false
               ? status == true
               ? punchInController.isSelect == false
-              ? isImageCaptured == true
+              ? (isImageCaptured == true && !AppClient.isRishi)
               ? Padding(
             padding: EdgeInsets.only(right: 20, left: 20),
             child: SingleChildScrollView(
@@ -271,6 +272,7 @@ class _PunchOutState extends State<PunchOut> {
                     readOnly: false,
                     controller: punchInController.todayTaskPunchOut,
                     cursorColor: Colors.black,
+                    keyboardType: TextInputType.text,
                     maxLines: 6,
                     style: TextStyle(color: Colors.black,fontSize: 15),
                     decoration: InputDecoration(
@@ -310,6 +312,7 @@ class _PunchOutState extends State<PunchOut> {
                   TextFormField(
                     readOnly: false,
                     controller: punchInController.tomorrowPlanPunchOut,
+                    keyboardType: TextInputType.text,
                     cursorColor: Colors.black,
                     maxLines: 6,
                     style: TextStyle(color: Colors.black,fontSize: 15),
@@ -354,6 +357,7 @@ class _PunchOutState extends State<PunchOut> {
                       TextFormField(
                         readOnly: false,
                         controller: punchInController.punchOutRemarks,
+                        keyboardType: TextInputType.text,
                         cursorColor: Colors.black,
                         maxLines: 6,
                         style: TextStyle(color: Colors.black,fontSize: 15),
@@ -485,6 +489,98 @@ class _PunchOutState extends State<PunchOut> {
                   ),
                 ),
               ),
+              if(AppClient.isRishi) ...[
+              widget.allotedStatus=="NA" || widget.allotedStatus=="OD"?
+              Column(
+                children: [
+                  Container(
+                    margin: EdgeInsets.only(top: 2, left: 25, right: 25),
+                    child: Card(
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: Colors.white70, width: 1),
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      elevation: 3,
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                            top: 3, left: 10, bottom: 5),
+                        child: TextFormField(
+                          readOnly: false,
+                          controller: punchInController.punchOutRemarks,
+                          cursorColor: Colors.black,
+                          keyboardType: TextInputType.text,
+                          style: TextStyle(color: Colors.black),
+                          decoration: InputDecoration(
+                            contentPadding: EdgeInsets.zero,
+                            border: InputBorder.none,
+                            labelText: "Remarks",
+                            labelStyle: TextStyle(
+                                color: Colors.grey,
+                                fontSize: RequestConstant.Lable_Font_SIZE),
+                            prefixIconConstraints:
+                            BoxConstraints(minWidth: 0, minHeight: 0),
+                            prefixIcon: Padding(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 8, horizontal: 8),
+                                child: ConstIcons.remarks),
+                          ),
+                          minLines: 1,
+                          maxLines: 5,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox( height: BaseUtitiles.getheightofPercentage(context, 2),),
+                ],
+              ):SizedBox(),
+              Padding(
+                padding: EdgeInsets.only(
+                    bottom: 32.r, right: 32, left: 32.r),
+                child: SizedBox(
+                  height: 40.h,
+                  width: ScreenUtil().screenWidth,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor:
+                      Theme.of(context).primaryColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius:
+                        BorderRadius.circular(30.0),
+                      ),
+                    ),
+                    onPressed: () async {
+                      if (punchInController.punchOutImageFile != null) {
+                        // if( punchInController.todayTaskPunchOut.text.trim()==''){
+                        //   BaseUtitiles.showToast("Please enter Today task");
+                        // }
+                        // else if( punchInController.tomorrowPlanPunchOut.text.trim()==''){
+                        //   BaseUtitiles.showToast("Please enter Tomarrow plan");
+                        // }
+                        if( punchInController.punchOutRemarks.text.trim()=='' && (widget.allotedStatus=="NA" || widget.allotedStatus=="OD")){
+                          BaseUtitiles.showToast("Please enter Punch Out Remarks");
+                        }
+                        else{
+                          setState(() {});
+                          if (await BaseUtitiles.checkNetworkAndShowLoader(context)) {
+                            await punchInController.getNetworkTime();
+                            await punchInController.punchOutUpdate(context,widget.allotedStatus);
+                          }}
+                      }
+                      else {
+                        BaseUtitiles.showToast("Please capture your photo");
+                      }
+                    },
+                    child: const Text(
+                      "Punch Out",
+                      style: TextStyle(
+                        fontSize: 18.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ),]
+              else ...[
               Padding(
                 padding: EdgeInsets.only(
                     bottom: 32.r, right: 32, left: 32.r),
@@ -515,7 +611,7 @@ class _PunchOutState extends State<PunchOut> {
                     ),
                   ),
                 ),
-              ),
+              ),]
             ],
           )
               : Column(
