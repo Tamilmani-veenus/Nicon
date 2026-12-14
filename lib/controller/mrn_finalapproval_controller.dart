@@ -20,6 +20,7 @@ import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'logincontroller.dart';
+import 'man_power_controller.dart';
 import 'mrn_request_indent_controller.dart';
 
 class MrnFinalApprovalController extends GetxController {
@@ -47,6 +48,7 @@ class MrnFinalApprovalController extends GetxController {
       Get.put(PendingListController());
   MRN_Request_Controller mrn_request_controller =
       Get.put(MRN_Request_Controller());
+  ManPowerController manPowerController=Get.put(ManPowerController());
 
   List<TextEditingController> BalQty_ListController = [];
   List<TextEditingController> ReqQty_ListController = [];
@@ -331,6 +333,25 @@ class MrnFinalApprovalController extends GetxController {
         if (value.success == true) {
           mrnfinalAppDetList.value = [value.result];
           if (mrnfinalAppDetList.value.isNotEmpty) {
+            if (AppClient.isNicon){
+              manPowerController.selectedIds.clear();
+              for (var item in mrnfinalAppDetList[0].mMatReqMasLink) {
+                final level3Ids = item.level3Id?.trim() ?? "";
+
+                if (level3Ids.isNotEmpty && level3Ids != "0") {
+                  final ids = level3Ids
+                      .split(',')
+                      .map((e) => int.tryParse(e.trim()))
+                      .whereType<int>()
+                      .toList();
+
+                  manPowerController.selectedIds.addAll(ids);
+                }
+              }
+              manPowerController.selectedIds.assignAll(
+                manPowerController.selectedIds.toSet().toList(),
+              );
+            }
             await finalapp_malerialitemlist_save_DB(context);
             await getFinalApp_MaterialsItemlist_TableDatas();
             await mrn_request_controller.getCheckApprovalLevel();
@@ -363,6 +384,7 @@ class MrnFinalApprovalController extends GetxController {
         reqdueDate: DueDateText.text,
         projectId: projectController.selectedProjectId.value,
         siteId: siteController.selectedsiteId.value,
+        mrnType: int.tryParse(mrn_request_controller.MrnType.value),
         reqRemarks: ReqremarksText.text,
         requestType: mrn_request_controller.ReqType.value.toString(),
         approvedBy: int.parse(loginController.EmpId()),
@@ -405,6 +427,7 @@ class MrnFinalApprovalController extends GetxController {
             siteId: siteController.selectedsiteId.value,
             reqQty: element.reqqty,
             remarks: element.remarks,
+            level3Id: manPowerController.selectedIds.isEmpty?"0": manPowerController.selectedIds.join(','),
             reqDescription: element.desc,
             refProjectId: int.tryParse(element.tranfromprjid),
             approveType: element.apptype,

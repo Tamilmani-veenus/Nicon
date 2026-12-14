@@ -4,6 +4,7 @@ import '../../../../controller/bottomsheet_Controllers.dart';
 import '../../../app_theme/app_colors.dart';
 import '../../../constants/ui_constant/icons_const.dart';
 import '../../../controller/logincontroller.dart';
+import '../../../controller/man_power_controller.dart';
 import '../../../controller/mrn_finalapproval_controller.dart';
 import '../../../controller/mrn_preapproval_controller.dart';
 import '../../../controller/mrn_request_indent_controller.dart';
@@ -34,6 +35,7 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
   LoginController loginController = Get.put(LoginController());
   BottomsheetControllers bottomsheetControllers = Get.put(BottomsheetControllers());
   MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
+  ManPowerController manPowerController=Get.put(ManPowerController());
 
   @override
   void initState() {
@@ -68,6 +70,8 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
           element.req_remarks.toString();
       mrnFinalApprovalController.ApprovalremarksText.text =
       element.app_remarks.toString()=="null" ?"-":element.app_remarks.toString();
+      mrn_request_controller.MrnTypeController.text = element.mrnType.toString()=="0" ?"Direct":"Against Boq";
+      mrn_request_controller.MrnType.value = element.mrnType.toString();
     });
     if(AppClient.isAnusamm && mrn_request_controller.ReqType.value == "PO") {
       mrn_request_controller.CheckBalQtyProAndSite();
@@ -116,6 +120,7 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
             children: [
               SingleChildScrollView(
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(height: 40),
                     Container(
@@ -323,6 +328,50 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
                       ),
                     ),
 
+                    if(AppClient.isNicon)...[
+                      Container(
+                        margin:
+                        const EdgeInsets.only(top: 2, left: 10, right: 10),
+                        child: Card(
+                          shape: RoundedRectangleBorder(
+                            side: const BorderSide(
+                                color: Colors.white70, width: 1),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          elevation: 3,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                                top: 3, left: 10, bottom: 5),
+                            child: TextFormField(
+                              autovalidateMode:
+                              AutovalidateMode.always,
+                              readOnly: true,
+                              controller: mrn_request_controller
+                                  .MrnTypeController,
+                              cursorColor: Colors.black,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                labelText: "Mrn Type",
+                                labelStyle: TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: RequestConstant.Lable_Font_SIZE,
+                                ),
+                                prefixIconConstraints:
+                                BoxConstraints(minWidth: 0, minHeight: 0),
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: 8, horizontal: 8),
+                                  child: ConstIcons.types,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+
                     Container(
                       margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                       child: Card(
@@ -497,36 +546,114 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
                       ),
                     ),
 
-
                     SizedBox(height: 5),
+                    Obx(() {
+                      final showLevel3 = mrn_request_controller.MrnType.value == "1";
 
-                    // Row  (
-                    //   mainAxisAlignment: MainAxisAlignment.center,
-                    //   children: [
-                    //     ElevatedButton(
-                    //         style: ElevatedButton.styleFrom(
-                    //           primary: Setmybackground,
-                    //         ),
-                    //         onPressed: () {
-                    //           Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) => MrnfinalItemList()));
-                    //         },
-                    //         child: Row(
-                    //           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    //           children: [
-                    //             Icon(
-                    //               Icons.add,
-                    //               color: Theme.of(context).primaryColor,
-                    //             ),
-                    //             SizedBox(width: 5),
-                    //             Text(
-                    //               "Items List",
-                    //               style: TextStyle(
-                    //                   color: Theme.of(context).primaryColor),
-                    //             ),
-                    //           ],
-                    //         )),
-                    //   ],
-                    // ),
+                      return Container(
+                        height: BaseUtitiles.getheightofPercentage(context, 4),
+                        margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            final availableWidth = constraints.maxWidth - 20;
+                            final buttonWidth = showLevel3
+                                ? (availableWidth - 14) / 2
+                                : availableWidth;
+
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+
+                                // Level 3 BOQ Button
+                                if (showLevel3)
+                                  SizedBox(
+                                    width: buttonWidth,
+                                    height: BaseUtitiles.getheightofPercentage(context, 4),
+                                    child: ElevatedButton(
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Setmybackground,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(10),
+                                        ),
+                                      ),
+                                      onPressed: () async {
+                                        await manPowerController.getLevel3ItemList(
+                                          context,
+                                          type: "MRN",
+                                        );
+                                      },
+                                      child: Obx(() {
+                                        return Row(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(
+                                              Icons.add,
+                                              color: Theme.of(context).primaryColor,
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Flexible(
+                                              child: Text(
+                                                manPowerController.selectedIds.isEmpty
+                                                    ? "Level 3 BOQ"
+                                                    : "Level 3 BOQ (${manPowerController.selectedIds.length})",
+                                                textAlign: TextAlign.center,
+                                                style: TextStyle(
+                                                  color: Theme.of(context).primaryColor,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        );
+                                      }),
+                                    ),
+                                  ),
+
+                                if (showLevel3)
+                                  const SizedBox(width: 20),
+
+                                // Next Button
+                                SizedBox(
+                                  width: buttonWidth,
+                                  height: BaseUtitiles.getheightofPercentage(context, 4),
+                                  child: InkWell(
+                                    onTap: () {
+                                          Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) => MrnfinalItemList()));
+                                    },
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                        color: Theme.of(context).primaryColor,
+                                      ),
+                                      alignment: Alignment.center,
+                                      child: Text(
+                                        "Next",
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: RequestConstant.Lable_Font_SIZE,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      );
+                    }),
+                    Obx(() => (mrn_request_controller.MrnType.value == "1" && manPowerController.selectedIds.isNotEmpty)
+                        ? const Text(
+                      "   ⓘ Note: Tap again to view selected",
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF2E7D32),
+                        fontWeight: FontWeight.w500,
+                      ),
+                    )
+                        : const SizedBox()),
+                    SizedBox(height: 20)
 
                   ],
                 ),
@@ -536,141 +663,10 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
             ],
           ),
 
-          bottomNavigationBar: Container(
-            height: BaseUtitiles.getheightofPercentage(context, 4),
-
-            margin: EdgeInsets.symmetric(vertical: 8, horizontal: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[
-
-                // Expanded(
-                //   child: InkWell(
-                //     child: Container(
-                //       margin: EdgeInsets.only(left: 20, right: 20),
-                //       height: BaseUtitiles.getheightofPercentage(context, 4),
-                //       decoration: BoxDecoration(
-                //         borderRadius: BorderRadius.all(Radius.circular(10)),
-                //         color: mrnFinalApprovalController.checkColor == 0
-                //             ? Colors.white
-                //             : Theme.of(context).primaryColor,
-                //       ),
-                //       alignment: Alignment.center,
-                //       child: Text(
-                //         "Reset",
-                //         style: TextStyle(
-                //             fontWeight: FontWeight.bold,
-                //             fontSize: RequestConstant.Lable_Font_SIZE,
-                //             color: mrnFinalApprovalController.checkColor == 0
-                //                 ? Theme.of(context).primaryColor
-                //                 : Colors.white),
-                //       ),
-                //     ),
-                //     onTap: () {
-                //       setState(() {
-                //         mrnFinalApprovalController.checkColor = 1;
-                //         ResetAlert(context);
-                //       });
-                //     },
-                //   ),
-                // ),
-
-                InkWell(
-                  child: Container(
-                    margin: EdgeInsets.only(left: 20, right: 20),
-                    height: BaseUtitiles.getheightofPercentage(context, 4),
-                    width: BaseUtitiles.getheightofPercentage(context, 15),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(10)),
-                      color: Theme.of(context).primaryColor
-                    ),
-                    alignment: Alignment.center,
-                    child: Text( "Next",
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: RequestConstant.Lable_Font_SIZE,
-                          color: Colors.white
-                             ),
-                    ),
-                  ),
-                  onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) => MrnfinalItemList()));
-                  },
-                ),
-              ],
-            ),
-          ),
         ),
       ),
     );
   }
 
-  Future ResetAlert(BuildContext context) async {
-    return await showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Alert!'),
-        content: Text('Are you sure to Reset?'),
-        actions:[
-          Container(
-            margin: EdgeInsets.only(left: 20,right: 20),
-            child: IntrinsicHeight(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: TextButton(onPressed: (){
-                      Navigator.pop(context);
-                    }, child: Text("Cancel", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: RequestConstant.Lable_Font_SIZE))),
-                  ),
-                  VerticalDivider(
-                    color: Colors.grey.shade400,  //color of divider
-                    width: 5, //width space of divider
-                    thickness: 2, //thickness of divier line
-                    indent: 15, //Spacing at the top of divider.
-                    endIndent: 15, //Spacing at the bottom of divider.
-                  ),
-                  Expanded(
-                    child: TextButton(
-                        onPressed: ()  {
-                          mrnFinalApprovalController.mrnfinalAppDetList.forEach((element) {
-                            mrnFinalApprovalController.RequestNoText.text=element.no.toString();
-                            mrnFinalApprovalController.RequestDateText.text=element.date.toString();
-                            mrnFinalApprovalController.DueDateText.text=element.dueDate.toString();
-                            projectController.projectname.text=element.projectName.toString();
-                            projectController.selectedProjectId.value=element.ProjectId!;
-                            siteController.selectedsiteId.value=element.SiteId!;
-                            siteController.Sitename.text=element.siteName.toString();
-                            mrnFinalApprovalController.PreparedbyText.text=element.preparedBy.toString();
-                            mrnFinalApprovalController.ApprovalDateText.text=BaseUtitiles.initiateCurrentDateFormat();
-                            mrnFinalApprovalController.ApprovedbyText.text=element.PreapprovedBy.toString();
-                            mrnFinalApprovalController.VerifiedbyText.text=element.VerifiedBy.toString();
-                          });
-                          int i=0;
-                          mrnFinalApprovalController.mrnfinalAppDetList.forEach((element) {
-                            mrnFinalApprovalController.itemlist_textControllersInitiate();
-                            mrnFinalApprovalController.BalQty_ListController[i].text=element.balQty.toString();
-                            mrnFinalApprovalController.ReqQty_ListController[i].text=element.reqQty.toString();
-                            mrnFinalApprovalController.ApprQty_ListController[i].text=element.qty.toString();
-                            mrnFinalApprovalController.Approval_ListController[i].text="P";
-                            mrnFinalApprovalController.TransfrProject_ListController[i].text="--SELECT--";
-                            mrnFinalApprovalController.projectId[i].text="0";
-                            i++;
-                          });
-                          Navigator.pop(context);
-                        },
-                        child: Text("Reset", style: TextStyle(color: Theme.of(context).primaryColor, fontWeight: FontWeight.bold, fontSize: RequestConstant.Lable_Font_SIZE))),
-                  )
-                ],
-              ),
-            ),
-          ),
-
-
-        ],
-      ),
-    );
-  }
 
 }
