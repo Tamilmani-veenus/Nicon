@@ -474,42 +474,4 @@ class CompanyNmrAttendanceController extends GetxController{
       ),
     );
   }
-
-
-  // Future getPendingList_Alldatas(int reqId,BuildContext context) async {
-  //   pendingAllDatasList.clear();
-  //   await CompanyNmrAttendance_Provider.Company_NmrList_EditAPI(reqId).then((value) async {
-  //     if (value != null && value.length > 0) {
-  //       pendingAllDatasList.value = value;
-  //       pendingIntentAlldatas_SaveDetTable();
-  //       getcmpNMRTablesDatas();
-  //       FocusScope.of(context).unfocus();
-  //       Navigator.push(context, MaterialPageRoute(builder: (context) => Company_nmr_entrylist()));
-  //     }
-  //     else {
-  //       BaseUtitiles.showToast(RequestConstant.NORECORD_FOUND);
-  //     }
-  //   });
-  // }
-
-  Future pendingIntentAlldatas_SaveDetTable() async {
-    cmpnmrTableList.clear();
-    pendingAllDatasList.value.forEach((element) {
-      element.attendanceDet.forEach((val) {
-        companyNMRTableModel =new CompanyNMRDetTableModel();
-        companyNMRTableModel.labourId = val.nmrLbrId!;
-        companyNMRTableModel.labourName = val.labourName!;
-        companyNMRTableModel.labourNo = element.attenNo!;
-        companyNMRTableModel.categaryName = val.categoryName!;
-        companyNMRTableModel.wages = val.wages!;
-        companyNMRTableModel.status = val.statusName!;
-        companyNMRTableModel.statusKeyText = val.statusKeyText!;
-        companyNMRTableModel.othrs =val.otHrs!;
-        companyNMRTableModel.detRemarks=val.detRemarks!;
-        cmpnmrTableList.add(companyNMRTableModel);
-      });
-    });
-    var savedatas = await companyNMR_DetService.CompanyNMR_DetTable_Save(cmpnmrTableList);
-    return  savedatas;
-  }
 }
