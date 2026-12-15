@@ -1260,10 +1260,10 @@ class PendingListController extends GetxController {
                                                                                                                                       //   context,
                                                                                                                                       //   MaterialPageRoute(builder: (context) => AdvanceReqAproval(onclickPendingListData: onclickPendingListData, heading: entryTypeName!, checkheading: name)),
                                                                                                                                       // )
-                                                                                                                                        : (name == "ADV REQ APPROVAL PENDING" ||
-                                                                                                                                        (AppClient.isNicon &&
-                                                                                                                                            (name == "ADV REQ VERIFICATION PENDING" ||
-                                                                                                                                                name == "ADV REQ SITE PETTY APPROVAL PENDING")))
+                                                                                                                                        : name == "ADV REQ APPROVAL PENDING" ||
+
+                                                                                                                                            name == "ADV REQ VERIFICATION PENDING" ||
+                                                                                                                                                name == "ADV REQ SITE PETTY APPROVAL PENDING"
                                                                                                                                             ? Navigator.push(
                                                                                                                                                 context,
                                                                                                                                                 MaterialPageRoute(builder: (context) => AdvanceReqAproval(onclickPendingListData: onclickPendingListData, heading: entryTypeName!, checkheading: name)),
