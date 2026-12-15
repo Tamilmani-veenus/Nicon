@@ -316,7 +316,7 @@ class MrnPreApprovalController extends GetxController {
       if (value.success == true) {
         mrnPreAppDetList.value = [value.result];
         if (mrnPreAppDetList.isNotEmpty) {
-          if (AppClient.isNicon){
+          if (AppClient.isIosProjects){
             manPowerController.selectedIds.clear();
             for (var item in mrnPreAppDetList[0].mMatReqMasLink) {
               final level3Ids = item.level3Id?.trim() ?? "";

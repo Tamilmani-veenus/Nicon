@@ -183,13 +183,15 @@ class _ManPowerAddBOQListState extends State<ManPowerAddBOQList> {
                                 duration: const Duration(milliseconds: 500),
                                 curve: Curves.easeInOut,
                               );
-
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text("Selected items are moved to the top."),
-                                  duration: Duration(seconds: 2),
-                                ),
-                              );
+                              if(data.length>1) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                        "Selected items are moved to the top."),
+                                    duration: Duration(seconds: 2),
+                                  ),
+                                );
+                              }
                             });
                           }
 

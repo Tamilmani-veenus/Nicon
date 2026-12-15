@@ -444,7 +444,7 @@ class _MrnPreApprovalEntryScreenState extends State<MrnPreApprovalEntryScreen> {
                   ),
                 ),
 
-                if(AppClient.isNicon)...[
+                if(AppClient.isIosProjects)...[
                   Container(
                     margin:
                     const EdgeInsets.only(top: 2, left: 10, right: 10),

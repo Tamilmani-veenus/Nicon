@@ -8,6 +8,7 @@ import '../../../app_theme/app_colors.dart';
 import '../../../controller/bottomsheet_Controllers.dart';
 import '../../../controller/fromproject_ccontroller.dart';
 import '../../../controller/logincontroller.dart';
+import '../../../controller/man_power_controller.dart';
 import '../../../controller/mrn_preapproval_controller.dart';
 import '../../../controller/mrn_request_indent_controller.dart';
 import '../../../controller/pendinglistcontroller.dart';
@@ -35,6 +36,7 @@ class _MrnPreapprovalItemlistState extends State<MrnPreapprovalItemlist> {
   MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
   final GlobalKey<FormState> formGlobalKey = GlobalKey<FormState>();
   final ScrollController _scrollController = ScrollController();
+  ManPowerController manPowerController=Get.put(ManPowerController());
 
   @override
   void dispose() {
@@ -143,7 +145,11 @@ class _MrnPreapprovalItemlistState extends State<MrnPreapprovalItemlist> {
                         }
                         if (hasInvalid) {
                           BaseUtitiles.showToast("App Qty Should Not be Zero or Empty");
-                        } else {
+                        }
+                        else if(mrn_request_controller.MrnType.value == "1" && manPowerController.selectedIds.isEmpty){
+                          BaseUtitiles.showToast("Select at least one Level 3 BOQ item");
+                        }
+                        else {
                           SubmitAlert(context);
                         }
                       }
