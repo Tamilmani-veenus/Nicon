@@ -275,7 +275,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
               body: Stack(children: [
                 SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Column(crossAxisAlignment: AppClient.isNicon || mrn_request_controller.saveButton.value != RequestConstant.VERIFY?CrossAxisAlignment.start:CrossAxisAlignment.center,
                     children: [
                       SizedBox(
                           height:
@@ -1018,6 +1018,12 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           siteController.Sitename.text = RequestConstant.SELECT;
                           siteController.siteDropdownName.clear();
                           bottomsheetControllers.searchcontroller.text = "";
+                          mrn_request_controller.MrnTypeController.text = "--SELECT--";
+                          mrn_request_controller.MrnType.value = "";
+                          manPowerController.selectedIds.value=[];
+                          manPowerController.manpowerLevel3ItemList.value=[];
+                          mrn_request_controller.subHeadController.text = "--SELECT--";
+                          mrn_request_controller.subHeadId.value = 0;
                           Navigator.pop(context);
                         },
                         child: Text("Reset",
