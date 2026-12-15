@@ -333,7 +333,7 @@ class MrnFinalApprovalController extends GetxController {
         if (value.success == true) {
           mrnfinalAppDetList.value = [value.result];
           if (mrnfinalAppDetList.value.isNotEmpty) {
-            if (AppClient.isNicon){
+            if (AppClient.isIosProjects){
               manPowerController.selectedIds.clear();
               for (var item in mrnfinalAppDetList[0].mMatReqMasLink) {
                 final level3Ids = item.level3Id?.trim() ?? "";

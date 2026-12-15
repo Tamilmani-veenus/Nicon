@@ -236,10 +236,8 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                             if (mrn_request_controller
                                 .Material_itemview_GetDbList.value.isEmpty) {
                               BaseUtitiles.showToast("Please select item list");
-                            } else if (mrn_request_controller.ReqType.value ==
-                                "0") {
-                              Fluttertoast.showToast(
-                                  msg: "Please select request type");
+                            } else if (mrn_request_controller.ReqType.value == "0") {
+                              Fluttertoast.showToast(msg: "Please select request type");
                             } else {
                               bool hasInvalid = false;
                               for (int i = 0; i < mrn_request_controller.Material_itemview_GetDbList.length; i++) {
@@ -259,7 +257,11 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                               }
                               if (hasInvalid) {
                                 BaseUtitiles.showToast("Qty Should Not be Zero or Empty");
-                              } else {
+                              }
+                              else if(mrn_request_controller.MrnType.value == "1" && manPowerController.selectedIds.isEmpty){
+                                BaseUtitiles.showToast("Select at least one Level 3 BOQ item");
+                              }
+                              else {
                                 SubmitAlert(context);
                               }
                             }
@@ -551,7 +553,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           ),
                         ),
                       ),
-                      if(AppClient.isNicon)...[
+                      if(AppClient.isIosProjects)...[
                         Container(
                           margin:
                           const EdgeInsets.only(top: 2, left: 10, right: 10),
