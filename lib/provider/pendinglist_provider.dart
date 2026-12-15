@@ -295,10 +295,10 @@ class PendingListProvider {
       else if (formName == "SITE VOUCHER APPROVAL") {
         response = await ApiManager.getAPICall(ApiConstant.GETSITEVOUCHERAPPROLIST);
       }
-      else if (formName == "ADV REQ SITE PETTY APPROVAL PENDING" && AppClient.isNicon) {
+      else if (formName == "ADV REQ SITE PETTY APPROVAL PENDING") {
         response = await ApiManager.getAPICall("${ApiConstant.GETSITEPETTY_ADVREQAPPROLIST}?Isverification=false");
       }
-      else if (formName == "ADV REQ VERIFICATION PENDING" && AppClient.isNicon) {
+      else if (formName == "ADV REQ VERIFICATION PENDING") {
         response = await ApiManager.getAPICall("${ApiConstant.GETADVREQAPPROLIST}?Isverification=true");
       }
       else if (formName == "ADV REQ APPROVAL PENDING") {

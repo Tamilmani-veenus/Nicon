@@ -226,7 +226,7 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                                 ],
                               ),
                             ),
-
+                            if(!AppClient.isPrahkurti && !AppClient.isAaraa)
                             PopupMenuItem(
                               value: "Hr",
                               child: Row(
