@@ -10112,7 +10112,7 @@ class _WorkOrderState extends State<WorkOrder> {
                                               ),
                                             ),
                                             Expanded(
-                                                flex: widget.checkheading =="WORK ORDER APPROVAL PENDING" && AppClient.isAnusamm?5:8,
+                                                flex: widget.checkheading =="WORK ORDER APPROVAL PENDING"?5:8,
                                                 child: Text(
                                                   pendingListController.mainlist
                                                       .value[index].createdName
@@ -10121,7 +10121,7 @@ class _WorkOrderState extends State<WorkOrder> {
                                                     color: Colors.black,
                                                   ),
                                                 )),
-                                            if(widget.checkheading == "WORK ORDER APPROVAL PENDING" && AppClient.isAnusamm)
+                                            if(widget.checkheading == "WORK ORDER APPROVAL PENDING")
                                               Expanded(
                                                 flex: 3,
                                                 child: Checkbox(
@@ -10185,7 +10185,7 @@ class _WorkOrderState extends State<WorkOrder> {
               ),
             ),
           ),
-          bottomNavigationBar: (widget.checkheading == "WORK ORDER APPROVAL PENDING" && AppClient.isAnusamm) ? Row(
+          bottomNavigationBar: widget.checkheading == "WORK ORDER APPROVAL PENDING" ? Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               InkWell(
@@ -19510,7 +19510,7 @@ class _NMRBillVerificationState extends State<NMRBillVerification> {
                                                     color: Colors.black,
                                                   ),
                                                 )),
-                                            if(widget.checkheading != "BILL VERIFICATION - NMR" && AppClient.isAnusamm)
+                                            if(widget.checkheading != "BILL VERIFICATION - NMR")
                                               Expanded(
                                                 flex: 3,
                                                 child: Checkbox(
@@ -19574,7 +19574,7 @@ class _NMRBillVerificationState extends State<NMRBillVerification> {
               ),
             ),
           ),
-          bottomNavigationBar: (widget.checkheading != "BILL VERIFICATION - NMR" && AppClient.isAnusamm) ?
+          bottomNavigationBar: widget.checkheading != "BILL VERIFICATION - NMR" ?
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -20045,7 +20045,7 @@ class _BillDirectVerificationState extends State<BillDirectVerification> {
                                                     color: Colors.black,
                                                   ),
                                                 )),
-                                            if(widget.checkheading != "BILL VERIFICATION - DIRECT" && AppClient.isAnusamm)
+                                            if(widget.checkheading != "BILL VERIFICATION - DIRECT")
                                               Expanded(
                                                 flex: 3,
                                                 child: Checkbox(
@@ -20109,8 +20109,8 @@ class _BillDirectVerificationState extends State<BillDirectVerification> {
               ),
             ),
           ),
-          bottomNavigationBar: (widget.checkheading !=
-              "BILL VERIFICATION - DIRECT" && AppClient.isAnusamm) ? Row(
+          bottomNavigationBar: widget.checkheading !=
+              "BILL VERIFICATION - DIRECT" ? Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               InkWell(
@@ -20897,7 +20897,7 @@ class _BillBoqVerificationState extends State<BillBoqVerification> {
                                                     color: Colors.black,
                                                   ),
                                                 )),
-                                            if(widget.checkheading != "BILL VERIFICATION - BOQ" && AppClient.isAnusamm)
+                                            if(widget.checkheading != "BILL VERIFICATION - BOQ")
                                               Expanded(
                                                 flex: 3,
                                                 child: Checkbox(
@@ -20961,7 +20961,7 @@ class _BillBoqVerificationState extends State<BillBoqVerification> {
               ),
             ),
           ),
-          bottomNavigationBar: (widget.checkheading != "BILL VERIFICATION - BOQ" && AppClient.isAnusamm) ?
+          bottomNavigationBar: widget.checkheading != "BILL VERIFICATION - BOQ" ?
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
