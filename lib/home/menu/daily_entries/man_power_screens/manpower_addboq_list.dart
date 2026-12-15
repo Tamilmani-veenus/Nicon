@@ -207,7 +207,7 @@ class _ManPowerAddBOQListState extends State<ManPowerAddBOQList> {
                             Row(
                               children: [
                                 Container(
-                                    width: BaseUtitiles.getWidthtofPercentage(context, 58),
+                                    width: BaseUtitiles.getWidthtofPercentage(context, 55),
                                     child: Text(
                                       data[index].headandSubName.toString(),
                                       style: TextStyle(
@@ -248,7 +248,7 @@ class _ManPowerAddBOQListState extends State<ManPowerAddBOQList> {
                             Row(
                               children: <Widget>[
                                 Container(
-                                    width: BaseUtitiles.getWidthtofPercentage(context, 58),
+                                    width: BaseUtitiles.getWidthtofPercentage(context, 55),
                                     child: Text(
                                       data[index].level3Item.toString(),
                                       style: TextStyle(

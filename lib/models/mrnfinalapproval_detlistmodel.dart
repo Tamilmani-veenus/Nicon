@@ -63,6 +63,7 @@ class Result {
   String? PreapprovedBy;
   String? projectName;
   dynamic? approveNo;
+  int? mrnType;
   List<MMatReqMasLink>? mMatReqMasLink;
 
   Result({
@@ -95,6 +96,7 @@ class Result {
     this.approvedName,
     this.PreapprovedBy,
     this.projectName,
+    this.mrnType,
     this.approveNo,
     this.mMatReqMasLink,
   });
@@ -130,6 +132,7 @@ class Result {
     PreapprovedBy: json["preApprovedName"],
     projectName: json["projectName"],
     approveNo: json["approveNo"],
+    mrnType: json["mrnType"],
     mMatReqMasLink: List<MMatReqMasLink>.from(json["mMatReqMasLink"].map((x) => MMatReqMasLink.fromJson(x))),
   );
 
@@ -164,6 +167,7 @@ class Result {
     "preApprovedName": PreapprovedBy,
     "projectName": projectName,
     "approveNo": approveNo,
+    "mrnType": mrnType,
     "mMatReqMasLink": List<dynamic>.from(mMatReqMasLink!.map((x) => x.toJson())),
   };
 }
@@ -188,6 +192,7 @@ class MMatReqMasLink {
   dynamic? refProjectName;
   num? stockQty;
   num? balQty;
+  String? level3Id;
   double? approxDays;
 
   MMatReqMasLink({
@@ -210,6 +215,7 @@ class MMatReqMasLink {
     this.refProjectName,
     this.stockQty,
     this.balQty,
+    this.level3Id,
     this.approxDays,
   });
 
@@ -233,6 +239,7 @@ class MMatReqMasLink {
     refProjectName: json["refProjectName"],
     stockQty: json["stockQty"]as num?,
     balQty: json["balQty"]as num?,
+    level3Id: json["level3Id"],
     approxDays: json["approxDays"],
   );
 
@@ -256,6 +263,7 @@ class MMatReqMasLink {
     "refProjectName": refProjectName,
     "stockQty": stockQty,
     "balQty": balQty,
+    "level3Id": level3Id,
     "approxDays": approxDays,
   };
 }

@@ -54,6 +54,7 @@ class Result {
   int? preApproveBy;
   String? preApproveDate;
   String? preApproveStatus;
+  int? mrnType;
   List<MMatReqMasLink>? mMatReqMasLink;
 
   Result({
@@ -78,6 +79,7 @@ class Result {
     this.preApproveBy,
     this.preApproveDate,
     this.preApproveStatus,
+    this.mrnType,
     this.mMatReqMasLink,
   });
 
@@ -103,6 +105,7 @@ class Result {
     preApproveBy: json["PreApproveBy"],
     preApproveDate: json["PreApproveDate"],
     preApproveStatus: json["PreApproveStatus"],
+    mrnType: json["mrnType"],
     mMatReqMasLink: List<MMatReqMasLink>.from(json["mMatReqMasLink"].map((x) => MMatReqMasLink.fromJson(x))),
   );
 
@@ -128,6 +131,7 @@ class Result {
     "PreApproveBy": preApproveBy,
     "PreApproveDate": preApproveDate,
     "PreApproveStatus": preApproveStatus,
+    "mrnType": mrnType,
     "mMatReqMasLink": List<dynamic>.from(mMatReqMasLink!.map((x) => x.toJson())),
   };
 }
@@ -152,6 +156,7 @@ class MMatReqMasLink {
   String? refProjectName;
   String? description;
   String? remarks;
+  String? level3Id;
   double? approxDays;
 
   MMatReqMasLink({
@@ -174,6 +179,7 @@ class MMatReqMasLink {
     this.refProjectName,
     this.description,
     this.remarks,
+    this.level3Id,
     this.approxDays,
   });
 
@@ -197,6 +203,7 @@ class MMatReqMasLink {
     refProjectName: json["Ref_ProjectName"],
     description: json["Description"],
     remarks: json["remarks"],
+    level3Id: json["level3Id"],
     approxDays: json["ApproxDays"],
   );
 
@@ -220,6 +227,7 @@ class MMatReqMasLink {
     "Ref_ProjectName": refProjectName,
     "Description": description,
     "remarks": remarks,
+    "level3Id": level3Id,
     "ApproxDays": approxDays,
   };
 }

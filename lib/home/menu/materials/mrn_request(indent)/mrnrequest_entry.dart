@@ -551,7 +551,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           ),
                         ),
                       ),
-                      if(AppClient.isIosProjects)...[
+                      if(AppClient.isNicon)...[
                         Container(
                           margin:
                           const EdgeInsets.only(top: 2, left: 10, right: 10),
@@ -868,8 +868,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           fontWeight: FontWeight.w500,
                         ),
                       )
-                          : const SizedBox(),
-                      ),
+                          : const SizedBox()),
                       SizedBox(height: height),
                     ],
                   ),

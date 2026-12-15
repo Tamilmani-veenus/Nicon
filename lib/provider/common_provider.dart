@@ -29,7 +29,7 @@ class CommonProvider {
   static Future<ProjectDropdownListResponse?> getproject({type,companyId}) async {
     try {
       final response =
-          await ApiManager.getAPICall(type=="mrnReqTracker"?ApiConstant.GETPROJECTREPORTLIST+"?CompanyId=$companyId":ApiConstant.GETPROJECTDROPDOWNLIST);
+          await ApiManager.getAPICall(type=="mrnReqTracker" || type=="cashbook"?ApiConstant.GETPROJECTREPORTLIST+"?CompanyId=$companyId":ApiConstant.GETPROJECTDROPDOWNLIST);
       print("response...${response}");
       return projectDropdownListResponseFromJson(response);
     } catch (error) {

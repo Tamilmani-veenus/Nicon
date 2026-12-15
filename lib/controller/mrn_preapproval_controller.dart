@@ -18,6 +18,7 @@ import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'logincontroller.dart';
+import 'man_power_controller.dart';
 import 'mrn_request_indent_controller.dart';
 
 class MrnPreApprovalController extends GetxController {
@@ -46,6 +47,7 @@ class MrnPreApprovalController extends GetxController {
   // MrnFinalApprovalController mrnFinalApprovalController=Get.put(MrnFinalApprovalController());
   MRN_Request_Controller mrn_request_controller =
       Get.put(MRN_Request_Controller());
+  ManPowerController manPowerController=Get.put(ManPowerController());
 
   List<TextEditingController> mrnpre_BalQty_ListController = [];
   List<TextEditingController> mrnpre_ReqQty_ListController = [];
@@ -314,6 +316,25 @@ class MrnPreApprovalController extends GetxController {
       if (value.success == true) {
         mrnPreAppDetList.value = [value.result];
         if (mrnPreAppDetList.isNotEmpty) {
+          if (AppClient.isNicon){
+            manPowerController.selectedIds.clear();
+            for (var item in mrnPreAppDetList[0].mMatReqMasLink) {
+              final level3Ids = item.level3Id?.trim() ?? "";
+
+              if (level3Ids.isNotEmpty && level3Ids != "0") {
+                final ids = level3Ids
+                    .split(',')
+                    .map((e) => int.tryParse(e.trim()))
+                    .whereType<int>()
+                    .toList();
+
+                manPowerController.selectedIds.addAll(ids);
+              }
+            }
+            manPowerController.selectedIds.assignAll(
+              manPowerController.selectedIds.toSet().toList(),
+            );
+          }
           await malerialitemlist_save_DB(context);
           await getMaterialsItemlist_TableDatas();
           await mrn_request_controller.getCheckApprovalLevel();
@@ -386,6 +407,7 @@ class MrnPreApprovalController extends GetxController {
         reqOrdNo: mrnpre_RequestNoText.text.trim(),
         reqOrdDate: mrnpre_RequestDateText.text,
         reqdueDate: mrnpre_DueDateText.text,
+        mrnType: int.tryParse(mrn_request_controller.MrnType.value),
         projectId: projectController.selectedProjectId.value,
         siteId: siteController.selectedsiteId.value,
         reqRemarks: mrnpre_ReqremarksText.text,
@@ -397,7 +419,7 @@ class MrnPreApprovalController extends GetxController {
         approveStatus: "N",
         approveRemarks: mrnpre_ApprovalremarksText.text,
         mMatReqMasLink: getsaveDetList.value.isEmpty
-            ? attendanceListDet(reqId)
+            ? ListDet(reqId)
             : getsaveDetList.value));
     final list = await Mrn_Req_provider.SaveMaterialScreenEntryAPI(
         body, reqId, mrn_request_controller.saveButton.value, context);
@@ -419,12 +441,12 @@ class MrnPreApprovalController extends GetxController {
       }
   }
 
-  List<MMatReqMasLink>? attendanceListDet(reqId) {
+  List<MMatReqMasLink>? ListDet(reqId) {
     getsaveDetList.value = [];
     MaterialAppr_itemview_GetDbList.value.forEach((element) {
       itemlist_textControllersInitiate();
       if (element.reqqty > 0) {
-        var list = new MMatReqMasLink(
+        var list = MMatReqMasLink(
           id: element.reqDetId,
           materialReqOrdMasid: reqId,
           materialId: element.materialid,
@@ -433,6 +455,7 @@ class MrnPreApprovalController extends GetxController {
           siteId: siteController.selectedsiteId.value,
           reqQty: element.reqqty,
           remarks: element.remarks,
+          level3Id: manPowerController.selectedIds.isEmpty?"0": manPowerController.selectedIds.join(','),
           reqDescription: element.desc,
           refProjectId: int.tryParse(element.tranfromprjid),
           preApproveType: element.apptype,
