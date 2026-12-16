@@ -769,61 +769,45 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                               left: 10,
                               bottom: 5,
                             ),
-                            child: TextFormField(
-                              autovalidateMode: AutovalidateMode.always,
-                              readOnly: false,
-                              controller:
-                              mrn_request_controller.RemarksController,
-                              cursorColor: Colors.black,
-                              style: const TextStyle(
-                                color: Colors.black,
-                              ),
-                              decoration: InputDecoration(
-                                contentPadding: EdgeInsets.zero,
-                                border: InputBorder.none,
-                                labelText: "Remarks",
-                                labelStyle: const TextStyle(
-                                  color: Colors.grey,
-                                  fontSize: RequestConstant.Lable_Font_SIZE,
-                                ),
-                                prefixIconConstraints: const BoxConstraints(
-                                  minWidth: 0,
-                                  minHeight: 0,
-                                ),
-                                prefixIcon: const Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    vertical: 8,
-                                    horizontal: 8,
-                                  ),
-                                  child: ConstIcons.remarks,
-                                ),
+                            child: GetBuilder<MRN_Request_Controller>(
+                              builder: (controller) {
+                                return TextFormField(
+                                  controller: mrn_request_controller.RemarksController,
+                                  readOnly: false,
+                                  decoration: InputDecoration(
+                                    labelText: "Remarks",
 
-                                // Microphone button at right corner
-                                // suffixIcon: IconButton(
-                                //   onPressed: _isTranslating ? null : startVoiceToTextTranslation,
-                                //   tooltip: _isListening
-                                //       ? 'Stop speaking'
-                                //       : 'Speak and translate to English',
-                                //   icon: _isTranslating
-                                //       ? const SizedBox(
-                                //     height: 20,
-                                //     width: 20,
-                                //     child: CircularProgressIndicator(
-                                //       strokeWidth: 2,
-                                //     ),
-                                //   )
-                                //       : Icon(
-                                //     _isListening
-                                //         ? Icons.stop_circle_rounded
-                                //         : Icons.mic_none_rounded,
-                                //     color: _isListening
-                                //         ? Colors.red
-                                //         : Theme.of(context).primaryColor,
-                                //     size: 25,
-                                //   ),
-                                // ),
-                              ),
-                            ),
+                                    // suffixIcon: IconButton(
+                                    //   onPressed: mrn_request_controller.isTranslating
+                                    //       ? null
+                                    //       : mrn_request_controller.startVoiceToTextTranslation,
+                                    //
+                                    //   tooltip: mrn_request_controller.isListening
+                                    //       ? 'Stop speaking'
+                                    //       : 'Speak and translate to English',
+                                    //
+                                    //   icon: mrn_request_controller.isTranslating
+                                    //       ? const SizedBox(
+                                    //     height: 20,
+                                    //     width: 20,
+                                    //     child: CircularProgressIndicator(
+                                    //       strokeWidth: 2,
+                                    //     ),
+                                    //   )
+                                    //       : Icon(
+                                    //     mrn_request_controller.isListening
+                                    //         ? Icons.stop_circle_rounded
+                                    //         : Icons.mic_none_rounded,
+                                    //     color: mrn_request_controller.isListening
+                                    //         ? Colors.red
+                                    //         : Theme.of(context).primaryColor,
+                                    //     size: 25,
+                                    //   ),
+                                    // ),
+                                  ),
+                                );
+                              },
+                            )
                           ),
                         ),
                       ),
