@@ -1331,7 +1331,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                                           aspectRatio: 1,
                                           child: isNetwork
                                               ? Image.network(
-                                            "$image?time=${DateTime.now().millisecondsSinceEpoch}",
+                                            "${ApiConfig.updateImageUrl(image)}?time=${DateTime.now().millisecondsSinceEpoch}",
                                             fit: BoxFit.cover,
                                             width: double.infinity,
                                           )
@@ -1351,7 +1351,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                                                   builder: (context) =>
                                                       ImageViewPage(
                                                         imageUrl:
-                                                        "$image?time=${DateTime.now().millisecondsSinceEpoch}",
+                                                        "${ApiConfig.updateImageUrl(image)}?time=${DateTime.now().millisecondsSinceEpoch}",
                                                         netUrl: true,
                                                       )));
                                         } else if (image is File) {

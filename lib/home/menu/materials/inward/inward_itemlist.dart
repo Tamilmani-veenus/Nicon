@@ -809,8 +809,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
             MaterialPageRoute(
                 builder: (context) => ImageViewPage(
                       imageUrl:
-                          "${inwardPendingcontroller.gettingNetworkImageList[index].toString()}?time=${DateTime.now().millisecondsSinceEpoch}",
-                      netUrl: true,
+                      "${ApiConfig.updateImageUrl(inwardPendingcontroller.gettingNetworkImageList[index].toString())}?time=${DateTime.now().millisecondsSinceEpoch}",                      netUrl: true,
                     )));
       },
       child: Stack(
@@ -833,8 +832,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(15),
                     child: Image.network(
-                      "${inwardPendingcontroller.gettingNetworkImageList[index].toString()}?time=${DateTime.now().millisecondsSinceEpoch}",
-                      fit: BoxFit.cover,
+                      "${ApiConfig.updateImageUrl(inwardPendingcontroller.gettingNetworkImageList[index].toString())}?time=${DateTime.now().millisecondsSinceEpoch}",                      fit: BoxFit.cover,
                     ),
                   ),
                 ),
