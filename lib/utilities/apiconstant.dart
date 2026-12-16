@@ -8,7 +8,7 @@ class ApiConfig {
 
   static const String LIVE_ENDPOINT_2 = "http://122.173.84.247:8080/";
 
-  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "VishaalAPI/";
+  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "AnusammAPI/";
 
   static String APIURL = "";
   static String WebURL = "";
@@ -20,7 +20,7 @@ class ApiConfig {
 
     if (liveEndpoint != null) {
 
-      APIURL = "${liveEndpoint}VishaalAPI/";
+      APIURL = "${liveEndpoint}AnusammAPI/";
       WebURL = "${liveEndpoint}Nicon/";
 
     } else {
@@ -74,6 +74,28 @@ class ApiConfig {
 
       debugPrint("Endpoint $ip failed: $e");
       return false;
+    }
+  }
+
+  static String updateImageUrl(String imageUrl) {
+    try {
+      if (APIURL.isEmpty || imageUrl.isEmpty) {
+        return imageUrl;
+      }
+
+      final imageUri = Uri.parse(imageUrl);
+      final activeUri = Uri.parse(APIURL);
+
+      // Replace only the server IP and port.
+      return imageUri.replace(
+        scheme: activeUri.scheme,
+        host: activeUri.host,
+        port: activeUri.port,
+      ).toString();
+
+    } catch (e) {
+      debugPrint("Image URL update error: $e");
+      return imageUrl;
     }
   }
 }

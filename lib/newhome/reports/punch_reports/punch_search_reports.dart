@@ -10,6 +10,7 @@ import '../../../controller/bottomsheet_Controllers.dart';
 import '../../../controller/logincontroller.dart';
 import '../../../controller/punch_in_controller.dart';
 import '../../../controller/staffcontroller.dart';
+import '../../../utilities/apiconstant.dart';
 import '../../../utilities/common_date_fields.dart';
 import '../../../utilities/image_view.dart';
 
@@ -411,7 +412,7 @@ class PunchSearchReports extends GetView<PunchInController> {
                                                                                 width * 0.2,
                                                                             child:
                                                                                 Image.network(
-                                                                              index.inImageUrl!,
+                                                                                  ApiConfig.updateImageUrl(index.inImageUrl ?? "")!,
                                                                               fit: BoxFit.cover,
                                                                             ),
                                                                           ),
@@ -421,7 +422,7 @@ class PunchSearchReports extends GetView<PunchInController> {
                                                                                 context,
                                                                                 MaterialPageRoute(
                                                                                     builder: (context) => ImageViewPage(
-                                                                                          imageUrl: index.inImageUrl!,
+                                                                                          imageUrl: ApiConfig.updateImageUrl(index.inImageUrl ?? ""),
                                                                                           netUrl: true,
                                                                                         )));
                                                                           },
@@ -582,7 +583,7 @@ class PunchSearchReports extends GetView<PunchInController> {
                                                                                   context,
                                                                                   MaterialPageRoute(
                                                                                     builder: (context) => ImageViewPage(
-                                                                                      imageUrl: index.outImageUrl!,
+                                                                                      imageUrl: ApiConfig.updateImageUrl(index.outImageUrl ?? ""),
                                                                                       netUrl: true,
                                                                                     ),
                                                                                   ),
@@ -592,7 +593,7 @@ class PunchSearchReports extends GetView<PunchInController> {
                                                                                 height: height * 0.2,
                                                                                 width: width * 0.2,
                                                                                 child: Image.network(
-                                                                                  index.outImageUrl!,
+                                                                                  ApiConfig.updateImageUrl(index.outImageUrl ?? ""),
                                                                                   fit: BoxFit.cover,
                                                                                 ),
                                                                               ),
