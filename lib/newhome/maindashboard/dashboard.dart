@@ -278,23 +278,23 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                           ],
                         )
                       ),
-                      Container(
-                        child: InkWell(
-                          child: Container(
-                              margin:
-                              const EdgeInsets.only(left: 20, right: 10),
-                              child: Icon(Icons.record_voice_over,
-                                  color: Theme.of(context).primaryColor)),
-                          onTap: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (BuildContext context) =>
-                                    const VoiceRecorderScreen()));
-                            // Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) =>  VoiceToTextExample()));
-                          },
-                        ),
-                      ),
+                      // Container(
+                      //   child: InkWell(
+                      //     child: Container(
+                      //         margin:
+                      //         const EdgeInsets.only(left: 20, right: 10),
+                      //         child: Icon(Icons.record_voice_over,
+                      //             color: Theme.of(context).primaryColor)),
+                      //     onTap: () {
+                      //       Navigator.push(
+                      //           context,
+                      //           MaterialPageRoute(
+                      //               builder: (BuildContext context) =>
+                      //               const VoiceRecorderScreen()));
+                      //       // Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) =>  VoiceToTextExample()));
+                      //     },
+                      //   ),
+                      // ),
                       Container(
                         child: InkWell(
                           child: Container(

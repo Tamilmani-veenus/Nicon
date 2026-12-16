@@ -1,5 +1,9 @@
+import 'dart:io';
+
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
 import '../commonpopup/material_addqty_alert.dart';
 import '../controller/pendinglistcontroller.dart';
 import '../controller/projectcontroller.dart';
@@ -11,6 +15,7 @@ import '../db_services/materiallist_service.dart';
 import '../home/menu/materials/mrn_request(indent)/materials_add.dart';
 import '../home/menu/materials/mrn_request(indent)/mrnrequest_entry.dart';
 import '../home/menu/materials/mrn_request(indent)/mrnrequest_list.dart';
+import '../home/menu/voicetotext.dart';
 import '../home/pending_list/pending_list.dart';
 import '../models/materialintentsave_model.dart';
 import '../models/mrnrq_addmat_resmodel.dart';
@@ -85,7 +90,15 @@ class MRN_Request_Controller extends GetxController {
   late List<bool> check;
   int reqId = 0;
 
+  final AudioRecorder audioRecorder = AudioRecorder();
 
+  String? recordedAudioPath;
+
+  bool _isListening = false;
+  bool _isTranslating = false;
+
+  bool get isListening => _isListening;
+  bool get isTranslating => _isTranslating;
 
   RxBool activeType = false.obs;
   RxBool balQtyForProAndSite = false.obs;
@@ -97,6 +110,84 @@ class MRN_Request_Controller extends GetxController {
   bool get isSubmit => saveButton.value == RequestConstant.SUBMIT;
   bool get isVerify => saveButton.value == RequestConstant.VERIFY;
   bool get isResubmit => saveButton.value == RequestConstant.RESUBMIT;
+
+
+  Future<void> startRecording() async {
+    final hasPermission = await audioRecorder.hasPermission();
+
+    if (!hasPermission) {
+      throw Exception('Microphone permission denied');
+    }
+
+    final directory = await getTemporaryDirectory();
+
+    recordedAudioPath =
+    '${directory.path}/sarvam_audio.wav';
+
+    await audioRecorder.start(
+      const RecordConfig(
+        encoder: AudioEncoder.wav,
+        sampleRate: 16000,
+        numChannels: 1,
+      ),
+      path: recordedAudioPath!,
+    );
+  }
+
+  Future<String?> stopRecording() async {
+    return await audioRecorder.stop();
+  }
+
+  Future<void> startVoiceToTextTranslation() async {
+
+    // START RECORDING
+    if (!_isListening) {
+      try {
+        await startRecording();
+
+        _isListening = true;
+        update();
+
+      } catch (e) {
+        print('Recording Error: $e');
+      }
+
+      return;
+    }
+
+    // STOP RECORDING
+    _isListening = false;
+    _isTranslating = true;
+    update();
+
+    try {
+      final audioPath = await stopRecording();
+
+      if (audioPath == null ||
+          !await File(audioPath).exists()) {
+        throw Exception('Audio file not found');
+      }
+
+      // SEND AUDIO TO SARVAM
+      final result =
+      await SarvamSpeechService.convertSpeech(
+        audioPath: audioPath,
+        mode: 'translate',
+      );
+
+      // DISPLAY TRANSLATED TEXT
+      RemarksController.text = result;
+
+      print('Sarvam English Translation: $result');
+
+    } catch (e) {
+      print('Sarvam Translation Error: $e');
+
+    } finally {
+      _isTranslating = false;
+      update();
+    }
+  }
 
 
   Future getMrn_Req_EntryList() async {
