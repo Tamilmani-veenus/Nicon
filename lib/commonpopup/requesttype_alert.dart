@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../controller/man_power_controller.dart';
 import '../controller/mrn_request_indent_controller.dart';
 import '../controller/mrnrequest_preIndent_controller.dart';
 import '../controller/projectcontroller.dart';
@@ -21,6 +22,7 @@ class _RequestType_AlertState extends State<RequestType_Alert> {
   MRNRequest_PreIndent_Controller mrnRequest_PreIndent_Controller = Get.put(MRNRequest_PreIndent_Controller());
   ProjectController projectcontroller = Get.put(ProjectController());
   SiteController siteController = Get.put(SiteController());
+  ManPowerController manPowerController=Get.put(ManPowerController());
 
   late final List<String> list;
 
@@ -59,6 +61,9 @@ class _RequestType_AlertState extends State<RequestType_Alert> {
                     itemBuilder: (BuildContext context, int index) {
                       return InkWell(
                         onTap: () async {
+                          manPowerController.selectedIds.value = [];
+                          manPowerController.manpowerLevel3ItemList.value = [];
+
                           if(widget.type == "Mrn Type"){
                             mrn_request_controller.MrnTypeController.text = list[index];
                             mrn_request_controller.MrnType.value = list[index]=="Direct"?"0":"1";
@@ -77,6 +82,9 @@ class _RequestType_AlertState extends State<RequestType_Alert> {
 
                             mrn_request_controller.subHeadController.text = "--SELECT--";
                             mrn_request_controller.subHeadId.value = 0;
+
+                            mrn_request_controller.MrnTypeController.text= "--SELECT--";
+                            mrn_request_controller.MrnType.value= "0";
 
                             await mrnRequest_PreIndent_Controller
                                 .delete_MaterialIntent_itemlist_Table();
