@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:translator/translator.dart';
 import '../../../../../app_theme/app_colors.dart';
 import '../../../../../constants/ui_constant/icons_const.dart';
 import '../../../../../controller/bottomsheet_Controllers.dart';
@@ -22,6 +23,7 @@ import '../../../../controller/man_power_controller.dart';
 import '../../../../controller/menu_controller.dart';
 import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/common_date_fields.dart';
+import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 class MRNRequest_Indent_Entry extends StatefulWidget {
   final String heading;
@@ -54,6 +56,15 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
 
   final ScrollController scrollController = ScrollController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  final stt.SpeechToText _speech = stt.SpeechToText();
+  final GoogleTranslator _translator = GoogleTranslator();
+
+  bool _isListening = false;
+  bool _isTranslating = false;
+
+  String _remarksBeforeSpeech = '';
+  String selectedVoiceLanguage = 'ta_IN';
 
   @override
   void initState() {
@@ -146,6 +157,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
   @override
   void dispose() {
     scrollController.dispose();
+    _speech.stop();
     super.dispose();
   }
 
@@ -704,51 +716,118 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           ),
                         ),
                       ),
+                      // DropdownButtonFormField<String>(
+                      //   value: selectedVoiceLanguage,
+                      //   decoration: const InputDecoration(
+                      //     labelText: 'Speak Language',
+                      //     border: OutlineInputBorder(),
+                      //     contentPadding: EdgeInsets.symmetric(
+                      //       horizontal: 12,
+                      //       vertical: 8,
+                      //     ),
+                      //   ),
+                      //   items: const [
+                      //     DropdownMenuItem(
+                      //       value: 'ta_IN',
+                      //       child: Text('Tamil'),
+                      //     ),
+                      //     DropdownMenuItem(
+                      //       value: 'en_IN',
+                      //       child: Text('English'),
+                      //     ),
+                      //     DropdownMenuItem(
+                      //       value: 'hi_IN',
+                      //       child: Text('Hindi'),
+                      //     ),
+                      //   ],
+                      //   onChanged: (value) {
+                      //     if (value != null) {
+                      //       setState(() {
+                      //         selectedVoiceLanguage = value;
+                      //       });
+                      //     }
+                      //   },
+                      // ),
                       Container(
-                        margin:
-                            const EdgeInsets.only(top: 2, left: 10, right: 10),
+                        margin: const EdgeInsets.only(
+                          top: 2,
+                          left: 10,
+                          right: 10,
+                        ),
                         child: Card(
                           shape: RoundedRectangleBorder(
                             side: const BorderSide(
-                                color: Colors.white70, width: 1),
+                              color: Colors.white70,
+                              width: 1,
+                            ),
                             borderRadius: BorderRadius.circular(15),
                           ),
                           elevation: 3,
                           child: Padding(
                             padding: const EdgeInsets.only(
-                                top: 3, left: 10, bottom: 5),
+                              top: 3,
+                              left: 10,
+                              bottom: 5,
+                            ),
                             child: TextFormField(
-                              autovalidateMode:
-                                  AutovalidateMode.always,
+                              autovalidateMode: AutovalidateMode.always,
                               readOnly: false,
                               controller:
-                                  mrn_request_controller.RemarksController,
+                              mrn_request_controller.RemarksController,
                               cursorColor: Colors.black,
-                              style: const TextStyle(color: Colors.black),
-                              decoration: const InputDecoration(
+                              style: const TextStyle(
+                                color: Colors.black,
+                              ),
+                              decoration: InputDecoration(
                                 contentPadding: EdgeInsets.zero,
                                 border: InputBorder.none,
                                 labelText: "Remarks",
-                                labelStyle: TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: RequestConstant.Lable_Font_SIZE),
-                                prefixIconConstraints:
-                                    BoxConstraints(minWidth: 0, minHeight: 0),
-                                prefixIcon: Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: 8, horizontal: 8),
-                                    child: ConstIcons.remarks),
+                                labelStyle: const TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: RequestConstant.Lable_Font_SIZE,
+                                ),
+                                prefixIconConstraints: const BoxConstraints(
+                                  minWidth: 0,
+                                  minHeight: 0,
+                                ),
+                                prefixIcon: const Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 8,
+                                    horizontal: 8,
+                                  ),
+                                  child: ConstIcons.remarks,
+                                ),
+
+                                // Microphone button at right corner
+                                // suffixIcon: IconButton(
+                                //   onPressed: _isTranslating ? null : startVoiceToTextTranslation,
+                                //   tooltip: _isListening
+                                //       ? 'Stop speaking'
+                                //       : 'Speak and translate to English',
+                                //   icon: _isTranslating
+                                //       ? const SizedBox(
+                                //     height: 20,
+                                //     width: 20,
+                                //     child: CircularProgressIndicator(
+                                //       strokeWidth: 2,
+                                //     ),
+                                //   )
+                                //       : Icon(
+                                //     _isListening
+                                //         ? Icons.stop_circle_rounded
+                                //         : Icons.mic_none_rounded,
+                                //     color: _isListening
+                                //         ? Colors.red
+                                //         : Theme.of(context).primaryColor,
+                                //     size: 25,
+                                //   ),
+                                // ),
                               ),
-                              // validator: (value) {
-                              //   if (value!.isEmpty) {
-                              //     return '\u26A0 ${RequestConstant.VALIDATE}';
-                              //   }
-                              //   return null;
-                              // },
                             ),
                           ),
                         ),
                       ),
+
                       SizedBox(
                           height:
                               BaseUtitiles.getheightofPercentage(context, 1)),
@@ -948,6 +1027,207 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
     );
   }
 
+  Future<void> startVoiceToTextTranslation() async {
+    if (_isListening) {
+      await _speech.stop();
+
+      if (mounted) {
+        setState(() {
+          _isListening = false;
+        });
+      }
+      return;
+    }
+
+    try {
+      bool available = await _speech.initialize(
+        onStatus: (status) {
+          if (status == 'done' || status == 'notListening') {
+            if (mounted) {
+              setState(() {
+                _isListening = false;
+              });
+            }
+          }
+        },
+        onError: (error) {
+          debugPrint('Speech Error: ${error.errorMsg}');
+
+          if (mounted) {
+            setState(() {
+              _isListening = false;
+            });
+          }
+        },
+
+      );
+
+      if (!available) {
+        BaseUtitiles.showToast('Speech recognition is not available');
+        return;
+      }
+
+      if (mounted) {
+        setState(() {
+          _isListening = true;
+        });
+      }
+
+      await _speech.listen(
+        localeId: selectedVoiceLanguage,
+        listenFor: const Duration(seconds: 60),
+        pauseFor: const Duration(seconds: 5),
+        partialResults: true,
+        onResult: (result) async {
+          debugPrint("Recognized speech: ${result.recognizedWords}");
+          if (result.finalResult &&
+              result.recognizedWords.trim().isNotEmpty) {
+            await translateSpeechToEnglish(
+              result.recognizedWords.trim(),
+            );
+          }
+        },
+      );
+    } catch (e) {
+      debugPrint('Voice Recognition Error: $e');
+
+      if (mounted) {
+        setState(() {
+          _isListening = false;
+        });
+      }
+    }
+  }
+
+  Future<void> translateSpeechToEnglish(String spokenText) async {
+    if (_isTranslating) return;
+
+    try {
+      if (mounted) {
+        setState(() {
+          _isTranslating = true;
+        });
+      }
+
+      final translation = await _translator.translate(
+        spokenText,
+        from: 'ta',
+        to: 'en',
+      );
+
+      String englishText = translation.text.trim();
+
+      debugPrint('Original Tamil: $spokenText');
+      debugPrint('English Translation: $englishText');
+
+      if (englishText.isNotEmpty && mounted) {
+        final controller =
+            mrn_request_controller.RemarksController;
+
+        final existingText = controller.text.trim();
+
+        final updatedText = existingText.isEmpty
+            ? englishText
+            : '$existingText $englishText';
+
+        controller.value = TextEditingValue(
+          text: updatedText,
+          selection: TextSelection.collapsed(
+            offset: updatedText.length,
+          ),
+        );
+
+        setState(() {});
+      }
+    } catch (e) {
+      debugPrint('Translation Error: $e');
+
+      if (mounted) {
+        BaseUtitiles.showToast('Translation failed. Please try again.');
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isTranslating = false;
+        });
+      }
+    }
+  }
+
+  Future<void> startVoiceToText() async {
+    if (_isListening) {
+      await _speech.stop();
+
+      setState(() {
+        _isListening = false;
+      });
+
+      return;
+    }
+
+    bool available = await _speech.initialize(
+      onStatus: (status) {
+        if (status == 'done' || status == 'notListening') {
+          if (mounted) {
+            setState(() {
+              _isListening = false;
+            });
+          }
+        }
+      },
+      onError: (error) {
+        debugPrint('Speech Error: ${error.errorMsg}');
+
+        if (mounted) {
+          setState(() {
+            _isListening = false;
+          });
+        }
+      },
+    );
+
+    if (!available) {
+      debugPrint('Speech recognition is not available');
+      return;
+    }
+
+    _remarksBeforeSpeech =
+        mrn_request_controller.RemarksController.text.trim();
+
+    setState(() {
+      _isListening = true;
+    });
+
+    await _speech.listen(
+      onResult: (result) {
+        final recognizedText = result.recognizedWords;
+
+        final updatedText = [
+          if (_remarksBeforeSpeech.isNotEmpty)
+            _remarksBeforeSpeech,
+          if (recognizedText.isNotEmpty)
+            recognizedText,
+        ].join(' ');
+
+        mrn_request_controller.RemarksController.value =
+            TextEditingValue(
+              text: updatedText,
+              selection: TextSelection.collapsed(
+                offset: updatedText.length,
+              ),
+            );
+
+        if (mounted) {
+          setState(() {});
+        }
+      },
+      localeId: selectedVoiceLanguage,
+      listenFor: const Duration(seconds: 60),
+      pauseFor: const Duration(seconds: 5),
+      partialResults: true,
+    );
+  }
+
   Future ResetAlert(BuildContext context) async {
     return await showDialog(
       context: context,
@@ -976,7 +1256,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                     color: Colors.grey.shade400,
                     //color of divider
                     width: 5,
-                    //width space of divider
+                    //width space of divider1
                     thickness: 2,
                     //thickness of divier line
                     indent: 15,

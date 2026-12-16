@@ -100,6 +100,10 @@ dependencies:
   flutter_switch: ^0.3.2
   flutter_svg: ^2.0.10+1
   shimmer: ^3.0.0
+  record: ^5.0.5
+  just_audio: ^0.9.36
+  speech_to_text: ^6.6.0
+  translator: ^1.0.4+1
 
 dev_dependencies:
   flutter_test:
