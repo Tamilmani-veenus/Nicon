@@ -714,38 +714,38 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           ),
                         ),
                       ),
-                      DropdownButtonFormField<String>(
-                        value: selectedVoiceLanguage,
-                        decoration: const InputDecoration(
-                          labelText: 'Speak Language',
-                          border: OutlineInputBorder(),
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
-                        ),
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'ta_IN',
-                            child: Text('Tamil'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'en_IN',
-                            child: Text('English'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'hi_IN',
-                            child: Text('Hindi'),
-                          ),
-                        ],
-                        onChanged: (value) {
-                          if (value != null) {
-                            setState(() {
-                              selectedVoiceLanguage = value;
-                            });
-                          }
-                        },
-                      ),
+                      // DropdownButtonFormField<String>(
+                      //   value: selectedVoiceLanguage,
+                      //   decoration: const InputDecoration(
+                      //     labelText: 'Speak Language',
+                      //     border: OutlineInputBorder(),
+                      //     contentPadding: EdgeInsets.symmetric(
+                      //       horizontal: 12,
+                      //       vertical: 8,
+                      //     ),
+                      //   ),
+                      //   items: const [
+                      //     DropdownMenuItem(
+                      //       value: 'ta_IN',
+                      //       child: Text('Tamil'),
+                      //     ),
+                      //     DropdownMenuItem(
+                      //       value: 'en_IN',
+                      //       child: Text('English'),
+                      //     ),
+                      //     DropdownMenuItem(
+                      //       value: 'hi_IN',
+                      //       child: Text('Hindi'),
+                      //     ),
+                      //   ],
+                      //   onChanged: (value) {
+                      //     if (value != null) {
+                      //       setState(() {
+                      //         selectedVoiceLanguage = value;
+                      //       });
+                      //     }
+                      //   },
+                      // ),
                       Container(
                         margin: const EdgeInsets.only(
                           top: 2,
@@ -797,29 +797,29 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                 ),
 
                                 // Microphone button at right corner
-                                suffixIcon: IconButton(
-                                  onPressed: _isTranslating ? null : startVoiceToTextTranslation,
-                                  tooltip: _isListening
-                                      ? 'Stop speaking'
-                                      : 'Speak and translate to English',
-                                  icon: _isTranslating
-                                      ? const SizedBox(
-                                    height: 20,
-                                    width: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                      : Icon(
-                                    _isListening
-                                        ? Icons.stop_circle_rounded
-                                        : Icons.mic_none_rounded,
-                                    color: _isListening
-                                        ? Colors.red
-                                        : Theme.of(context).primaryColor,
-                                    size: 25,
-                                  ),
-                                ),
+                                // suffixIcon: IconButton(
+                                //   onPressed: _isTranslating ? null : startVoiceToTextTranslation,
+                                //   tooltip: _isListening
+                                //       ? 'Stop speaking'
+                                //       : 'Speak and translate to English',
+                                //   icon: _isTranslating
+                                //       ? const SizedBox(
+                                //     height: 20,
+                                //     width: 20,
+                                //     child: CircularProgressIndicator(
+                                //       strokeWidth: 2,
+                                //     ),
+                                //   )
+                                //       : Icon(
+                                //     _isListening
+                                //         ? Icons.stop_circle_rounded
+                                //         : Icons.mic_none_rounded,
+                                //     color: _isListening
+                                //         ? Colors.red
+                                //         : Theme.of(context).primaryColor,
+                                //     size: 25,
+                                //   ),
+                                // ),
                               ),
                             ),
                           ),
