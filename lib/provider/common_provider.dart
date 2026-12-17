@@ -621,12 +621,26 @@ class CommonProvider {
             ApiConstant.GETMACHINERYMATERIALLIST);
       }
       else {
+        bool access = requestType;
+        bool accessories = !requestType;
         response = await ApiManager.getAPICall(
             ApiConstant.GETMATERIALLIST +
-                "?asset=$requestType&projectId=$projectId&siteId=$siteId&SubId=0");
+                "?asset=$access&accessesories=$accessories&projectId=$projectId&siteId=$siteId&SubId=0");
       }
       print("response...${response}");
       return materiallistResponseFromJson(response!);
+    } catch (error) {
+      print("Error == $error");
+      return null;
+    }
+  }
+
+  static Future<dynamic> getSalesOrderNoList(int pId,int sId) async {
+    try {
+      final value = await ApiManager.getAPICall("${ApiConstant.GET_SALESORDNO_LIST}?projectId=$pId&SiteId=$sId");
+      print('API Response: ${value}');
+      return jsonDecode(value);
+
     } catch (error) {
       print("Error == $error");
       return null;

@@ -437,7 +437,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                   showDialog(
                                       context: context,
                                       builder: (BuildContext context) {
-                                        return const RequestType_Alert();
+                                        return const RequestType_AlertNew();
                                       });
                                 }
                               },
@@ -564,6 +564,63 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                             ),
                           ),
                         ),
+                      ),
+                      Obx(() => mrn_request_controller.ReqType.value == "SO" ?
+                        Container(
+                          margin:
+                          const EdgeInsets.only(top: 2, left: 10, right: 10),
+                          child: Card(
+                            shape: RoundedRectangleBorder(
+                              side: const BorderSide(
+                                  color: Colors.white70, width: 1),
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                            elevation: 3,
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 3, left: 10, bottom: 5),
+                              child: TextFormField(
+                                autovalidateMode:
+                                AutovalidateMode.always,
+                                readOnly: true,
+                                controller: mrn_request_controller.SalesOrderNoController,
+                                cursorColor: Colors.black,
+                                style: const TextStyle(color: Colors.black),
+                                decoration: const InputDecoration(
+                                  contentPadding: EdgeInsets.zero,
+                                  border: InputBorder.none,
+                                  labelText: "Sales Order No",
+                                  labelStyle: TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: RequestConstant.Lable_Font_SIZE),
+                                  prefixIconConstraints:
+                                  BoxConstraints(minWidth: 0, minHeight: 0),
+                                  prefixIcon: Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          vertical: 8, horizontal: 8),
+                                      child: ConstIcons.nos),
+                                ),
+                                onTap: () async {
+                                  if (mrn_request_controller.saveButton.value == RequestConstant.VERIFY) {
+                                  } else {
+                                    await mrn_request_controller.getSalesOrderNoList();
+                                    bottomsheetControllers.SalesOrderNo(
+                                        context,
+                                        mrn_request_controller
+                                            .salesOrderNoList.value);
+                                  }
+                                },
+                                validator: (value) {
+                                  if (value!.isEmpty ||
+                                      value == "--Select--" ||
+                                      value == "--SELECT--") {
+                                    return '\u26A0 ${RequestConstant.VALIDATE}';
+                                  }
+                                  return null;
+                                },
+                              ),
+                            ),
+                          ),
+                        ) : SizedBox(),
                       ),
                       if(AppClient.isIosProjects)...[
                         Container(
@@ -716,101 +773,106 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           ),
                         ),
                       ),
-                      // DropdownButtonFormField<String>(
-                      //   value: selectedVoiceLanguage,
-                      //   decoration: const InputDecoration(
-                      //     labelText: 'Speak Language',
-                      //     border: OutlineInputBorder(),
-                      //     contentPadding: EdgeInsets.symmetric(
-                      //       horizontal: 12,
-                      //       vertical: 8,
-                      //     ),
-                      //   ),
-                      //   items: const [
-                      //     DropdownMenuItem(
-                      //       value: 'ta_IN',
-                      //       child: Text('Tamil'),
-                      //     ),
-                      //     DropdownMenuItem(
-                      //       value: 'en_IN',
-                      //       child: Text('English'),
-                      //     ),
-                      //     DropdownMenuItem(
-                      //       value: 'hi_IN',
-                      //       child: Text('Hindi'),
-                      //     ),
-                      //   ],
-                      //   onChanged: (value) {
-                      //     if (value != null) {
-                      //       setState(() {
-                      //         selectedVoiceLanguage = value;
-                      //       });
-                      //     }
-                      //   },
-                      // ),
                       Container(
-                        margin: const EdgeInsets.only(
-                          top: 2,
-                          left: 10,
-                          right: 10,
-                        ),
+                        margin:
+                        const EdgeInsets.only(top: 2, left: 10, right: 10),
                         child: Card(
                           shape: RoundedRectangleBorder(
                             side: const BorderSide(
-                              color: Colors.white70,
-                              width: 1,
-                            ),
+                                color: Colors.white70, width: 1),
                             borderRadius: BorderRadius.circular(15),
                           ),
                           elevation: 3,
                           child: Padding(
                             padding: const EdgeInsets.only(
-                              top: 3,
-                              left: 10,
-                              bottom: 5,
+                                top: 3, left: 10, bottom: 5),
+                            child: TextFormField(
+                              controller:
+                              mrn_request_controller.RemarksController,
+                              cursorColor: Colors.black,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                labelText: "Remarks",
+                                labelStyle: TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: RequestConstant.Lable_Font_SIZE),
+                                prefixIconConstraints:
+                                BoxConstraints(minWidth: 0, minHeight: 0),
+                                prefixIcon: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 8, horizontal: 8),
+                                    child: ConstIcons.remarks),
+                              ),
                             ),
-                            child: GetBuilder<MRN_Request_Controller>(
-                              builder: (controller) {
-                                return TextFormField(
-                                  controller: mrn_request_controller.RemarksController,
-                                  readOnly: false,
-                                  decoration: InputDecoration(
-                                    labelText: "Remarks",
-
-                                    // suffixIcon: IconButton(
-                                    //   onPressed: mrn_request_controller.isTranslating
-                                    //       ? null
-                                    //       : mrn_request_controller.startVoiceToTextTranslation,
-                                    //
-                                    //   tooltip: mrn_request_controller.isListening
-                                    //       ? 'Stop speaking'
-                                    //       : 'Speak and translate to English',
-                                    //
-                                    //   icon: mrn_request_controller.isTranslating
-                                    //       ? const SizedBox(
-                                    //     height: 20,
-                                    //     width: 20,
-                                    //     child: CircularProgressIndicator(
-                                    //       strokeWidth: 2,
-                                    //     ),
-                                    //   )
-                                    //       : Icon(
-                                    //     mrn_request_controller.isListening
-                                    //         ? Icons.stop_circle_rounded
-                                    //         : Icons.mic_none_rounded,
-                                    //     color: mrn_request_controller.isListening
-                                    //         ? Colors.red
-                                    //         : Theme.of(context).primaryColor,
-                                    //     size: 25,
-                                    //   ),
-                                    // ),
-                                  ),
-                                );
-                              },
-                            )
                           ),
                         ),
                       ),
+
+                      // Container(
+                      //   margin: const EdgeInsets.only(
+                      //     top: 2,
+                      //     left: 10,
+                      //     right: 10,
+                      //   ),
+                      //   child: Card(
+                      //     shape: RoundedRectangleBorder(
+                      //       side: const BorderSide(
+                      //         color: Colors.white70,
+                      //         width: 1,
+                      //       ),
+                      //       borderRadius: BorderRadius.circular(15),
+                      //     ),
+                      //     elevation: 3,
+                      //     child: Padding(
+                      //       padding: const EdgeInsets.only(
+                      //         top: 3,
+                      //         left: 10,
+                      //         bottom: 5,
+                      //       ),
+                      //       child: GetBuilder<MRN_Request_Controller>(
+                      //         builder: (controller) {
+                      //           return TextFormField(
+                      //             controller: mrn_request_controller.RemarksController,
+                      //             readOnly: false,
+                      //             decoration: InputDecoration(
+                      //               labelText: "Remarks",
+                      //
+                      //               // suffixIcon: IconButton(
+                      //               //   onPressed: mrn_request_controller.isTranslating
+                      //               //       ? null
+                      //               //       : mrn_request_controller.startVoiceToTextTranslation,
+                      //               //
+                      //               //   tooltip: mrn_request_controller.isListening
+                      //               //       ? 'Stop speaking'
+                      //               //       : 'Speak and translate to English',
+                      //               //
+                      //               //   icon: mrn_request_controller.isTranslating
+                      //               //       ? const SizedBox(
+                      //               //     height: 20,
+                      //               //     width: 20,
+                      //               //     child: CircularProgressIndicator(
+                      //               //       strokeWidth: 2,
+                      //               //     ),
+                      //               //   )
+                      //               //       : Icon(
+                      //               //     mrn_request_controller.isListening
+                      //               //         ? Icons.stop_circle_rounded
+                      //               //         : Icons.mic_none_rounded,
+                      //               //     color: mrn_request_controller.isListening
+                      //               //         ? Colors.red
+                      //               //         : Theme.of(context).primaryColor,
+                      //               //     size: 25,
+                      //               //   ),
+                      //               // ),
+                      //             ),
+                      //           );
+                      //         },
+                      //       )
+                      //     ),
+                      //   ),
+                      // ),
 
                       SizedBox(
                           height:

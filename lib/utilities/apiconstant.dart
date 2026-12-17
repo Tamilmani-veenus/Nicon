@@ -8,7 +8,7 @@ class ApiConfig {
 
   static const String LIVE_ENDPOINT_2 = "http://122.173.84.247:8080/";
 
-  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "VishaalAPI/";
+  static const String DEFAULT_BASE_URL = LIVE_ENDPOINT_1 + "SMEAPI/";
 
   static String APIURL = "";
   static String WebURL = "";
@@ -20,7 +20,7 @@ class ApiConfig {
 
     if (liveEndpoint != null) {
 
-      APIURL = "${liveEndpoint}VishaalAPI/";
+      APIURL = "${liveEndpoint}SMEAPI/";
       WebURL = "${liveEndpoint}Nicon/";
 
     } else {
@@ -227,6 +227,7 @@ class ApiConstant {
   static String get GETMAC_BILL_EDIT_LIST => BASE_URL_CORE + "api/SubContractorMachineryBill/GetSubContractorMachineryWorkQtyById";
   static String get GET_REPAIR_WORKORDER_LIST => BASE_URL_CORE + "api/RepairWorkOrder/GetAllRepairWorkOrders";
   static String get GET_MAC_DPR_DET_LIST => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/GetDPRDetLoadMachinery";
+  static String get GET_SALESORDNO_LIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetSalesOrderNo";
 
   static String get GET_WORKORDDIR_ENTRY_LIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllSubcontractWorkOrderMasData";
   static String get GET_WORKORDBOQ_ENTRY_LIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllWorkOrderCreationBoQ";

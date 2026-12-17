@@ -1821,6 +1821,120 @@ class BottomsheetControllers {
     );
   }
 
+  SalesOrderNo(context, list, {type}) {
+    searchcontroller.text = "";
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25.0)),
+      ),
+      builder: (BuildContext context) {
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  width: BaseUtitiles.getWidthtofPercentage(context, 50),
+                  margin: const EdgeInsets.only(top: 10, left: 15),
+                  child: TextField(
+                    controller: searchcontroller,
+                    decoration: InputDecoration(
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: Colors.black,
+                      ),
+                      hintText: "search..",
+                      hintStyle: const TextStyle(color: Colors.black),
+                      isDense: true,
+                      fillColor: Setmybackground,
+                    ),
+                    onEditingComplete: () {
+                      FocusScope.of(context).unfocus();
+                      // if (onSearch != null) onSearch!(searchcontroller.text);
+                    },
+                    textInputAction: TextInputAction.search,
+                    onChanged: (value) {
+                      list = BaseUtitiles.projectPopupAlert(
+                          value, mrn_request_controller.salesOrderNoList.value);
+                    },
+                  ),
+                ),
+                const SizedBox(width: 20),
+                Container(
+                  width: BaseUtitiles.getWidthtofPercentage(context, 25),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                        width: 2, color: Theme.of(context).primaryColor),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(3),
+                    child: Text(
+                      "Sales Ord No",
+                      style: TextStyle(
+                          color: Theme.of(context).primaryColor,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                      searchcontroller.text = "";
+                    },
+                    child: Container(
+                        margin: const EdgeInsets.only(right: 10),
+                        child: Icon(Icons.expand_circle_down,
+                            color: Theme.of(context).primaryColor))),
+              ],
+            ),
+            const Divider(),
+            Expanded(
+              child: ListView.builder(
+                padding: EdgeInsets.zero,
+                physics: const BouncingScrollPhysics(),
+                itemCount: list.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return Column(
+                    children: [
+                      InkWell(
+                        child: Container(
+                          margin: const EdgeInsets.only(left: 10),
+                          alignment: Alignment.center,
+                          child: Text(
+                            list[index].project.toString(),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: RequestConstant.Lable_Font_SIZE,
+                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        onTap: () async {
+                          mrn_request_controller.SalesOrderNoController.text =
+                              list[index]['salesOrderNo'].toString();
+                          mrn_request_controller.selectedsalesOrdNoId.value =
+                              list[index]['id'];
+                          Navigator.pop(context);
+                          },
+                      ),
+                      Divider(),
+                    ],
+                  );
+                },
+              ),
+            )
+          ],
+        );
+      },
+    );
+  }
 
   LabourName(context, list) {
     searchcontroller.text = "";

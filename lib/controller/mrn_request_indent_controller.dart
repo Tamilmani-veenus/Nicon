@@ -38,6 +38,7 @@ class MRN_Request_Controller extends GetxController {
   final ReqTypeController = TextEditingController();
   final MrnTypeController = TextEditingController();
   final subHeadController = TextEditingController();
+  final SalesOrderNoController = TextEditingController();
 
   RxString ReqType = "".obs;
   RxString MrnType = "".obs;
@@ -86,7 +87,8 @@ class MRN_Request_Controller extends GetxController {
   RxList pendingAllDatasList = [].obs;
   RxList checkApprovalLevelData = [].obs;
   RxList appTypeList = [].obs;
-
+  RxList salesOrderNoList = [].obs;
+  RxInt selectedsalesOrdNoId = 0.obs;
   late List<bool> check;
   int reqId = 0;
 
@@ -254,6 +256,21 @@ class MRN_Request_Controller extends GetxController {
         BaseUtitiles.showToast('Something went wrong..');
       }
     });
+  }
+
+  Future<void> getSalesOrderNoList() async {
+    try {
+      final response = await CommonProvider.getSalesOrderNoList(projectController.selectedProjectId.value,siteController.selectedsiteId.value);
+
+      if (response != null && response['success'] == true) {
+        salesOrderNoList.value = response['result'] ?? [];
+      } else {
+        salesOrderNoList.clear();
+      }
+    } catch (error) {
+      print("Sales Order No Error == $error");
+      salesOrderNoList.clear();
+    }
   }
 
   Future getCheckApprovalLevel() async {
