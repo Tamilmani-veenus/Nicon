@@ -165,10 +165,10 @@ class _WelcomePageState extends State<WelcomePage> with TickerProviderStateMixin
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
 
-                      FadeAnimation(1.3, const Text("Welcome to NICON",
+                      FadeAnimation(1.3, const Text("Welcome to Vrindhavana Properties",
                         style: TextStyle(color: Colors.black, fontSize: 30),)),
 
-                      FadeAnimation(1.3, Text("\n We extend a warm welcome to our exceptional organization, which began its journey in ${AppClient.isVrindhavana ? "2021." : "2011."}",
+                      FadeAnimation(1.3, Text(AppClient.isVrindhavana?"\n We extend a warm welcome to our exceptional organization, which began its journey in 2021.":"\n We are delighted to welcome you to our esteemed organization.",
                         textAlign: TextAlign.justify,
                         style: TextStyle(color: Colors.indigo, height: 1.4, fontSize: 20),)),
 
