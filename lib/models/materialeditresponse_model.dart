@@ -52,6 +52,8 @@ class MaterialEditResult  {
     this.approveStatus,
     this.preApproveStatus,
     this.requestDet,
+    this.salesOrdNo,
+    this.salesOrderNo
   });
 
   int? reqId;
@@ -72,6 +74,8 @@ class MaterialEditResult  {
   int? mrnType;
   String? preApproveStatus;
   List<RequestDet>? requestDet;
+  int? salesOrdNo;
+  String? salesOrderNo;
 
   factory MaterialEditResult .fromJson(Map<String, dynamic> json) => MaterialEditResult (
     reqId: json["id"],
@@ -92,6 +96,8 @@ class MaterialEditResult  {
     approveStatus: json["approveStatus"],
     preApproveStatus: json["preApproveStatus"],
     requestDet: List<RequestDet>.from(json["mMatReqMasLink"].map((x) => RequestDet.fromJson(x))),
+      salesOrdNo: json["salesOrdNo"],
+      salesOrderNo: json["salesOrderNo"]
   );
 
   Map<String, dynamic> toJson() => {
@@ -113,6 +119,8 @@ class MaterialEditResult  {
     "mrnType": mrnType,
     "preApproveStatus": preApproveStatus,
     "mMatReqMasLink": List<dynamic>.from(requestDet!.map((x) => x.toJson())),
+    "salesOrderNo": salesOrderNo,
+    "salesOrdNo": salesOrdNo
   };
 }
 

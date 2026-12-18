@@ -393,6 +393,7 @@ class MrnFinalApprovalController extends GetxController {
         approveStatus: "Y",
         approveDate: BaseUtitiles().convertToUtcIso(RequestDateText.text),
         approveRemarks: ApprovalremarksText.text,
+        salesOrdNo: mrn_request_controller.selectedsalesOrdNoId.value,
         mMatReqMasLink: attendanceListDet(reqId)));
 
     final list = await Mrn_Req_provider.SaveMaterialScreenEntryAPI(

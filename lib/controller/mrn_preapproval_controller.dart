@@ -418,6 +418,7 @@ class MrnPreApprovalController extends GetxController {
         preApproveStatus: "Y",
         approveStatus: "N",
         approveRemarks: mrnpre_ApprovalremarksText.text,
+        salesOrdNo: mrn_request_controller.selectedsalesOrdNoId.value,
         mMatReqMasLink: getsaveDetList.value.isEmpty
             ? ListDet(reqId)
             : getsaveDetList.value));

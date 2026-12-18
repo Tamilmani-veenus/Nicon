@@ -216,6 +216,8 @@ class BottomsheetControllers {
                             siteController.headNameController.text =
                                 "--SELECT--";
                             siteController.selectedHeadId.value = 0;
+                            mrn_request_controller.SalesOrderNoController.text = "--SELECT--";
+                            mrn_request_controller.selectedsalesOrdNoId.value = 0;
                             manPowerController.selectedIds.value=[];
                             manPowerController.manpowerLevel3ItemList.value=[];
                             consumption_controller
@@ -756,6 +758,8 @@ class BottomsheetControllers {
                           siteController.headNameController.text = "--SELECT--";
                           siteController.selectedHeadId.value = 0;
                           manPowerController.selectedIds.value=[];
+                          mrn_request_controller.SalesOrderNoController.text = "--SELECT--";
+                          mrn_request_controller.selectedsalesOrdNoId.value = 0;
                           manPowerController.manpowerLevel3ItemList.value=[];
                           dailyWrkDone_DPRNEW_Controller
                               .dprNew_DetTable_Delete();
@@ -1909,7 +1913,7 @@ class BottomsheetControllers {
                           margin: const EdgeInsets.only(left: 10),
                           alignment: Alignment.center,
                           child: Text(
-                            list[index].project.toString(),
+                            list[index]['salesOrderNo'].toString(),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 fontSize: RequestConstant.Lable_Font_SIZE,
@@ -1921,7 +1925,18 @@ class BottomsheetControllers {
                               list[index]['salesOrderNo'].toString();
                           mrn_request_controller.selectedsalesOrdNoId.value =
                               list[index]['id'];
-                          Navigator.pop(context);
+                          await mrn_request_controller
+                              .delete_MaterialIntent_itemlist_Table();
+
+                          mrn_request_controller.Material_itemview_GetDbList
+                              .clear();
+                          await mrn_request_controller.getSalesOrderNoDetList(mrn_request_controller.selectedsalesOrdNoId.value,context);
+                          await mrn_request_controller.materiallist_SalesOrdSave_DB(context);
+                          await mrn_request_controller.getMaterialTablesDatas();
+
+                          if (context.mounted) {
+                            // Navigator.pop(context);
+                          }
                           },
                       ),
                       Divider(),

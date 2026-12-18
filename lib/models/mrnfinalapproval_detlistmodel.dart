@@ -64,6 +64,8 @@ class Result {
   String? projectName;
   dynamic? approveNo;
   int? mrnType;
+  int? salesOrdNo;
+  String? salesOrderNo;
   List<MMatReqMasLink>? mMatReqMasLink;
 
   Result({
@@ -98,6 +100,8 @@ class Result {
     this.projectName,
     this.mrnType,
     this.approveNo,
+    this.salesOrderNo,
+    this.salesOrdNo,
     this.mMatReqMasLink,
   });
 
@@ -133,6 +137,8 @@ class Result {
     projectName: json["projectName"],
     approveNo: json["approveNo"],
     mrnType: json["mrnType"],
+    salesOrderNo: json["salesOrderNo"],
+    salesOrdNo: json["salesOrdNo"],
     mMatReqMasLink: List<MMatReqMasLink>.from(json["mMatReqMasLink"].map((x) => MMatReqMasLink.fromJson(x))),
   );
 
@@ -168,6 +174,8 @@ class Result {
     "projectName": projectName,
     "approveNo": approveNo,
     "mrnType": mrnType,
+    "salesOrdNo": salesOrdNo,
+    "salesOrderNo": salesOrderNo,
     "mMatReqMasLink": List<dynamic>.from(mMatReqMasLink!.map((x) => x.toJson())),
   };
 }
