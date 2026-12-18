@@ -98,6 +98,8 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
         mrn_request_controller.MrnTypeController.text = "--SELECT--";
         mrn_request_controller.MrnType.value = "0";
         manPowerController.selectedIds.value=[];
+        mrn_request_controller.SalesOrderNoController.text = "--SELECT--";
+        mrn_request_controller.selectedsalesOrdNoId.value = 0;
         manPowerController.manpowerLevel3ItemList.value=[];
         await autoYearWiseNoController.AutoYearWiseNo("MRN INDENT");
         mrn_request_controller.autoYearWiseNoController.text = autoYearWiseNoController.MRNIndent_autoYrsWise.value;
@@ -114,8 +116,15 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
           siteController.selectedsiteId.value = element.siteId;
           projectController.projectname.text = element.projectName;
           siteController.Sitename.text = element.siteName;
+          mrn_request_controller.SalesOrderNoController.text = element.salesOrderNo;
+          mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
           mrn_request_controller.preparedbyController.text = element.preparedbyName;
-          mrn_request_controller.ReqTypeController.text = element.purchaseType=="PO"?"General Items":"Asset Materials";
+          mrn_request_controller.ReqTypeController.text =
+          element.purchaseType == "PO"
+              ? (!AppClient.isSME ? "Accessories" : "General Items")
+              : element.purchaseType == "CP"
+              ? "Asset Materials"
+              : "Against SO";
           mrn_request_controller.ReqType.value = element.purchaseVal.toString();
           mrn_request_controller.RemarksController.text = element.reqRemarks;
           mrn_request_controller.MrnTypeController.text = element.mrnType.toString()=="0" ?"Direct":"Against Boq";
@@ -136,8 +145,15 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
           siteController.selectedsiteId.value = element.siteId;
           projectController.projectname.text = element.projectName;
           siteController.Sitename.text = element.siteName;
+          mrn_request_controller.SalesOrderNoController.text = element.salesOrderNo;
+          mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
           mrn_request_controller.preparedbyController.text = element.preparedbyName;
-          mrn_request_controller.ReqTypeController.text = element.purchaseType == "PO" ? "General Items" : "Asset Materials";
+          mrn_request_controller.ReqTypeController.text =
+          element.purchaseType == "PO"
+              ? (!AppClient.isSME ? "Accessories" : "General Items")
+              : element.purchaseType == "CP"
+              ? "Asset Materials"
+              : "Against SO";
           mrn_request_controller.ReqType.value = element.purchaseVal.toString();
           mrn_request_controller.RemarksController.text = element.reqRemarks;
           mrn_request_controller.MrnTypeController.text = element.mrnType.toString()=="0" ?"Direct":"Against Boq";
@@ -437,7 +453,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                   showDialog(
                                       context: context,
                                       builder: (BuildContext context) {
-                                        return const RequestType_AlertNew();
+                                        return const RequestType_Alert();
                                       });
                                 }
                               },
@@ -940,7 +956,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                     const SizedBox(width: 14),
 
                                   // Add Materials Button
-                                  if (showMaterials)
+                                  if (showMaterials && mrn_request_controller.ReqType.value != "SO")
                                     SizedBox(
                                       width: buttonWidth,
                                       child: ElevatedButton(
@@ -1012,6 +1028,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           maxChildSize: 0.9,
                           initialChildSize: 0.3,
                           builder: (BuildContext context, ScrollController scrollController) {
+                            print("XXXXXXXXXXXXXXXXXX");
                             return Container(
                               decoration: const BoxDecoration(
                                 color: Setmybackground,
@@ -1483,7 +1500,8 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                   Expanded(
                                     flex: 5,
                                     child: Text(
-                                      "${mrn_request_controller.Material_itemview_GetDbList.value[index].material} (${mrn_request_controller.Material_itemview_GetDbList.value[index].scale})",
+                                        "${mrn_request_controller.Material_itemview_GetDbList.value[index].material} "
+                                            "${mrn_request_controller.ReqType.value != "SO" ? "(${mrn_request_controller.Material_itemview_GetDbList.value[index].scale})" : ""}",
                                       style: TextStyle(
                                           fontWeight:
                                           FontWeight
@@ -1514,6 +1532,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                   //   ) : SizedBox();
                                   //   },
                                   // ),
+                                  mrn_request_controller.ReqType.value != "SO" ?
                                   Visibility(
                                     visible: AppClient.isNicon
                                         ? true  : mrn_request_controller.saveButton.value != RequestConstant.VERIFY
@@ -1588,9 +1607,10 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                                 .red),
                                       ),
                                     ),
-                                  ),
+                                  ) : SizedBox(),
                                 ],
                               ),
+                              mrn_request_controller.ReqType.value != "SO" ?
                               Obx((){
                                 return mrn_request_controller.activeType.value ?
                                 Padding(
@@ -1608,7 +1628,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                   ),
                                 ) : SizedBox();
                               },
-                              ),
+                              ) : SizedBox(),
                             ],
                           ),
                         ),
@@ -1634,7 +1654,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                     child: Container(
                                         margin: EdgeInsets.only(left: 15, bottom: 10),
                                         child: Text(
-                                            "Stock Qty:  ",
+                                            mrn_request_controller.ReqType.value != "SO" ? "Stock Qty:  " : "Scale :",
                                             style: TextStyle(fontSize: RequestConstant.ALERT_Font_SIZE, color: Theme.of(context).primaryColor))),
                                   ),
                                   Expanded(
@@ -1642,7 +1662,9 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                     child: Container(
                                         margin: const EdgeInsets.only(bottom: 10),
                                         child: Text(
-                                            mrn_request_controller.Material_itemview_GetDbList.value[index].stockqty.toString(),
+                                            mrn_request_controller.ReqType.value != "SO"
+                                                ? mrn_request_controller.Material_itemview_GetDbList.value[index].stockqty.toString()
+                                                : mrn_request_controller.Material_itemview_GetDbList[index].scale.toString(),
                                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: RequestConstant.ALERT_Font_SIZE, color: Colors.black))),
                                   ),
                                   Expanded(
@@ -1693,6 +1715,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                           },
                                         cursorColor: Theme.of(context).primaryColor,
                                         textAlign: TextAlign.center,
+                                        readOnly: mrn_request_controller.ReqType.value != "SO" ? false : true,
                                         controller: mrn_request_controller.Addwork_qtyControllers[index],
                                         keyboardType: Platform.isAndroid ? TextInputType.numberWithOptions(decimal: true) : TextInputType.text,
 
@@ -1825,6 +1848,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                   ),
                                 ],
                               ):SizedBox()),
+
                               Container(
                                 margin:
                                 const EdgeInsets
@@ -1890,6 +1914,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                                   },
                                 ),
                               ),
+
                               Container(
                                 margin: const EdgeInsets
                                     .only(

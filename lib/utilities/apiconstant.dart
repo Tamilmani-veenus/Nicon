@@ -118,6 +118,8 @@ class AppClient {
   static bool get isRishi => packageName == "com.veenus.rishi";
   static bool get isAaraa => packageName == "com.veenus.aaraa";
   static bool get isIosProjects => packageName == "com.veenus.iosprojects";
+  static bool get isSME => packageName == "com.veenus.smeerp";
+
 
 }
 
@@ -250,6 +252,7 @@ class ApiConstant {
   static String get GET_REPAIR_WORKORDER_LIST => BASE_URL_CORE + "api/RepairWorkOrder/GetAllRepairWorkOrders";
   static String get GET_MAC_DPR_DET_LIST => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/GetDPRDetLoadMachinery";
   static String get GET_SALESORDNO_LIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetSalesOrderNo";
+  static String get GET_SALESORDNO_DET => BASE_URL_CORE + "api/MaterialReqOrdMas/getSalesNoById";
 
   static String get GET_WORKORDDIR_ENTRY_LIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllSubcontractWorkOrderMasData";
   static String get GET_WORKORDBOQ_ENTRY_LIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllWorkOrderCreationBoQ";

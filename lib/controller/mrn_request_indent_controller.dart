@@ -88,6 +88,8 @@ class MRN_Request_Controller extends GetxController {
   RxList checkApprovalLevelData = [].obs;
   RxList appTypeList = [].obs;
   RxList salesOrderNoList = [].obs;
+  RxList salesOrderNoDetList = [].obs;
+
   RxInt selectedsalesOrdNoId = 0.obs;
   late List<bool> check;
   int reqId = 0;
@@ -258,18 +260,40 @@ class MRN_Request_Controller extends GetxController {
     });
   }
 
-  Future<void> getSalesOrderNoList() async {
-    try {
-      final response = await CommonProvider.getSalesOrderNoList(projectController.selectedProjectId.value,siteController.selectedsiteId.value);
-
-      if (response != null && response['success'] == true) {
-        salesOrderNoList.value = response['result'] ?? [];
+  Future getSalesOrderNoList() async {
+    salesOrderNoList.value = [];
+    var response = await CommonProvider.getSalesOrderNoList(projectController.selectedProjectId.value,siteController.selectedsiteId.value);
+    if (response != null) {
+      if (response["success"] == true) {
+        if (response["result"]!.isNotEmpty) {
+          salesOrderNoList.value = response["result"];
+        } else {
+          BaseUtitiles.showToast('No Data Found');
+        }
       } else {
-        salesOrderNoList.clear();
+        BaseUtitiles.showToast(response["message"] ?? 'Something went wrong..');
       }
-    } catch (error) {
-      print("Sales Order No Error == $error");
-      salesOrderNoList.clear();
+    } else {
+      BaseUtitiles.showToast("Something went wrong..");
+    }
+  }
+
+  Future getSalesOrderNoDetList(salesId,BuildContext context) async {
+    salesOrderNoDetList.value = [];
+    var response = await CommonProvider.getSalesOrderNoDetList(salesId);
+    if (response != null) {
+      if (response.success == true) {
+        if (response.result!.isNotEmpty) {
+          salesOrderNoDetList.value = response.result!;
+
+        } else {
+          BaseUtitiles.showToast('No Data Found');
+        }
+      } else {
+        BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
+      }
+    } else {
+      BaseUtitiles.showToast("Something went wrong..");
     }
   }
 
@@ -459,6 +483,7 @@ class MRN_Request_Controller extends GetxController {
       }
       j++;
     });
+
     var savedatas =
         await materiallistService.Material_table_Save(materialTableList);
     if(itemcount>0){
@@ -466,6 +491,51 @@ class MRN_Request_Controller extends GetxController {
     }
     return Navigator.pop(context, savedatas);
   }
+
+
+  Future materiallist_SalesOrdSave_DB(BuildContext context) async {
+    materialTableList.clear();
+
+    int i = 0;
+
+    salesOrderNoDetList.forEach((element) {
+      Material_itemlist_textControllersInitiate();
+
+      materialTableModel = Materiallist();
+
+      materialTableModel.materialid = element.materialId!;
+      materialTableModel.material = element.material!;
+      materialTableModel.scale = element.scale ?? "";
+      materialTableModel.scaleId = element.scaleId;
+      materialTableModel.qty = element.qty;
+      materialTableModel.reqDetId = 0;
+      materialTableModel.remarks = "";
+      materialTableModel.desc = "";
+
+      i = 0;
+
+      Material_itemview_GetDbList.forEach((existingElement) {
+        if (existingElement.materialid == materialTableModel.materialid) {
+          i = 1;
+        }
+      });
+
+      if (i == 0) {
+        materialTableList.add(materialTableModel);
+      } else {
+        BaseUtitiles.showToast("Entries already exist");
+      }
+    });
+
+    var savedatas =
+    await materiallistService.Material_table_Save(materialTableList);
+
+    await getMaterialTablesDatas();
+
+    return Navigator.pop(context, savedatas);
+  }
+
+
 
   //Get Values
   Future getMaterialTablesDatas() async {
@@ -606,6 +676,7 @@ class MRN_Request_Controller extends GetxController {
       verifyStatus: isResubmit ?Material_EditListApiValue[0].verifyStatus:isVerify ? "Y" : "N",
       preApproveStatus: isResubmit ?Material_EditListApiValue[0].preApproveStatus:"N",
       approveStatus: isResubmit ?Material_EditListApiValue[0].approveStatus:"N",
+        salesOrdNo: selectedsalesOrdNoId.value,
 
       //det
       mMatReqMasLink:  getRequestDet(id)
