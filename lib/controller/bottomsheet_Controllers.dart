@@ -3736,11 +3736,11 @@ class BottomsheetControllers {
                     },
                     textInputAction: TextInputAction.search,
                     onChanged: (value) {
-                        list = BaseUtitiles.companyPopupAlert(
-                          value,
-                          companycontroller.getdropDownvalue.value,
-                        );
-                        },
+                      list = BaseUtitiles.companyPopupAlert(
+                        value,
+                        type=="mrnReqTracker" || type=="cashbook"?reportsController.getCompanyDropDownvalue.value: companycontroller.getdropDownvalue.value,
+                      );
+                    },
                   ),
                 ),
                 SizedBox(width: 20),
@@ -3787,7 +3787,7 @@ class BottomsheetControllers {
                           margin: EdgeInsets.only(left: 10),
                           alignment: Alignment.center,
                           child: Text(
-                  type=="mrnReqTracker" || type=="cashbook"?list[index]["companyName"].toString():list[index].companyName.toString(),
+                            type=="mrnReqTracker" || type=="cashbook"?list[index]["companyName"].toString():list[index].companyName.toString(),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 fontSize: RequestConstant.Lable_Font_SIZE,
