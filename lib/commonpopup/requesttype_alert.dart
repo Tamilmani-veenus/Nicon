@@ -137,3 +137,124 @@ class _RequestType_AlertState extends State<RequestType_Alert> {
     );
   }
 }
+
+class RequestType_AlertNew extends StatefulWidget {
+  final String? type;
+  const RequestType_AlertNew({Key? key,  this.type}) : super(key: key);
+
+  @override
+  State<RequestType_AlertNew> createState() => _RequestType_AlertNewState();
+}
+
+class _RequestType_AlertNewState extends State<RequestType_AlertNew> {
+
+  MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
+  MRNRequest_PreIndent_Controller mrnRequest_PreIndent_Controller = Get.put(MRNRequest_PreIndent_Controller());
+  ProjectController projectcontroller = Get.put(ProjectController());
+  SiteController siteController = Get.put(SiteController());
+
+  late final List<String> list;
+
+  @override
+  void initState() {
+    super.initState();
+
+    list = ["Asset", "Accessories","Against SO"];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      contentPadding: const EdgeInsets.all(5.0),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(10.0)),
+      ),
+      content: SingleChildScrollView(
+        child: Container(
+          child: Column(
+            children: <Widget>[
+              Container(
+                height: BaseUtitiles.getheightofPercentage(context, 4),
+                color: Theme.of(context).primaryColor,
+                child:  Center(child: Text("Request Type",style: TextStyle(color: Colors.white),)),
+              ),
+
+              Container(
+                margin: const EdgeInsets.only(top: 20),
+                width: BaseUtitiles.getWidthtofPercentage(context, 80),
+                height: BaseUtitiles.getheightofPercentage(context,12),
+                child: ListView.builder(
+                    itemCount: list.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return InkWell(
+                        onTap: () async {
+                            await mrn_request_controller
+                                .delete_MaterialIntent_itemlist_Table();
+
+                            mrn_request_controller.Material_itemview_GetDbList
+                                .clear();
+
+                            projectcontroller.projectname.text = "--SELECT--";
+                            projectcontroller.selectedProjectId.value = 0;
+
+                            siteController.Sitename.text = "--SELECT--";
+                            siteController.selectedsiteId.value = 0;
+
+                            mrn_request_controller.subHeadController.text = "--SELECT--";
+                            mrn_request_controller.subHeadId.value = 0;
+
+                            mrn_request_controller.MrnTypeController.text= "--SELECT--";
+                            mrn_request_controller.MrnType.value= "0";
+
+                            await mrnRequest_PreIndent_Controller
+                                .delete_MaterialIntent_itemlist_Table();
+
+                            mrnRequest_PreIndent_Controller
+                                .Material_itemview_GetDbList.clear();
+
+                            final isAsset = index == 0;
+                            final isAccessories = index == 1;
+
+                            final typeName = isAsset
+                                ? "Asset" : isAccessories ? "Accessories"
+                                : "Against SO";
+
+                            final typeValue = isAsset ? "CP" : isAccessories ?  "PO" : "SO";
+
+                            mrn_request_controller.ReqTypeController.text =
+                                typeName;
+                            mrn_request_controller.ReqType.value = typeValue;
+
+                            mrnRequest_PreIndent_Controller.ReqTypeController
+                                .text = typeName;
+                            mrnRequest_PreIndent_Controller.ReqType.value =
+                                typeValue;
+                          if (mounted) {
+                            Navigator.pop(context);
+                          }
+                        },
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Column(
+                              mainAxisAlignment:
+                              MainAxisAlignment.center,
+                              children: <Widget>[
+                                Container(
+                                    width: BaseUtitiles.getWidthtofPercentage(context, 60),
+                                    child: Text(list[index].toString(), textAlign: TextAlign.center,style: const TextStyle(fontSize: RequestConstant.ALERT_Font_SIZE,fontWeight: FontWeight.bold),)),
+                                Divider(color: Theme.of(context).primaryColorLight,)
+                              ],
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
