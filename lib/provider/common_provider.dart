@@ -15,6 +15,7 @@ import '../models/payfor_model.dart';
 import '../models/paymenttype_model.dart';
 import '../models/paymode_model.dart';
 import '../models/project_dropdownlist_model.dart';
+import '../models/salesOrderNoDetModel.dart';
 import '../models/sitedropdownresponse_model.dart';
 import '../models/staffname_responsemodel.dart';
 import '../models/subcont_entrylist_rights_model.dart';
@@ -623,9 +624,11 @@ class CommonProvider {
       else {
         bool access = requestType;
         bool accessories = !requestType;
-        response = await ApiManager.getAPICall(
-            ApiConstant.GETMATERIALLIST +
-                "?asset=$access&accessesories=$accessories&projectId=$projectId&siteId=$siteId&SubId=0");
+        response = await ApiManager.getAPICall(!AppClient.isSME
+            ? ApiConstant.GETMATERIALLIST +
+            "?asset=$access&accessesories=$accessories&projectId=$projectId&siteId=$siteId&SubId=0"
+            : ApiConstant.GETMATERIALLIST +
+                "?asset=$requestType&projectId=$projectId&siteId=$siteId&SubId=0");
       }
       print("response...${response}");
       return materiallistResponseFromJson(response!);
@@ -643,6 +646,19 @@ class CommonProvider {
 
     } catch (error) {
       print("Error == $error");
+      return null;
+    }
+  }
+
+  static Future<SalesOrderNoDetlistModel?> getSalesOrderNoDetList(Id) async {
+    try {
+      final value = await ApiManager.getAPICall("${ApiConstant.GET_SALESORDNO_DET}?id=$Id");
+      print('API Response: ${value}');
+      return salesOrderNoDetlistModelFromJson(value);
+
+    } catch (error,e) {
+      print("Error == $error");
+      print("ERORRR....${e}");
       return null;
     }
   }

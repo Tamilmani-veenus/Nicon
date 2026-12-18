@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nicon/utilities/apiconstant.dart';
 import '../../../../../app_theme/app_colors.dart';
 import '../../../../../constants/ui_constant/icons_const.dart';
 import '../../../../../controller/comman_controller.dart';
@@ -530,8 +531,15 @@ class _MRN_RequestIndent_EntrylistState
                                       Expanded(
                                           flex: 8,
                                           child: Text(
-                                            mrn_request_controller.MrnReqEtyList
-                                                .value[index].purchaseType=="PO "?"General Items":"Asset Materials",
+                                            mrn_request_controller.MrnReqEtyList.value[index].purchaseType
+                                                .toString()
+                                                .trim() == "PO"
+                                                ? (!AppClient.isSME ? "Accessories" : "General Items")
+                                                : mrn_request_controller.MrnReqEtyList.value[index].purchaseType
+                                                .toString()
+                                                .trim() == "CP"
+                                                ? "Asset Materials"
+                                                : "Against SO",
                                             style: TextStyle(
                                               color: Colors.black,
                                             ),

@@ -57,6 +57,8 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
       siteController.selectedsiteId.value = element.SiteId!;
       siteController.Sitename.text = element.siteName.toString();
       mrn_request_controller.ReqType.value = element.requestType;
+      mrn_request_controller.SalesOrderNoController.text = element.salesOrderNo.toString();
+      mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
       mrnFinalApprovalController.PreparedbyText.text =
           element.preparedBy.toString();
       mrnFinalApprovalController.preparedById = element.preparedByid;
@@ -259,7 +261,6 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
                             onTap: () {
                               // await projectController.getProjectList(context, 0);
 
-
                               // if(mrnFinalApprovalController.screenCheck == "PendingScreen"){
                               //
                               // }
@@ -327,7 +328,53 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
                         ),
                       ),
                     ),
-
+                    Obx(() =>
+                    mrn_request_controller.ReqType.value == "SO"
+                        ? Container(
+                      margin: EdgeInsets.only(top: 5, left: 10, right: 10),
+                      child: Card(
+                        shape: RoundedRectangleBorder(
+                          side: BorderSide(color: Colors.white70, width: 1),
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        elevation: 3,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                              top: 3, left: 10, bottom: 5),
+                          child: TextFormField(
+                            readOnly: true,
+                            controller:
+                            mrn_request_controller.SalesOrderNoController,
+                            cursorColor: Colors.black,
+                            style: TextStyle(color: Colors.black),
+                            decoration: InputDecoration(
+                              contentPadding: EdgeInsets.zero,
+                              border: InputBorder.none,
+                              labelText: "Sales Order No",
+                              labelStyle: TextStyle(
+                                color: Colors.grey,
+                                fontSize: RequestConstant.Lable_Font_SIZE,
+                              ),
+                              prefixIconConstraints:
+                              BoxConstraints(minWidth: 0, minHeight: 0),
+                              prefixIcon: Padding(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 8, horizontal: 8),
+                                child: ConstIcons.nos,
+                              ),
+                            ),
+                            validator: (value) {
+                              if (value!.isEmpty || value == "--Select--") {
+                                return '⚠ Required';
+                              }
+                              return null;
+                            },
+                          ),
+                        ),
+                      ),
+                    )
+                        : SizedBox.shrink(),
+                    ),
                     if(AppClient.isIosProjects)...[
                       Container(
                         margin:

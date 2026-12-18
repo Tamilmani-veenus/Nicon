@@ -1250,11 +1250,18 @@ class _MrnVerficationState extends State<MrnVerfication> {
                                                 pendingListController
                                                     .mainlist
                                                     .value[index]
-                                                    .requestType ==
-                                                    "PO"
-                                                    ? "General Items"
-                                                    : "Asset Materials"
-                                                    .toString(),
+                                                    .requestType
+                                                    .toString()
+                                                    .trim() == "PO"
+                                                    ? (!AppClient.isSME ? "Accessories" : "General Items")
+                                                    : pendingListController
+                                                    .mainlist
+                                                    .value[index]
+                                                    .requestType
+                                                    .toString()
+                                                    .trim() == "CP"
+                                                    ? "Asset Materials"
+                                                    : "Against SO",
                                                 style: TextStyle(
                                                   color: Colors.black,
                                                 ),
@@ -1506,7 +1513,7 @@ class _MrnVerficationState extends State<MrnVerfication> {
     );
   }
 }
-//
+
 // class MrnApproval extends StatefulWidget {
 //   MrnApproval(
 //       {Key? key, required this.onclickPendingListData, required this.heading})
@@ -2253,20 +2260,17 @@ class _MrnPreApprovalState extends State<MrnPreApproval> {
                                               flex: 8,
                                               child: Text(
                                                   widget.checkheading == "MRN PRE APPROVAL PENDING - GM" ||
-                                                      widget.checkheading == "MRN PRE APPROVAL PENDING - AM" ?
-                                                pendingListController
-                                                    .mainlist
-                                                    .value[index]
-                                                    .purchaseType
-                                                    .toString() : pendingListController
-                                                      .mainlist
-                                                      .value[index]
-                                                      .requestType
+                                                      widget.checkheading == "MRN PRE APPROVAL PENDING - AM"
+                                                      ? pendingListController.mainlist.value[index].purchaseType.toString()
+                                                      : pendingListController.mainlist.value[index].requestType.toString().trim() ==
+                                                      "PO"
+                                                      ? (!AppClient.isSME ? "Accessories" : "General Items")
+                                                      : pendingListController.mainlist.value[index].requestType
                                                       .toString()
-                                                    ==
-                                                    "PO"
-                                                    ? "General Items"
-                                                    : "Asset Materials",
+                                                      .trim() ==
+                                                      "CP"
+                                                      ? "Asset Materials"
+                                                      : "Against SO",
                                                 style: TextStyle(
                                                   color: Colors.black,
                                                 ),
@@ -3390,11 +3394,18 @@ class _MrnFinalApprovalState extends State<MrnFinalApproval> {
                                                 pendingListController
                                                     .mainlist
                                                     .value[index]
-                                                    .requestType ==
-                                                    "PO"
-                                                    ? "General Items"
-                                                    : "Asset Materials"
-                                                    .toString(),
+                                                    .requestType
+                                                    .toString()
+                                                    .trim() == "PO"
+                                                    ? (!AppClient.isSME ? "Accessories" : "General Items")
+                                                    : pendingListController
+                                                    .mainlist
+                                                    .value[index]
+                                                    .requestType
+                                                    .toString()
+                                                    .trim() == "CP"
+                                                    ? "Asset Materials"
+                                                    : "Against SO",
                                                 style: const TextStyle(
                                                   color: Colors.black,
                                                 ),

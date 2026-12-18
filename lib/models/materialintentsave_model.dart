@@ -157,6 +157,7 @@ class MateriasaveResponse {
   String? preApproveDate;
   int? approvedBy;
   String? approveDate;
+  int? salesOrdNo;
   List<MMatReqMasLink>? mMatReqMasLink;
 
   MateriasaveResponse({
@@ -192,6 +193,7 @@ class MateriasaveResponse {
     this.preApproveDate,
     this.approvedBy,
     this.approveDate,
+    this.salesOrdNo,
     this.mMatReqMasLink,
   });
 
@@ -228,6 +230,7 @@ class MateriasaveResponse {
     preApproveDate: json["preApproveDate"],
     approvedBy: json["approvedBy"],
     approveDate: json["approveDate"],
+      salesOrdNo: json["salesOrdNo"],
     mMatReqMasLink: List<MMatReqMasLink>.from(json["mMatReqMasLink"].map((x) => MMatReqMasLink.fromJson(x))),
   );
 
@@ -265,6 +268,7 @@ class MateriasaveResponse {
       "preApproveDate": preApproveDate,
       "approvedBy": approvedBy,
       "approveDate": approveDate,
+      "salesOrdNo": salesOrdNo,
       "mMatReqMasLink": mMatReqMasLink?.map((x) => x.toJson()).toList(),
     };
 
