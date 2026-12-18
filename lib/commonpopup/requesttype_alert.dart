@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nicon/utilities/apiconstant.dart';
 import '../controller/man_power_controller.dart';
 import '../controller/mrn_request_indent_controller.dart';
 import '../controller/mrnrequest_preIndent_controller.dart';
@@ -32,6 +33,8 @@ class _RequestType_AlertState extends State<RequestType_Alert> {
 
     list = widget.type == "Mrn Type"
         ? ["Direct", "Against Boq"]
+        : !AppClient.isSME
+        ? ["Asset Materials", "Accessories","Against SO"]
         : ["General Items", "Asset Materials"];
   }
 
@@ -92,12 +95,36 @@ class _RequestType_AlertState extends State<RequestType_Alert> {
                             mrnRequest_PreIndent_Controller
                                 .Material_itemview_GetDbList.clear();
 
-                            final isGeneral = index == 0;
+                            String typeName;
+                            String typeValue;
 
-                            final typeName = isGeneral
-                                ? "General Items"
-                                : "Asset Materials";
-                            final typeValue = isGeneral ? "PO" : "CP";
+                            if (!AppClient.isSME) {
+
+                              final isAsset = index == 0;
+                              final isAccessories = index == 1;
+
+                              typeName = isAsset
+                                  ? "Asset Materials"
+                                  : isAccessories
+                                  ? "Accessories"
+                                  : "Against SO";
+
+                              typeValue = isAsset
+                                  ? "CP"
+                                  : isAccessories
+                                  ? "PO"
+                                  : "SO";
+                            }
+                            else {
+
+                              final isGeneral = index == 0;
+
+                              typeName = isGeneral
+                                  ? "General Items"
+                                  : "Asset Materials";
+
+                              typeValue = isGeneral ? "PO" : "CP";
+                            }
 
                             mrn_request_controller.ReqTypeController.text =
                                 typeName;
@@ -159,7 +186,7 @@ class _RequestType_AlertNewState extends State<RequestType_AlertNew> {
   void initState() {
     super.initState();
 
-    list = ["Asset", "Accessories","Against SO"];
+    list = ["Asset Materials", "Accessories","Against SO"];
   }
 
   @override
@@ -206,6 +233,9 @@ class _RequestType_AlertNewState extends State<RequestType_AlertNew> {
                             mrn_request_controller.MrnTypeController.text= "--SELECT--";
                             mrn_request_controller.MrnType.value= "0";
 
+                            mrn_request_controller.SalesOrderNoController.text = "--SELECT--";
+                            mrn_request_controller.selectedsalesOrdNoId.value = 0;
+
                             await mrnRequest_PreIndent_Controller
                                 .delete_MaterialIntent_itemlist_Table();
 
@@ -216,7 +246,7 @@ class _RequestType_AlertNewState extends State<RequestType_AlertNew> {
                             final isAccessories = index == 1;
 
                             final typeName = isAsset
-                                ? "Asset" : isAccessories ? "Accessories"
+                                ? "Asset Materials" : isAccessories ? "Accessories"
                                 : "Against SO";
 
                             final typeValue = isAsset ? "CP" : isAccessories ?  "PO" : "SO";

@@ -55,6 +55,8 @@ class Result {
   String? preApproveDate;
   String? preApproveStatus;
   int? mrnType;
+  String? salesNo;
+  int? salesOrdNo;
   List<MMatReqMasLink>? mMatReqMasLink;
 
   Result({
@@ -80,6 +82,8 @@ class Result {
     this.preApproveDate,
     this.preApproveStatus,
     this.mrnType,
+    this.salesNo,
+    this.salesOrdNo,
     this.mMatReqMasLink,
   });
 
@@ -106,6 +110,8 @@ class Result {
     preApproveDate: json["PreApproveDate"],
     preApproveStatus: json["PreApproveStatus"],
     mrnType: json["mrnType"],
+    salesNo: json["SalesNo"],
+    salesOrdNo: json["SalesOrdNo"],
     mMatReqMasLink: List<MMatReqMasLink>.from(json["mMatReqMasLink"].map((x) => MMatReqMasLink.fromJson(x))),
   );
 
@@ -132,6 +138,8 @@ class Result {
     "PreApproveDate": preApproveDate,
     "PreApproveStatus": preApproveStatus,
     "mrnType": mrnType,
+    "SalesNo": salesNo,
+    "SalesOrdNo": salesOrdNo,
     "mMatReqMasLink": List<dynamic>.from(mMatReqMasLink!.map((x) => x.toJson())),
   };
 }
