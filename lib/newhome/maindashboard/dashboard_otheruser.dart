@@ -30,6 +30,7 @@ import '../../provider/daily_wrkdone_dprNew_provider.dart';
 import '../../signalr_service.dart';
 import '../../utilities/apiconstant.dart';
 import '../../utilities/baseutitiles.dart';
+import '../../utilities/chat_ui_screens.dart';
 import '../../utilities/requestconstant.dart';
 import '../menus/main_menuslist.dart';
 import '../pendinglist.dart';
@@ -112,6 +113,23 @@ class _DashboardScreen_OtherUserState extends State<DashboardScreen_OtherUser> {
                             style: TextStyle(
                                 fontWeight: FontWeight.bold, fontSize: 20),
                           )),
+                      Container(
+                        child: InkWell(
+                          child: Container(
+                              margin:
+                              const EdgeInsets.only(left: 20, right: 10),
+                              child: Icon(Icons.message_outlined,
+                                  color: Theme.of(context).primaryColor)),
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ChatListScreen(),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
                       Container(
                         child: InkWell(
                           child: Container(
