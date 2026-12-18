@@ -9,6 +9,7 @@ import 'package:nicon/home/menu/materials/supplier_bill_approval/supplier_bill_i
 import '../../../../app_theme/app_colors.dart';
 import '../../../../controller/projectcontroller.dart';
 import '../../../../controller/sitecontroller.dart';
+import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../constants/ui_constant/icons_const.dart';
 import '../../../../utilities/common_date_fields.dart';
@@ -1856,14 +1857,14 @@ class SelectTypeDialog extends StatelessWidget {
                     itemCount: imagePaths.length,
                     itemBuilder: (context, index) {
                       final imageUrl = imagePaths[index];
-                      final cacheBuster =
-                          "time=${DateTime.now().millisecondsSinceEpoch}";
 
                       return GestureDetector(
                         onTap: () {
-                          final viewUrl = Uri.parse(imageUrl).replace(
+                          final convertedUrl = ApiConfig.updateImageUrl(imageUrl);
+
+                          final viewUrl = Uri.parse(convertedUrl).replace(
                             queryParameters: {
-                              ...Uri.parse(imageUrl).queryParameters,
+                              ...Uri.parse(convertedUrl).queryParameters,
                               'time': DateTime.now()
                                   .millisecondsSinceEpoch
                                   .toString(),
@@ -1891,9 +1892,13 @@ class SelectTypeDialog extends StatelessWidget {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: Image.network(
-                              Uri.parse(imageUrl).replace(
+                              Uri.parse(
+                                ApiConfig.updateImageUrl(imageUrl),
+                              ).replace(
                                 queryParameters: {
-                                  ...Uri.parse(imageUrl).queryParameters,
+                                  ...Uri.parse(
+                                    ApiConfig.updateImageUrl(imageUrl),
+                                  ).queryParameters,
                                   'time': DateTime.now()
                                       .millisecondsSinceEpoch
                                       .toString(),

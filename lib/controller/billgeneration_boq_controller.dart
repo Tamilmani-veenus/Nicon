@@ -121,10 +121,6 @@ class BillGenerationBoqController extends GetxController {
   int pickedImageCount = 0;
   bool isSelected = false;
   bool isNetSelected = false;
-  // String? gettingNetworkImage;
-  // int? imageId;
-  List<String> gettingNetworkImages = []; // store multiple URLs
-  List<int> imageIds = [];
 
   Future DirectBill_EntryList() async {
     bill_entryList.value=[];

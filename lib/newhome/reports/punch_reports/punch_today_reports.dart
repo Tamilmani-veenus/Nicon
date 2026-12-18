@@ -7,6 +7,7 @@ import '../../../constants/ui_constant/icons_const.dart';
 import '../../../controller/logincontroller.dart';
 import '../../../controller/punch_in_controller.dart';
 import 'package:intl/intl.dart';
+import '../../../utilities/apiconstant.dart';
 import '../../../utilities/baseutitiles.dart';
 import '../../../utilities/common_date_fields.dart';
 import '../../../utilities/image_view.dart';
@@ -407,7 +408,7 @@ class PunchTodayReports extends GetView<PunchInController> {
                                                           height: height * 0.2,
                                                           width: width * 0.2,
                                                           child: Image.network(
-                                                            detail.inImageUrl!,
+                                                            ApiConfig.updateImageUrl(detail.inImageUrl!),
                                                             fit: BoxFit.cover,
                                                           ),
                                                         ),
@@ -419,7 +420,7 @@ class PunchTodayReports extends GetView<PunchInController> {
                                                                       (context) =>
                                                                           ImageViewPage(
                                                                             imageUrl:
-                                                                                detail.inImageUrl!,
+                                                                            ApiConfig.updateImageUrl(detail.inImageUrl!),
                                                                             netUrl:
                                                                                 true,
                                                                           )));
@@ -631,8 +632,7 @@ class PunchTodayReports extends GetView<PunchInController> {
                                                                   builder:
                                                                       (context) =>
                                                                           ImageViewPage(
-                                                                    imageUrl: detail
-                                                                        .outImageUrl!,
+                                                                    imageUrl: ApiConfig.updateImageUrl(detail.outImageUrl!),
                                                                     netUrl:
                                                                         true,
                                                                   ),
@@ -646,8 +646,7 @@ class PunchTodayReports extends GetView<PunchInController> {
                                                                   width * 0.2,
                                                               child:
                                                                   Image.network(
-                                                                detail
-                                                                    .outImageUrl!,
+                                                                    ApiConfig.updateImageUrl(detail.outImageUrl!),
                                                                 fit: BoxFit
                                                                     .cover,
                                                               ),

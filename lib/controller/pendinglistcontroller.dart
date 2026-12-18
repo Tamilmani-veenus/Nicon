@@ -665,8 +665,6 @@ class PendingListController extends GetxController {
           onclickPendingListDet = response.result?.mMatRenWorkElement ?? [];
         }
         print(onclickPendingListDet.toString());
-        print(
-            "SSSSSSSSSS...${onclickPendingListDet[0].netPayAmount.toString()}");
         await getReqNoApi(RID, rentalType);
         return Navigator.push(
             context,

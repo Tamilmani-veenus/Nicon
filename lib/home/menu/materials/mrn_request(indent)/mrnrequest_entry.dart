@@ -96,7 +96,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
         siteController.Sitename.text = RequestConstant.SELECT;
         siteController.siteDropdownName.clear();
         mrn_request_controller.MrnTypeController.text = "--SELECT--";
-        mrn_request_controller.MrnType.value = "";
+        mrn_request_controller.MrnType.value = "0";
         manPowerController.selectedIds.value=[];
         manPowerController.manpowerLevel3ItemList.value=[];
         await autoYearWiseNoController.AutoYearWiseNo("MRN INDENT");
@@ -1345,7 +1345,7 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
                           siteController.siteDropdownName.clear();
                           bottomsheetControllers.searchcontroller.text = "";
                           mrn_request_controller.MrnTypeController.text = "--SELECT--";
-                          mrn_request_controller.MrnType.value = "";
+                          mrn_request_controller.MrnType.value = "0";
                           manPowerController.selectedIds.value=[];
                           manPowerController.manpowerLevel3ItemList.value=[];
                           mrn_request_controller.subHeadController.text = "--SELECT--";
