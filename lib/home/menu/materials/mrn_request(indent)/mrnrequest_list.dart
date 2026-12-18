@@ -534,7 +534,7 @@ class _MRN_RequestIndent_EntrylistState
                                             mrn_request_controller.MrnReqEtyList.value[index].purchaseType
                                                 .toString()
                                                 .trim() == "PO"
-                                                ? (!AppClient.isSME ? "Accessories" : "General Items")
+                                                ? (AppClient.isSME ? "Accessories" : "General Items")
                                                 : mrn_request_controller.MrnReqEtyList.value[index].purchaseType
                                                 .toString()
                                                 .trim() == "CP"

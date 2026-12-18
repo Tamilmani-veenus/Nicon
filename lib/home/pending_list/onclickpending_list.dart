@@ -1253,7 +1253,7 @@ class _MrnVerficationState extends State<MrnVerfication> {
                                                     .requestType
                                                     .toString()
                                                     .trim() == "PO"
-                                                    ? (!AppClient.isSME ? "Accessories" : "General Items")
+                                                    ? (AppClient.isSME ? "Accessories" : "General Items")
                                                     : pendingListController
                                                     .mainlist
                                                     .value[index]
@@ -2264,7 +2264,7 @@ class _MrnPreApprovalState extends State<MrnPreApproval> {
                                                       ? pendingListController.mainlist.value[index].purchaseType.toString()
                                                       : pendingListController.mainlist.value[index].requestType.toString().trim() ==
                                                       "PO"
-                                                      ? (!AppClient.isSME ? "Accessories" : "General Items")
+                                                      ? (AppClient.isSME ? "Accessories" : "General Items")
                                                       : pendingListController.mainlist.value[index].requestType
                                                       .toString()
                                                       .trim() ==
@@ -3397,7 +3397,7 @@ class _MrnFinalApprovalState extends State<MrnFinalApproval> {
                                                     .requestType
                                                     .toString()
                                                     .trim() == "PO"
-                                                    ? (!AppClient.isSME ? "Accessories" : "General Items")
+                                                    ? (AppClient.isSME ? "Accessories" : "General Items")
                                                     : pendingListController
                                                     .mainlist
                                                     .value[index]

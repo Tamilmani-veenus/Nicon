@@ -57,8 +57,11 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
       siteController.selectedsiteId.value = element.SiteId!;
       siteController.Sitename.text = element.siteName.toString();
       mrn_request_controller.ReqType.value = element.requestType;
-      mrn_request_controller.SalesOrderNoController.text = element.salesOrderNo.toString();
-      mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
+      if(AppClient.isSME) {
+        mrn_request_controller.SalesOrderNoController.text =
+            element.salesOrderNo.toString();
+        mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
+      }
       mrnFinalApprovalController.PreparedbyText.text =
           element.preparedBy.toString();
       mrnFinalApprovalController.preparedById = element.preparedByid;

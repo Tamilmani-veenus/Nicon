@@ -33,7 +33,7 @@ class _RequestType_AlertState extends State<RequestType_Alert> {
 
     list = widget.type == "Mrn Type"
         ? ["Direct", "Against Boq"]
-        : !AppClient.isSME
+        : AppClient.isSME
         ? ["Asset Materials", "Accessories","Against SO"]
         : ["General Items", "Asset Materials"];
   }
@@ -98,7 +98,7 @@ class _RequestType_AlertState extends State<RequestType_Alert> {
                             String typeName;
                             String typeValue;
 
-                            if (!AppClient.isSME) {
+                            if (AppClient.isSME) {
 
                               final isAsset = index == 0;
                               final isAccessories = index == 1;

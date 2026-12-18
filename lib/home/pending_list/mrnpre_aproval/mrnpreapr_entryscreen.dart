@@ -61,9 +61,11 @@ class _MrnPreApprovalEntryScreenState extends State<MrnPreApprovalEntryScreen> {
       siteController.selectedsiteId.value = element.SiteId!;
       siteController.Sitename.text = element.siteName.toString();
 
-      mrn_request_controller.SalesOrderNoController.text = element.salesNo.toString();
-      mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
-
+      if(AppClient.isSME) {
+        mrn_request_controller.SalesOrderNoController.text =
+            element.salesNo.toString();
+        mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
+      }
       mrnPreApprovalController.mrnpre_PreparedbyText.text =
           element.preparedBy.toString();
       mrnPreApprovalController.preparedById = element.preparedByid;
