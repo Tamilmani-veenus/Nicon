@@ -105,11 +105,8 @@ class CompanyNmrAttendanceController extends GetxController{
         if (value.success == true) {
           if (value.result!.isNotEmpty) {
             AlldataList.value=value.result!;
-            await showDialog(
-                context: context,
-                builder: (BuildContext context) {
-                  return CompanyNmr_ListAlert(list: AlldataList.value);
-                });
+            await Navigator.push(context, MaterialPageRoute(builder: (context)=> CompanyNmr_ListAlert(list: AlldataList.value)));
+
           } else {
             BaseUtitiles.showToast('No Data Found');
           }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:nicon/controller/company_nmr_controller.dart';
 import 'package:nicon/controller/repairWorkOrder_controller.dart';
 import 'package:nicon/controller/reports_controller.dart';
 import 'package:nicon/controller/requisitionslip_controller_new.dart';
@@ -91,6 +92,8 @@ class BottomsheetControllers {
   Get.put(MRN_Request_Controller());
   LoginController loginController = Get.put(LoginController());
   RepairWorkOrderController repairWorkOrderController = Get.put(RepairWorkOrderController());
+  CompanyNmrAttendanceController companyNmrAttendanceController = Get.put(CompanyNmrAttendanceController());
+
   MachineryBillGenController get machineryBillGenController => Get.find<MachineryBillGenController>();
   final searchcontroller = TextEditingController();
   var list;
@@ -222,6 +225,8 @@ class BottomsheetControllers {
                             manPowerController.manpowerLevel3ItemList.value=[];
                             consumption_controller
                                 .Consum_itemview_GetDbList.value = [];
+                            await companyNmrAttendanceController.delete_cmpNmrdetTable();
+                            companyNmrAttendanceController.cmpNmr_getDbDetList.clear();
                             await subcontractorController.getSubcontList(
                                 context,
                                 projectcontroller.selectedProjectId.value,
@@ -766,6 +771,8 @@ class BottomsheetControllers {
                           dailyWrkDone_DPRNEW_Controller
                               .dprNew_EntryDetReadList.value
                               .clear();
+                          await companyNmrAttendanceController.delete_cmpNmrdetTable();
+                          companyNmrAttendanceController.cmpNmr_getDbDetList.clear();
                           dailyWrkDone_DPRNEW_Controller.getDetTablesDatas();
                           searchcontroller.text = "";
                           if(AppClient.isAnusamm && mrn_request_controller.ReqType.value == "PO") {
@@ -1564,6 +1571,8 @@ class BottomsheetControllers {
                           subcontractorController.selectedSubcontId.value =
                               list[index].subContId;
                           searchcontroller.text = "";
+                          await companyNmrAttendanceController.delete_cmpNmrdetTable();
+                          companyNmrAttendanceController.cmpNmr_getDbDetList.clear();
                           await subcontractorController.getInvoiceNoList(
                               projectcontroller.selectedProjectId.value,
                               subcontractorController.selectedSubcontId.value);

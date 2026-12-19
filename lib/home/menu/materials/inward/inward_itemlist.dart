@@ -103,7 +103,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
                           ),
                         ),
                         onTap: () async {
-                          if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isAaraa) {
+                          if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -175,7 +175,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
 
                                 bool hasImage = inwardPendingcontroller.gettingNetworkImageList.isNotEmpty || inwardPendingcontroller.imageFiles.isNotEmpty;
 
-                                if (!hasImage) {
+                                if (!hasImage && !AppClient.isAaraa) {
                                   BaseUtitiles.showToast("Please add image");
                                   return;
                                 }
@@ -673,7 +673,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
                     ),
                   ),
                   onTap: () async {
-                    if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isAaraa) {
+                    if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -696,7 +696,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
                   padding: EdgeInsets.only(left: 16.4, bottom: 24.r),
                   child: GestureDetector(
                     onTap: () async {
-                      if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isAaraa) {
+                      if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -774,7 +774,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
                     ),
                   ),
                   onTap: () async {
-                    if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isAaraa) {
+                    if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -944,7 +944,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
       padding: EdgeInsets.only(left: 16.4, bottom: 24.r),
       child: GestureDetector(
         onTap: () async {
-          if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isAaraa) {
+          if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
             Navigator.push(
               context,
               MaterialPageRoute(
