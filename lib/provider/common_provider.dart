@@ -624,7 +624,7 @@ class CommonProvider {
       else {
         bool access = requestType;
         bool accessories = !requestType;
-        response = await ApiManager.getAPICall(!AppClient.isSME
+        response = await ApiManager.getAPICall(AppClient.isSME
             ? ApiConstant.GETMATERIALLIST +
             "?asset=$access&accessesories=$accessories&projectId=$projectId&siteId=$siteId&SubId=0"
             : ApiConstant.GETMATERIALLIST +

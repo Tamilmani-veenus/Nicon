@@ -116,12 +116,14 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
           siteController.selectedsiteId.value = element.siteId;
           projectController.projectname.text = element.projectName;
           siteController.Sitename.text = element.siteName;
-          mrn_request_controller.SalesOrderNoController.text = element.salesOrderNo;
-          mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
+          if(AppClient.isSME){
+            mrn_request_controller.SalesOrderNoController.text = element.salesOrderNo;
+            mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
+          }
           mrn_request_controller.preparedbyController.text = element.preparedbyName;
           mrn_request_controller.ReqTypeController.text =
           element.purchaseType == "PO"
-              ? (!AppClient.isSME ? "Accessories" : "General Items")
+              ? (AppClient.isSME ? "Accessories" : "General Items")
               : element.purchaseType == "CP"
               ? "Asset Materials"
               : "Against SO";
@@ -145,12 +147,14 @@ class _MRNRequest_Indent_EntryState extends State<MRNRequest_Indent_Entry> {
           siteController.selectedsiteId.value = element.siteId;
           projectController.projectname.text = element.projectName;
           siteController.Sitename.text = element.siteName;
-          mrn_request_controller.SalesOrderNoController.text = element.salesOrderNo;
-          mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
+          if(AppClient.isSME){
+            mrn_request_controller.SalesOrderNoController.text = element.salesOrderNo;
+            mrn_request_controller.selectedsalesOrdNoId.value = element.salesOrdNo;
+          }
           mrn_request_controller.preparedbyController.text = element.preparedbyName;
           mrn_request_controller.ReqTypeController.text =
           element.purchaseType == "PO"
-              ? (!AppClient.isSME ? "Accessories" : "General Items")
+              ? (AppClient.isSME ? "Accessories" : "General Items")
               : element.purchaseType == "CP"
               ? "Asset Materials"
               : "Against SO";
