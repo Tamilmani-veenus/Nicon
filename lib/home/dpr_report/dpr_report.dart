@@ -24,9 +24,6 @@ import '../../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../pdf_generate/pdf_model/pdfmodel.dart';
-import '../pdf_generate/pdf_openfilepath.dart';
-
 class DPRReport extends StatefulWidget {
   final String heading;
   const DPRReport({Key? key,required this.heading}) : super(key: key);

@@ -16,7 +16,6 @@ import '../../utilities/baseutitiles.dart';
 import '../../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../pdf_generate/pdf_model/pdfmodel.dart';
 import '../../utilities/common_date_fields.dart';
 
 class InwardReport extends StatefulWidget {

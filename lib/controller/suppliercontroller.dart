@@ -2,7 +2,6 @@ import 'package:nicon/controller/reports_controller.dart';
 import '../controller/projectcontroller.dart';
 import '../controller/sitecontroller.dart';
 import '../home/inward_report/inward_popup.dart';
-import '../home/pdf_generate/pdf_model/pdfmodel.dart';
 import '../provider/common_provider.dart';
 import '../provider/reports_provider.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +16,6 @@ class SupplierController extends GetxController {
   RxList mainlist=[].obs;
   RxList supplierDropdownName = [].obs;
   RxList getSupplierListData=[].obs;
-  List <PdfListModel> getSupplierList_Pdf = <PdfListModel>[];
   RxInt selectedsuppliertId = 0.obs;
   RxString selectedSupplierName = "".obs;
   ProjectController projectController=Get.put(ProjectController());

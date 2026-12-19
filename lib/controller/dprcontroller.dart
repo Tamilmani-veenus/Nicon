@@ -4,7 +4,6 @@ import '../controller/projectcontroller.dart';
 import '../controller/sitecontroller.dart';
 import '../controller/subcontcontroller.dart';
 import '../home/dpr_report/dpr_popup.dart';
-import '../home/pdf_generate/pdf_model/pdfmodel.dart';
 import '../provider/reports_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -23,7 +22,6 @@ class DprController extends GetxController {
   LoginController loginController = Get.put(LoginController());
 
   RxList dprList = [].obs;
-  List<PdfListModel> getDprList_Pdf = <PdfListModel>[];
   RxList selctListDatas = [].obs;
   int checkColor = 0;
 

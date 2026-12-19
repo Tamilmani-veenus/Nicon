@@ -22,6 +22,7 @@ class ReportsController extends GetxController{
   final suppliername = TextEditingController();
   final subcontractorname = TextEditingController();
   final companyName = TextEditingController();
+  final employeeName = TextEditingController();
 
   //---Projects--
   RxList getProjectdropDownvalue=[].obs;
@@ -48,6 +49,10 @@ class ReportsController extends GetxController{
   //---Company--
   RxList getCompanyDropDownvalue=[].obs;
   RxInt selectedCompanyId = 0.obs;
+  RxInt selectedEmpId = 0.obs;
+  RxList getEmployeeDropDownvalue=[].obs;
+  RxList getDesignationDropDown=[].obs;
+  RxList getSalaryMonthDropDown=[].obs;
 
   final mrnTracker_Type_Controller = TextEditingController();
   RxString mrn_Track_type_DPR = "".obs;
@@ -169,33 +174,70 @@ class ReportsController extends GetxController{
 
   //------------Get Company Reports----------
 
-  Future getCompanyReportList({type}) async {
-    getCompanyDropDownvalue.value=[];
-    final value = await ReportsProvider.getCompanyReports();
-    if (value != null ) {
-      if(value["success"] == true) {
-        getCompanyDropDownvalue.value = value["result"];
-        if(type=="MRNReqTracker") {
-          getCompanyDropDownvalue.insert(0, {
-            "id": 0,
-            "companyName": "--ALL--",
-          });
-        }
-        else if(type=="WorkOrder"){
+  Future<void> getCommonReportList({
+    required String apiType,
+    required List<dynamic> targetList,
+    required String nameKey,
+    String? type,
+    String? defaultValue,
+  }) async {
+    targetList.clear();
 
+    final value = await ReportsProvider.getSalaryDetailsReports(apiType);
+
+    if (value != null) {
+      if (value["success"] == true) {
+        if (value["result"] != null) {
+          targetList.assignAll(
+            List<Map<String, dynamic>>.from(value["result"]),
+          );
+
+          if (defaultValue != null) {
+            targetList.insert(0, {
+              "id": 0,
+              nameKey: defaultValue,
+            });
+          }
+        } else {
+          BaseUtitiles.showToast("No Record Found..");
         }
-        else{
-          getCompanyDropDownvalue.insert(0, {
-            "id": 0,
-            "companyName": "--SELECT--",
-          });
-        }
-      }else {
-        BaseUtitiles.showToast(value["message"] ?? 'Something went wrong..');
+      } else {
+        BaseUtitiles.showToast(
+          value["message"] ?? 'Something went wrong..',
+        );
       }
-    }
-    else{
+    } else {
       BaseUtitiles.showToast('Something went wrong..');
     }
   }
+
+  Future getCompanyReportList({type}) async {
+    await getCommonReportList(
+      apiType: "company",
+      targetList: getCompanyDropDownvalue.value,
+      nameKey: "companyName",
+      defaultValue: type == "MRNReqTracker"
+          ? "--ALL--"
+          : type == "WorkOrder"
+          ? null
+          : "--SELECT--",
+    );
+  }
+  Future getEmployeeReportList() async {
+    await getCommonReportList(
+      apiType: "employee",
+      targetList: getEmployeeDropDownvalue.value,
+      nameKey: "staffName",
+      defaultValue: "--ALL--",
+    );
+  }
+  Future getDesignationList() async {
+    await getCommonReportList(
+      apiType: "designation",
+      targetList: getDesignationDropDown.value,
+      nameKey: "staffName",
+      defaultValue: "--ALL--",
+    );
+  }
+
 }
