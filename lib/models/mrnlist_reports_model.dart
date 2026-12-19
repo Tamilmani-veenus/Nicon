@@ -43,6 +43,7 @@ class Result {
   String? requestType;
   String? remarks;
   String? status;
+  String? salesOrderNo;
 
   Result({
     this.id,
@@ -55,6 +56,7 @@ class Result {
     this.requestType,
     this.remarks,
     this.status,
+    this.salesOrderNo
   });
 
   factory Result.fromJson(Map<String, dynamic> json) => Result(
@@ -68,6 +70,7 @@ class Result {
     requestType: json["requestType"],
     remarks: json["remarks"],
     status: json["status"],
+      salesOrderNo: json["salesOrderNo"]
   );
 
   Map<String, dynamic> toJson() => {
@@ -81,5 +84,6 @@ class Result {
     "requestType": requestType,
     "remarks": remarks,
     "status": status,
+    "salesOrderNo": salesOrderNo
   };
 }

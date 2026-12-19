@@ -323,15 +323,14 @@ class _MRNRequest_PreIndent_EntryScreenState extends State<MRNRequest_PreIndent_
                                     child: ConstIcons.projectName),
                               ),
                               onTap: () async {
-                                  if (mrnRequest_PreIndent_Controller.saveButton.value == RequestConstant.VERIFY ||
-                                      mrnRequest_PreIndent_Controller.saveButton.value == RequestConstant.APPROVAL ||
-                                      mrnRequest_PreIndent_Controller.saveButton.value == RequestConstant.RESUBMIT ) {
-                                  } else {
-                                    await projectController.getProjectList();
-                                    bottomsheetControllers.ProjectName(context, projectController.getdropDownvalue.value);
-                                  }
-
-                              },
+                                if (mrnRequest_PreIndent_Controller.saveButton.value == RequestConstant.VERIFY ||
+                                    mrnRequest_PreIndent_Controller.saveButton.value == RequestConstant.APPROVAL ||
+                                    mrnRequest_PreIndent_Controller.saveButton.value == RequestConstant.RESUBMIT ) {
+                                } else {
+                                  await projectController.getProjectList();
+                                  bottomsheetControllers.ProjectName(context, projectController.getdropDownvalue.value);
+                                }
+                                },
                               validator: (value) {
                                 if (value!.isEmpty || value == "--Select--" || value == "--SELECT--") {
                                   return '\u26A0 Required';

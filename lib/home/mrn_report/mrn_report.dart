@@ -475,10 +475,52 @@ class _MRNReportState extends State<MRNReport> {
                             Expanded(
                               flex: 3,
                               child: Text(
-                                siteController.mrnListValue.value[index].requestType=="PO"?"General Items":"Asset Materials",style: const TextStyle(color: Colors.black),
+                                siteController.mrnListValue.value[index].requestType
+                                    .toString()
+                                    .trim() == "PO"
+                                    ? (AppClient.isSME ? "Accessories" : "General Items")
+                                    : siteController.mrnListValue.value[index].requestType
+                                    .toString()
+                                    .trim() == "CP"
+                                    ? "Asset Materials"
+                                    : "Against SO",
+                                style: const TextStyle(color: Colors.black),
                               ),
                             ),
                           ],
+                        ),
+                        Obx(() => siteController.mrnListValue.value[index].requestType
+                            .toString()
+                            .trim() == "SO"
+                            ? Column(
+                          children: [
+                            SizedBox(height: 3),
+                            Row(
+                              children: [
+                                Expanded(
+                                  flex: 2,
+                                  child: Text(
+                                    "Sales Order No",
+                                    style: TextStyle(
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  flex: 3,
+                                  child: Text(
+                                    siteController.mrnListValue.value[index].salesOrderNo
+                                        .toString()
+                                        .trim(),
+                                    style: const TextStyle(color: Colors.black),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        )
+                            : SizedBox.shrink(),
                         ),
                         SizedBox(height: 3,),
                         Row(
@@ -506,7 +548,5 @@ class _MRNReportState extends State<MRNReport> {
           }),
       ),
     );
-
   }
-
 }
