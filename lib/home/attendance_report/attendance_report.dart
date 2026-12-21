@@ -15,7 +15,6 @@ import '../../utilities/common_date_fields.dart';
 import '../../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../pdf_generate/pdf_model/pdfmodel.dart';
 
 class AttendanceReport extends StatefulWidget {
   final String heading;
@@ -463,20 +462,6 @@ class _AttendanceReportState extends State<AttendanceReport> {
 
     widget.checkHeading=="Company Attendance Report"? print("${ApiConfig.WebURL}mobile-sub-contractor-labour-wise-wkly-report?fromDate=$fdate&toDate=$todate&projectId=$pId&siteId=$sId&subcontractorId=$SubId&workType=$wid&access_token=${loginController.user.value.accessToken}"):
     print("${ApiConfig.WebURL}mobile-nmr-weekly-report?fromDate=$fdate&toDate=$todate&projectId=$pId&siteId=$sId&labourId=$SubId&workType=$wid&access_token=${loginController.user.value.accessToken}");
-  }
-
-  List<PdfListModel> getSubContAttdList() {
-    attendanceController.getSubcontAttdList_Pdf.clear();
-    attendanceController.attendanceDatas.forEach((element) async {
-      var list = PdfListModel(
-        subContName: element.subContName,
-        projectName: element.projectName,
-        appStatus: element.appStatus,
-        WorkType: element.WorkType,
-      );
-      attendanceController.getSubcontAttdList_Pdf.add(list);
-    });
-    return attendanceController.getSubcontAttdList_Pdf;
   }
 
   Widget ListDetails() {

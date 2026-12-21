@@ -1204,7 +1204,22 @@ class BaseUtitiles {
       return  list;
     }
   }
-
+  static employeePopupAlert(String value,list)  {
+    dummyListData.value.clear();
+    if (value.isNotEmpty) {
+      list.forEach((item) {
+        if (item["staffName"].toString().toLowerCase().contains(value) ||
+            item["staffName"].toString().toUpperCase().contains(value))
+        {
+          dummyListData.value.add(item);
+        }
+      });
+      return  dummyListData.value;
+    }
+    else {
+      return  list;
+    }
+  }
 
   static companyPopupAlert(String value, List list) {
     dummyListData.clear();

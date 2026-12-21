@@ -92,9 +92,9 @@ class ReportsProvider{
     }
   }
 
-  static Future getCompanyReports() async {
+  static Future getSalaryDetailsReports(type) async {
     try {
-      final response = await ApiManager.getAPICall(ApiConstant.GETCOMPANYLISTRPT);
+      final response = await ApiManager.getAPICall(type=="company"?ApiConstant.GETCOMPANYLISTRPT:type=="employee"?ApiConstant.GETEMPLOYEELISTRPT:type=="designation"?ApiConstant.GETDESIGNATIONLISTRPT:ApiConstant.GETSALARYMONTHLISTRPT);
       print("response...${response}");
       return jsonDecode(response);
     } catch (error) {

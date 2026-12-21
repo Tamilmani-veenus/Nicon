@@ -1,5 +1,7 @@
 import '../controller/advance_reqvoucher_new_controller.dart';
 import '../controller/commonvoucher_controller.dart';
+import '../controller/projectcontroller.dart';
+import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
@@ -15,6 +17,7 @@ class VoucherTypeAlert extends StatefulWidget {
 class _VoucherTypeAlertState extends State<VoucherTypeAlert> {
   CommonVoucherController commonVoucherController = Get.put(CommonVoucherController());
   AdvanceReqVoucherController_new advanceReqVoucherController_new = Get.put(AdvanceReqVoucherController_new());
+  ProjectController projectController = Get.put(ProjectController());
 
   final list = ["Site Petty Cash", "Advance"];
 
@@ -48,7 +51,8 @@ class _VoucherTypeAlertState extends State<VoucherTypeAlert> {
                     return InkWell(
                       onTap: () {
                         advanceReqVoucherController_new.entry_amount.text = "0.0";
-
+                        commonVoucherController.selectedAccTypeId.value = 0;
+                        commonVoucherController.AccountTypename.text = "--SELECT--";
                         setState(() {
                           switch (index) {
                             case 0:
@@ -58,8 +62,6 @@ class _VoucherTypeAlertState extends State<VoucherTypeAlert> {
                               commonVoucherController.payforController.text = "SUSPENSE";
                               commonVoucherController.payfor.value = "SU";
                               commonVoucherController.getdropDownvalue.value = [];
-                              commonVoucherController.AccountTypename.text = "--SELECT--";
-                              commonVoucherController.selectedAccTypeId.value = 0;
                               commonVoucherController.getaccdropDownvalue.value = [];
                               commonVoucherController.setSelectedaccountName(0);
                               commonVoucherController.Accountname.text = "--SELECT--";
@@ -76,7 +78,10 @@ class _VoucherTypeAlertState extends State<VoucherTypeAlert> {
                               break;
                           }
                         });
-
+                        if(AppClient.isNicon && commonVoucherController.VoucherTypeController.text == "Site Petty Cash"){
+                          projectController.projectname.text = "--SELECT--";
+                          projectController.selectedProjectId.value = 0;
+                        }
                         Navigator.pop(context);
                       },
                       child: Column(

@@ -15,7 +15,6 @@ import '../../controller/logincontroller.dart';
 import '../../controller/reports_controller.dart';
 import '../../utilities/apiconstant.dart';
 import '../../utilities/common_date_fields.dart';
-import '../pdf_generate/pdf_model/pdfmodel.dart';
 
 class MRNReport extends StatefulWidget {
   final String heading;

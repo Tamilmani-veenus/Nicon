@@ -5,6 +5,7 @@ import 'package:nicon/controller/punch_in_controller.dart';
 import '../models/accountname_model.dart';
 import '../models/addaccountnamerequest_model.dart';
 import '../provider/common_provider.dart';
+import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
 import 'bottomsheet_Controllers.dart';
@@ -57,22 +58,41 @@ class CommonVoucherController extends GetxController{
   RxInt selectedPaymodeId = 0.obs;
   RxString selectedPaymodeName = "".obs;
 
-  Future getAccountTypeList({type}) async {
+  Future getAccountTypeList({type, vocType}) async {
     getdropDownvalue.value.clear();
+
     final value = await CommonProvider.getAccountType(type);
+
     if (value != null) {
-      if(value.success == true){
-        if(value.result!.isNotEmpty){
-          getdropDownvalue.value = value.result!;
+      if (value.success == true) {
+        if (value.result!.isNotEmpty) {
+          if (AppClient.isNicon) {
+            if (vocType == "P") {
+              getdropDownvalue.value = value.result!
+                  .where((element) =>
+              element.accTypeid == 3 || element.accTypeid == 6)
+                  .toList();
+            } else {
+              getdropDownvalue.value = value.result!
+                  .where((element) =>
+              element.accTypeid == 4 || element.accTypeid == 5)
+                  .toList();
+            }
+          } else {
+            getdropDownvalue.value = value.result!;
+          }
+
+          if (getdropDownvalue.isEmpty) {
+            BaseUtitiles.showToast("No Record Found..");
+          }
         } else {
           BaseUtitiles.showToast("No Record Found..");
         }
+      } else {
+        BaseUtitiles.showToast(
+            value.message ?? 'Something went wrong..');
       }
-      else {
-        BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
-      }
-    }
-    else{
+    } else {
       BaseUtitiles.showToast('Something went wrong..');
     }
   }

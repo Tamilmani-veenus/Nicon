@@ -3,7 +3,6 @@ import 'package:nicon/controller/reports_controller.dart';
 import 'package:nicon/controller/transfer_acknowledgment_pending_controller.dart';
 import '../controller/projectcontroller.dart';
 import '../home/mrn_report/mrn_popup.dart';
-import '../home/pdf_generate/pdf_model/pdfmodel.dart';
 import '../provider/common_provider.dart';
 import '../provider/reports_provider.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +40,6 @@ class SiteController extends GetxController {
   RxList<ReqTrackResult> mrnReqTrackerListValue = <ReqTrackResult>[].obs;
   RxList<ProjectModel> mrnReqTrackerAbstractListValue =
       <ProjectModel>[].obs;
-  List<PdfListModel> getMNRList_Pdf = <PdfListModel>[];
   RxList selctListDatas = [].obs;
   int checkColor = 0;
 

@@ -13,6 +13,7 @@ import '../../home/attendance_report/attendance_report.dart';
 import '../../home/dpr_report/dpr_report.dart';
 import '../../home/inward_report/inward_report.dart';
 import '../../home/mrn_report/mrn_report.dart';
+import '../../home/mrn_report/salary_payslip_report.dart';
 import '../../home/mrn_req_tracker_report/mrn_req_tracker_report.dart';
 import '../../home/stock_site/stock_site.dart';
 import '../maindashboard/dashboard.dart';
@@ -140,7 +141,14 @@ class _Reports_screenState extends State<Reports_screen> {
                                         : menuController.reportListDatas.value[index].mobileMenuName ==
                                         'MRN - Request Tracker'
                                         ? Icons.track_changes
-                                        : null,
+                                        : menuController
+                                      .reportListDatas
+                                      .value[
+                                  index]
+                                      .mobileMenuName ==
+                                    'Salary Details - Pay Slip'
+                                    ? Icons
+                                    .receipt_long: null,
                                     size: 28,
                                     color:
                                     Theme.of(context).primaryColor,
@@ -237,6 +245,16 @@ class _Reports_screenState extends State<Reports_screen> {
                             loginController.user.value.empId!;
                           }
                           Get.to(() => PunchInOutReports(heading: menuController.reportListDatas.value[index].menuName));
+                        }
+
+                        if (menuController.reportListDatas.value[index]
+                            .mobileMenuName ==
+                            'Salary Details - Pay Slip') {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (BuildContext context) =>
+                                      SalaryDetailsPaySlip(heading: menuController.reportListDatas.value[index].menuName)));
                         }
                       },
                     ),
