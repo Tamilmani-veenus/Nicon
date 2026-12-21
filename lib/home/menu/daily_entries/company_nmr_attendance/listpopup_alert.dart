@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../../app_theme/app_colors.dart';
 import '../../../../controller/company_nmr_controller.dart';
 import '../../../../utilities/baseutitiles.dart';
@@ -54,7 +53,7 @@ class _CompanyNmr_ListAlertState extends State<CompanyNmr_ListAlert> {
             backgroundColor: Theme.of(context).primaryColor,
           ),
           body: SingleChildScrollView(
-            physics: BouncingScrollPhysics(),
+            physics: NeverScrollableScrollPhysics(),
             child: Column(
               children: [
                 SizedBox(height: 40),
@@ -127,8 +126,8 @@ class _CompanyNmr_ListAlertState extends State<CompanyNmr_ListAlert> {
             children: [
               Expanded(
                 child: ListView.builder(
-                    padding: EdgeInsets.only(bottom: 50),
-                    physics: BouncingScrollPhysics(),
+                    padding: EdgeInsets.only(bottom: BaseUtitiles.getheightofPercentage(context, 20)),
+                    physics: ScrollPhysics(),
                     itemCount:  companyNmrAttendanceController.AlldataList.value.length,
                     itemBuilder: (BuildContext context, int index) {
                       return Container(
