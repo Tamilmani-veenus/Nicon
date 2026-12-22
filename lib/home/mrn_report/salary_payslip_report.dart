@@ -31,12 +31,17 @@ class _SalaryDetailsPaySlipState extends State<SalaryDetailsPaySlip> {
     Future.delayed(duration, () async {
       reportsController.companyName.text = "--ALL--";
       reportsController.selectedCompanyId.value = 0;
-      reportsController.employeeName.text = "--ALL--";
-      reportsController.selectedEmpId.value = 0;
       reportsController.designationName.text = "--ALL--";
       reportsController.selectedDesigId.value = 0;
       reportsController.salaryMonthName.text = "--ALL--";
       reportsController.selectedSalaryMonthId.value = 0;
+      if (loginController.user.value.userType == "A") {
+        reportsController.employeeName.text = "--ALL--";
+        reportsController.selectedEmpId.value = 0;
+      } else {
+        reportsController.employeeName.text = loginController.user.value.empName.toString();
+        reportsController.selectedEmpId.value = loginController.user.value.empId!;
+      }
     });
     super.initState();
   }
@@ -202,9 +207,11 @@ class _SalaryDetailsPaySlipState extends State<SalaryDetailsPaySlip> {
                           ),
                         ),
                         onTap: () async {
-                          await reportsController.getEmployeeReportList();
-                          bottomsheetControllers.EmployeeName(context, reportsController.getEmployeeDropDownvalue.value);
-                        },
+                          if(loginController.user.value.userType == "A") {
+                            await reportsController.getEmployeeReportList();
+                            bottomsheetControllers.EmployeeName(context, reportsController.getEmployeeDropDownvalue.value);
+                          }
+                          },
                       ),
                     ),
                   ),
