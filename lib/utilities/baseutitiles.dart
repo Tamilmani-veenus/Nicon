@@ -1221,6 +1221,39 @@ class BaseUtitiles {
     }
   }
 
+  static designationPopupAlert(String value,list)  {
+    dummyListData.value.clear();
+    if (value.isNotEmpty) {
+      list.forEach((item) {
+        if (item["designationName"].toString().toLowerCase().contains(value) ||
+            item["designationName"].toString().toUpperCase().contains(value))
+        {
+          dummyListData.value.add(item);
+        }
+      });
+      return  dummyListData.value;
+    }
+    else {
+      return  list;
+    }
+  }
+  static salaryMonthPopupAlert(String value,list)  {
+    dummyListData.value.clear();
+    if (value.isNotEmpty) {
+      list.forEach((item) {
+        if (item["SalMt"].toString().toLowerCase().contains(value) ||
+            item["SalMt"].toString().toUpperCase().contains(value))
+        {
+          dummyListData.value.add(item);
+        }
+      });
+      return  dummyListData.value;
+    }
+    else {
+      return  list;
+    }
+  }
+
   static companyPopupAlert(String value, List list) {
     dummyListData.clear();
 
