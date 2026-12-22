@@ -3826,7 +3826,9 @@ class BottomsheetControllers {
                         onTap: () async {
                           if(type=="mrnReqTracker" || type=="cashbook"){
                             reportsController.companyName.text=list[index]["companyName"].toString();
-                            reportsController.selectedCompanyId.value=list[index]["id"];
+                            reportsController.selectedCompanyId.value=list[index]["id"]?? 0;
+                            reportsController.salaryMonthName.text = "--ALL--";
+                            reportsController.selectedSalaryMonthId.value = 0;
                             if(type=="cashbook") {
                               reportsController.projectname.text = "--SELECT--";
                             }else{
@@ -3960,7 +3962,7 @@ class BottomsheetControllers {
                         ),
                         onTap: () async {
                             reportsController.employeeName.text=list[index]["staffName"].toString();
-                            reportsController.selectedEmpId.value=list[index]["id"];
+                            reportsController.selectedEmpId.value=list[index]["id"]?? 0;
                           searchcontroller.text = "";
                           Navigator.pop(context);
                         },
@@ -3976,6 +3978,237 @@ class BottomsheetControllers {
       },
     );
   }
+
+  Designation(context, list) {
+    searchcontroller.text = "";
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25.0)),
+      ),
+      builder: (BuildContext context) {
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  width: BaseUtitiles.getWidthtofPercentage(context, 50),
+                  margin: EdgeInsets.only(top: 10, left: 15),
+                  child: TextField(
+                    controller: searchcontroller,
+                    decoration: InputDecoration(
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: Colors.black,
+                      ),
+                      hintText: "search..",
+                      hintStyle: TextStyle(color: Colors.black),
+                      isDense: true,
+                      fillColor: Setmybackground,
+                    ),
+                    onEditingComplete: () {
+                      FocusScope.of(context).unfocus();
+                    },
+                    textInputAction: TextInputAction.search,
+                    onChanged: (value) {
+                      list = BaseUtitiles.designationPopupAlert(
+                        value,
+                        reportsController.getDesignationDropDown.value,
+                      );
+                    },
+                  ),
+                ),
+                SizedBox(width: 20),
+                Container(
+                  width: BaseUtitiles.getWidthtofPercentage(context, 25),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                        width: 2, color: Theme.of(context).primaryColor),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.all(3),
+                    child: Text(
+                      "Designation",
+                      style: TextStyle(
+                          color: Theme.of(context).primaryColor,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                      searchcontroller.text = "";
+                    },
+                    child: Container(
+                        margin: EdgeInsets.only(right: 10),
+                        child: Icon(Icons.expand_circle_down,
+                            color: Theme.of(context).primaryColor))),
+              ],
+            ),
+            Divider(),
+            Expanded(
+              child: ListView.builder(
+                padding: EdgeInsets.zero,
+                physics: BouncingScrollPhysics(),
+                itemCount: list.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return Column(
+                    children: [
+                      InkWell(
+                        child: Container(
+                          margin: EdgeInsets.only(left: 10),
+                          alignment: Alignment.center,
+                          child: Text(
+                            list[index]["designationName"].toString(),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: RequestConstant.Lable_Font_SIZE,
+                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        onTap: () async {
+                          reportsController.designationName.text=list[index]["designationName"].toString();
+                          reportsController.selectedDesigId.value=list[index]["id"]?? 0;
+                          searchcontroller.text = "";
+                          Navigator.pop(context);
+                        },
+                      ),
+                      Divider(),
+                    ],
+                  );
+                },
+              ),
+            )
+          ],
+        );
+      },
+    );
+  }
+
+  SalaryMonth(context, list) {
+    searchcontroller.text = "";
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25.0)),
+      ),
+      builder: (BuildContext context) {
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  width: BaseUtitiles.getWidthtofPercentage(context, 50),
+                  margin: EdgeInsets.only(top: 10, left: 15),
+                  child: TextField(
+                    controller: searchcontroller,
+                    decoration: InputDecoration(
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: Colors.black,
+                      ),
+                      hintText: "search..",
+                      hintStyle: TextStyle(color: Colors.black),
+                      isDense: true,
+                      fillColor: Setmybackground,
+                    ),
+                    onEditingComplete: () {
+                      FocusScope.of(context).unfocus();
+                    },
+                    textInputAction: TextInputAction.search,
+                    onChanged: (value) {
+                      list = BaseUtitiles.salaryMonthPopupAlert(
+                        value,
+                        reportsController.getSalaryMonthDropDown.value,
+                      );
+                    },
+                  ),
+                ),
+                SizedBox(width: 20),
+                Container(
+                  width: BaseUtitiles.getWidthtofPercentage(context, 25),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                        width: 2, color: Theme.of(context).primaryColor),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.all(3),
+                    child: Text(
+                      "Salary Month",
+                      style: TextStyle(
+                          color: Theme.of(context).primaryColor,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                      searchcontroller.text = "";
+                    },
+                    child: Container(
+                        margin: EdgeInsets.only(right: 10),
+                        child: Icon(Icons.expand_circle_down,
+                            color: Theme.of(context).primaryColor))),
+              ],
+            ),
+            Divider(),
+            Expanded(
+              child: ListView.builder(
+                padding: EdgeInsets.zero,
+                physics: BouncingScrollPhysics(),
+                itemCount: list.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return Column(
+                    children: [
+                      InkWell(
+                        child: Container(
+                          margin: EdgeInsets.only(left: 10),
+                          alignment: Alignment.center,
+                          child: Text(
+                            list[index]["SalMt"].toString(),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: RequestConstant.Lable_Font_SIZE,
+                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        onTap: () async {
+                          reportsController.salaryMonthName.text=list[index]["SalMt"].toString();
+                          reportsController.selectedSalaryMonthId.value=list[index]["SalMtID"] ?? 0;
+                          searchcontroller.text = "";
+                          Navigator.pop(context);
+                        },
+                      ),
+                      Divider(),
+                    ],
+                  );
+                },
+              ),
+            )
+          ],
+        );
+      },
+    );
+  }
+
 
   //----------------REPORTS DROPDOWNS---------------------
 

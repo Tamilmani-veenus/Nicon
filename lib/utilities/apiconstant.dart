@@ -21,14 +21,14 @@ class ApiConfig {
     if (liveEndpoint != null) {
 
       APIURL = "${liveEndpoint}VishaalAPI/";
-      WebURL = "${liveEndpoint}Nicon/";
+      WebURL = "${liveEndpoint}erpnewUi2/";
 
     } else {
 
       APIURL = DEFAULT_BASE_URL;
       WebURL = DEFAULT_BASE_URL.replaceAll(
         "NiconAPI/",
-        "Nicon/",
+        "erpnewUi2/",
       );
     }
 
@@ -179,7 +179,7 @@ class ApiConstant {
   static String get GETCOMPANYLISTRPT => BASE_URL_CORE + "api/GenericMaster/GetCompany";
   static String get GETEMPLOYEELISTRPT => BASE_URL_CORE + "api/StaffSalary/GetStaffDdBasedOnComAndDes";
   static String get GETDESIGNATIONLISTRPT => BASE_URL_CORE + "api/GenericMaster/GetDesignation";
-  static String get GETSALARYMONTHLISTRPT => BASE_URL_CORE + "StaffSalary/SalaryMonthDropDownAPI";
+  static String get GETSALARYMONTHLISTRPT => BASE_URL_CORE + "api/StaffSalary/SalaryMonthDropDownAPI";
   static String get GETWRKORDERNOLIST => BASE_URL_CORE + "api/SubContractorWorkQty/GetWorkOrderNoDd";
   static String get GETBOQWRKORDERNOLIST => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetWorkOrderNoDd";
   static String get GETMACWRKORDERNOLIST => BASE_URL_CORE + "api/SubContractorMachineryBill/GetMachineryWorkOrderNoDd";

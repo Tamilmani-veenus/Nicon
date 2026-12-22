@@ -23,6 +23,8 @@ class ReportsController extends GetxController{
   final subcontractorname = TextEditingController();
   final companyName = TextEditingController();
   final employeeName = TextEditingController();
+  final designationName = TextEditingController();
+  final salaryMonthName = TextEditingController();
 
   //---Projects--
   RxList getProjectdropDownvalue=[].obs;
@@ -50,6 +52,8 @@ class ReportsController extends GetxController{
   RxList getCompanyDropDownvalue=[].obs;
   RxInt selectedCompanyId = 0.obs;
   RxInt selectedEmpId = 0.obs;
+  RxInt selectedDesigId = 0.obs;
+  RxInt selectedSalaryMonthId = 0.obs;
   RxList getEmployeeDropDownvalue=[].obs;
   RxList getDesignationDropDown=[].obs;
   RxList getSalaryMonthDropDown=[].obs;
@@ -180,10 +184,11 @@ class ReportsController extends GetxController{
     required String nameKey,
     String? type,
     String? defaultValue,
+    int? companyId
   }) async {
     targetList.clear();
 
-    final value = await ReportsProvider.getSalaryDetailsReports(apiType);
+    final value = await ReportsProvider.getSalaryDetailsReports(apiType,companyId);
 
     if (value != null) {
       if (value["success"] == true) {
@@ -235,8 +240,17 @@ class ReportsController extends GetxController{
     await getCommonReportList(
       apiType: "designation",
       targetList: getDesignationDropDown.value,
-      nameKey: "staffName",
+      nameKey: "designationName",
       defaultValue: "--ALL--",
+    );
+  }
+  Future getSalaryMonthList() async {
+    await getCommonReportList(
+      apiType: "salaryMonth",
+      targetList: getSalaryMonthDropDown.value,
+      nameKey: "SalMt",
+      defaultValue: "--ALL--",
+      companyId: selectedCompanyId.value
     );
   }
 
