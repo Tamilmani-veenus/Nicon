@@ -62,11 +62,103 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
   Menu_Controller menuController = Get.put(Menu_Controller());
   PunchInController punchInController = Get.put(PunchInController());
 
-  @override
-  void initState() {
-    super.initState();
+  bool _isMenuLoading = false;
 
-    menuController.getMenuList(context);
+  Future<void> _openHomeMenu(BuildContext buttonContext) async {
+    if (_isMenuLoading) return; // prevent double taps
+    _isMenuLoading = true;
+
+    try {
+      // Call the API on every tap and wait for it
+      await menuController.getMenuList(context);
+    } catch (e) {
+      debugPrint("Menu API error: $e"); // the old list will be shown
+    } finally {
+      _isMenuLoading = false;
+    }
+
+    if (!mounted || !buttonContext.mounted) return;
+
+    // Build the list AFTER the API response
+    final homeMenus = menuController.menuListDatas
+        .where((e) => e.moduleName.toString().trim().toLowerCase() == "home")
+        .expand((e) => e.menu ?? [])
+        .toList();
+
+    if (homeMenus.isEmpty) return;
+
+    final button = buttonContext.findRenderObject() as RenderBox;
+    final overlay =
+    Overlay.of(buttonContext).context.findRenderObject() as RenderBox;
+    final topLeft = button.localToGlobal(
+      Offset(50, button.size.height + 8),
+      ancestor: overlay,
+    );
+
+    final value = await showMenu<int>(
+      context: context,
+      position: RelativeRect.fromLTRB(
+        overlay.size.width, // push to the right side
+        topLeft.dy,
+        40,
+        0,
+      ),
+      items: homeMenus.map<PopupMenuEntry<int>>((menu) {
+        return PopupMenuItem<int>(
+          value: menu.menuId,
+          child: Row(
+            children: [
+              SizedBox(
+                width: 30,
+                child: Icon(
+                  _menuIcon(menu.menuId),
+                  size: 20,
+                  color: Theme.of(context).primaryColor,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  menu.dynamicMenuName ?? menu.menuName ?? "",
+                  style: const TextStyle(fontSize: 14),
+                ),
+              ),
+            ],
+          ),
+        );
+      }).toList(),
+    );
+
+    if (value == null || !mounted) return;
+
+    setState(() {
+      _showPunchPage = false;
+      isAdmin = value == 1;
+      isMaterial = value == 2;
+      isHr = value == 3;
+      isLabour = value == 323;
+      isSite = value == 15325;
+      _currentPage = 0;
+    });
+  }
+
+  IconData _menuIcon(int? menuId) {
+    switch (menuId) {
+      case 1:
+        return Icons.dashboard_outlined;
+      case 2:
+        return Icons.layers;
+      case 3:
+        return Icons.person_outline;
+      case 323:
+        return Icons.group;
+      case 11325:
+        return Icons.campaign_outlined;
+      case 15325:
+        return Icons.engineering_outlined;
+      default:
+        return Icons.widgets_outlined;
+    }
   }
 
   @override
@@ -150,122 +242,18 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                             style: TextStyle(
                                 fontWeight: FontWeight.bold, fontSize: 20),
                           )),
-                      if(_currentPage == 0)
-                        SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: PopupMenuButton<int>(
-                            padding: EdgeInsets.zero,
-                            constraints: const BoxConstraints(),
-                            icon: Container(
-                              margin: const EdgeInsets.only(right: 10),
+                      if (_currentPage == 0)
+                        Builder(
+                          builder: (buttonContext) => InkWell(
+                            onTap: () => _openHomeMenu(buttonContext),
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 10),
                               child: Icon(
                                 Icons.widgets_outlined,
                                 size: 24,
                                 color: Theme.of(context).primaryColor,
                               ),
                             ),
-                            offset: const Offset(70, 35),
-
-                            onSelected: (value) {
-                              setState(() {
-                                _showPunchPage = false;
-
-                                // Reset dashboard selections
-                                isLabour = false;
-                                isAdmin = false;
-                                isMaterial = false;
-                                isHr = false;
-                                isSite = false;
-
-                                switch (value) {
-                                  case 1:
-                                    isAdmin = true;
-                                    break;
-
-                                  case 2:
-                                    isMaterial = true;
-                                    break;
-
-                                  case 3:
-                                    isHr = true;
-                                    break;
-
-                                  case 323:
-                                    isLabour = true;
-                                    break;
-
-                                  case 15325:
-                                    isSite = true;
-                                    break;
-
-                                  case 11325:
-                                  // Marketing Dashboard
-                                  // Add your marketing dashboard condition here.
-                                    break;
-                                }
-
-                                _currentPage = 0;
-                              });
-                            },
-
-                            itemBuilder: (context) {
-                              return homeMenus.map((menu) {
-                                IconData menuIcon;
-
-                                switch (menu.menuId) {
-                                  case 1:
-                                    menuIcon = Icons.dashboard_outlined;
-                                    break;
-
-                                  case 2:
-                                    menuIcon = Icons.layers;
-                                    break;
-
-                                  case 3:
-                                    menuIcon = Icons.person_outline;
-                                    break;
-
-                                  case 323:
-                                    menuIcon = Icons.group;
-                                    break;
-
-                                  case 11325:
-                                    menuIcon = Icons.campaign_outlined;
-                                    break;
-
-                                  case 15325:
-                                    menuIcon = Icons.engineering_outlined;
-                                    break;
-
-                                  default:
-                                    menuIcon = Icons.widgets_outlined;
-                                }
-
-                                return PopupMenuItem<int>(
-                                  value: menu.menuId,
-                                  child: Row(
-                                    children: [
-                                      SizedBox(
-                                        width: 30,
-                                        child: Icon(
-                                          menuIcon,
-                                          size: 20,
-                                          color: Theme.of(context).primaryColor,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Flexible(
-                                        child: Text(
-                                          menu.dynamicMenuName ?? menu.menuName ?? "",
-                                          style: const TextStyle(fontSize: 14),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              }).toList();
-                            },
                           ),
                         ),
                       //   SizedBox(
