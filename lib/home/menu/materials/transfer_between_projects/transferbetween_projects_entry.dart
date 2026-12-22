@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:nicon/utilities/apiconstant.dart';
 import '../../../../../app_theme/app_colors.dart';
 import '../../../../commonpopup/requesttype_alert.dart';
 import '../../../../constants/ui_constant/icons_const.dart';
@@ -53,7 +54,8 @@ class _TrasferBetweenProjects_EntryState
       transferBW_project_Controller.AgMRNAppreqMasid.value=0;
       transferBW_project_Controller.AgTransReqMasid.value=0;
 
-      if (transferBW_project_Controller.type.value == "Against Mrn Approval" && transferBW_project_Controller.saveButton.value == RequestConstant.SUBMIT) {
+      if (transferBW_project_Controller.type.value == "Against Mrn Approval"
+          && transferBW_project_Controller.saveButton.value == RequestConstant.SUBMIT) {
         await autoYearWiseNoController.AutoYearWiseNo("TRANSFER BETWEEN PROJECTS");
         transferBW_project_Controller.autoyrwiseText.text = autoYearWiseNoController.TransferBetProjectautoYrsWise.toString();
         transferBW_project_Controller.vechicleNoText.text = "";
@@ -62,6 +64,8 @@ class _TrasferBetweenProjects_EntryState
         transferBW_project_Controller.transportAmtText.text = "0.0";
         transferBW_project_Controller.remarksText.text = "";
         transferBW_project_Controller.ItemGetTableListdata.value = [];
+        transferBW_project_Controller.dctype.value = 0;
+        transferBW_project_Controller.dcTypeText.text = "--SELECT--";
         fromsiteController.FromSitename.text = "--SELECT--";
         fromsiteController.selectedsiteId.value = 0;
         fromprojectController.fromprojectname.text = "--SELECT--";
@@ -76,7 +80,8 @@ class _TrasferBetweenProjects_EntryState
         transferBW_project_Controller.createdById.value = transferBW_project_Controller.transferAllDatasList[0].createdBy;
       }
 
-      else if (transferBW_project_Controller.type.value == "Against Transfer Request" && transferBW_project_Controller.saveButton.value == RequestConstant.SUBMIT) {
+      else if (transferBW_project_Controller.type.value == "Against Transfer Request"
+          && transferBW_project_Controller.saveButton.value == RequestConstant.SUBMIT) {
         await autoYearWiseNoController.AutoYearWiseNo("TRANSFER BETWEEN PROJECTS");
         transferBW_project_Controller.autoyrwiseText.text = autoYearWiseNoController.TransferBetProjectautoYrsWise.toString();
         transferBW_project_Controller.vechicleNoText.text = "";
@@ -84,6 +89,8 @@ class _TrasferBetweenProjects_EntryState
         transferBW_project_Controller.remarksText.text = "";
         transferBW_project_Controller.transportCostText.text = "0.0";
         transferBW_project_Controller.transportAmtText.text = "0.0";
+        transferBW_project_Controller.dctype.value = 0;
+        transferBW_project_Controller.dcTypeText.text = "--SELECT--";
         transferBW_project_Controller.transferTypeText.text = transferBW_project_Controller.type.value;
         projectController.projectnameAll.text =
             transferBW_project_Controller.transferAllDatasList[0]
@@ -153,8 +160,11 @@ class _TrasferBetweenProjects_EntryState
           fromsiteController.selectedsiteId.value = element.fromSiteid!;
           projectController.projectnameAll.text =
               element.toProjectName.toString();
-          transferBW_project_Controller.dctype.value = element.dcType!;
-          transferBW_project_Controller.dcTypeText.text = element.dcType.toString() == "1" ? "RDC" : "NRDC";
+          if(AppClient.isSME) {
+            transferBW_project_Controller.dctype.value = element.dcType!;
+            transferBW_project_Controller.dcTypeText.text =
+            element.dcType.toString() == "1" ? "RDC" : "NRDC";
+          }
           if(transferBW_project_Controller.type.value != "Direct")transferBW_project_Controller.appNoText.text = (element.entryType == "R" ? element.matTransferReqNo : element.reqOrdNo)!;
           projectController.selectedProjectIdAll.value = element.toProjectId!;
           transferBW_project_Controller.transferTypeText.text =
@@ -742,7 +752,7 @@ class _TrasferBetweenProjects_EntryState
                           ),
                         ],
                       ),
-
+                      if(AppClient.isSME)
                       Container(
                         margin:
                         const EdgeInsets.only(top: 5, left: 10, right: 10),
