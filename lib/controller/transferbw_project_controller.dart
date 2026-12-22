@@ -26,6 +26,7 @@ class TransferBW_project_Controller extends GetxController {
   final autoyrwiseText = TextEditingController();
   final entryDateText = TextEditingController();
   final transferTypeText = TextEditingController();
+  final dcTypeText = TextEditingController();
   final appNoText = TextEditingController();
   final prearedbyText = TextEditingController();
   final vechicleNoText = TextEditingController();
@@ -95,6 +96,7 @@ class TransferBW_project_Controller extends GetxController {
 
   int transferId = 0;
   RxString type = "".obs;
+  RxInt dctype = 0.obs;
   RxString saveButton = RequestConstant.SUBMIT.obs;
 
   clearDatas() {
@@ -535,6 +537,7 @@ class TransferBW_project_Controller extends GetxController {
           : "A",
       entryDate: entryDateText.text,
       dcNo: dcNoText.text,
+      dcType: dctype.value,
       reqOrdNo: appNoText.text,
       createdBy: isSubmit?int.parse(loginController.EmpId()):createdById.value,
       approveStatus: saveButton.value == RequestConstant.APPROVAL ? "Y" : "N",

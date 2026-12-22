@@ -152,7 +152,7 @@ class _CompanyNmr_ListAlertState extends State<CompanyNmr_ListAlert> {
                                       ),
                                       checkColor: Colors.white,
                                       activeColor: Theme.of(context).primaryColor,
-                                      onChanged: (value) {
+                      onChanged: (value) {
                                         setState(() {
                                           companyNmrAttendanceController.setCheck(
                                               companyNmrAttendanceController.AlldataList[index].labourId, value!);

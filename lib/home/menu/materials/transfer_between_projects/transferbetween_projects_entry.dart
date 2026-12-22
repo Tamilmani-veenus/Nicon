@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import '../../../../../app_theme/app_colors.dart';
+import '../../../../commonpopup/requesttype_alert.dart';
 import '../../../../constants/ui_constant/icons_const.dart';
 import '../../../../controller/auto_yrwise_no_controller.dart';
 import '../../../../controller/bottomsheet_Controllers.dart';
@@ -127,6 +128,8 @@ class _TrasferBetweenProjects_EntryState
         fromsiteController.selectedsiteId.value = 0;
         transferBW_project_Controller.vechicleNoText.text = "";
         transferBW_project_Controller.dcNoText.text = "";
+        transferBW_project_Controller.dctype.value = 0;
+        transferBW_project_Controller.dcTypeText.text = "--SELECT--";
         transferBW_project_Controller.transportCostText.text = "0.0";
         transferBW_project_Controller.transportAmtText.text = "0.0";
         transferBW_project_Controller.remarksText.text = "";
@@ -150,6 +153,8 @@ class _TrasferBetweenProjects_EntryState
           fromsiteController.selectedsiteId.value = element.fromSiteid!;
           projectController.projectnameAll.text =
               element.toProjectName.toString();
+          transferBW_project_Controller.dctype.value = element.dcType!;
+          transferBW_project_Controller.dcTypeText.text = element.dcType.toString() == "1" ? "RDC" : "NRDC";
           if(transferBW_project_Controller.type.value != "Direct")transferBW_project_Controller.appNoText.text = (element.entryType == "R" ? element.matTransferReqNo : element.reqOrdNo)!;
           projectController.selectedProjectIdAll.value = element.toProjectId!;
           transferBW_project_Controller.transferTypeText.text =
@@ -737,6 +742,61 @@ class _TrasferBetweenProjects_EntryState
                           ),
                         ],
                       ),
+
+                      Container(
+                        margin:
+                        const EdgeInsets.only(top: 5, left: 10, right: 10),
+                        child: Card(
+                          shape: RoundedRectangleBorder(
+                            side: const BorderSide(
+                                color: Colors.white70, width: 1),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          elevation: 3,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                                top: 3, left: 10, bottom: 5),
+                            child: TextFormField(
+                              readOnly: true,
+                              controller: transferBW_project_Controller
+                                  .dcTypeText,
+                              cursorColor: Colors.black,
+                              autovalidateMode: AutovalidateMode.always,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                labelText: "DC Type",
+                                labelStyle: TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: RequestConstant.Lable_Font_SIZE),
+                                prefixIconConstraints:
+                                BoxConstraints(minWidth: 0, minHeight: 0),
+                                prefixIcon: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: 8, horizontal: 8),
+                                  child: ConstIcons.types,
+                                ),
+                              ),
+                              onTap: () async {
+                                  showDialog(
+                                      context: context,
+                                      builder: (BuildContext context) {
+                                        return const DCType_Alert();
+                                      });
+                              },
+                              validator: (value) {
+                                if (value!.isEmpty ||
+                                    value == "--Select--" ||
+                                    value == "--SELECT--") {
+                                  return '\u26A0 ${RequestConstant.VALIDATE}';
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -1168,27 +1228,31 @@ class _TrasferBetweenProjects_EntryState
                         Container(
                             margin: const EdgeInsets.only(
                                 left: 10, right: 10, top: 10),
-                            child: Row(
-                              mainAxisAlignment:
-                              MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "${transferBW_project_Controller.ItemGetTableListdata[index].materialName} ( ${transferBW_project_Controller.ItemGetTableListdata[index].scale} ) ",
-                                  style: TextStyle(
-                                    color: Theme.of(context).primaryColor,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
+                            child: Expanded(
+                              child: Row(
+                                mainAxisAlignment:
+                                MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      "${transferBW_project_Controller.ItemGetTableListdata[index].materialName} ( ${transferBW_project_Controller.ItemGetTableListdata[index].scale} ) ",
+                                      style: TextStyle(
+                                        color: Theme.of(context).primaryColor,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 15,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  "Bal Qty ( ${transferBW_project_Controller.ItemGetTableListdata[index].balQty} ) ",
-                                  style: TextStyle(
-                                    color: Colors.red,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
+                                  Text(
+                                    "Bal Qty ( ${transferBW_project_Controller.ItemGetTableListdata[index].balQty} ) ",
+                                    style: TextStyle(
+                                      color: Colors.red,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             )),
                         Container(
                           margin: const EdgeInsets.only(
@@ -1562,104 +1626,108 @@ class _TrasferBetweenProjects_EntryState
                       Container(
                           margin: const EdgeInsets.only(
                               left: 10, right: 10, top: 10),
-                          child: Row(
-                            mainAxisAlignment:
-                            MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "${transferBW_project_Controller.ItemGetTableListdata[index].materialName} ( ${transferBW_project_Controller.ItemGetTableListdata[index].scale} ) ",
-                                style: TextStyle(
-                                  color: Theme.of(context).primaryColor,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
-                                ),
-                              ),
-                              if (transferBW_project_Controller
-                                  .type.value !=
-                                  "Direct")
-                                Text(
-                                  "Bal Qty ( ${transferBW_project_Controller.ItemGetTableListdata[index].balQty} ) ",
-                                  style: TextStyle(
-                                    color: Colors.red,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
-                                  ),
-                                ),
-                              if (transferBW_project_Controller
-                                  .type.value ==
-                                  "Direct")
-                                SizedBox(
-                                  width: 50,
-                                  child: InkWell(
-                                    onTap: () {
-                                      showDialog(
-                                        context:
-                                        context,
-                                        builder:
-                                            (context) =>
-                                            AlertDialog(
-                                              title:
-                                              const Text(
-                                                RequestConstant.DO_YOU_WANT_DELETE,
-                                                style:
-                                                TextStyle(color: Colors.black),
-                                              ),
-                                              actions: <Widget>[
-                                                Container(
-                                                  // margin: const EdgeInsets.only(left: 20, right: 20),
-                                                  child: IntrinsicHeight(
-                                                    child: Row(
-                                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                      children: [
-                                                        Expanded(
-                                                          child: TextButton(
-                                                            onPressed: () {
-                                                              Navigator.pop(context);
-                                                            },
-                                                            child: const Text(
-                                                              "Cancel",
-                                                              style: TextStyle(
-                                                                color: Colors.grey,
-                                                                fontWeight: FontWeight.bold,
-                                                                fontSize: RequestConstant.Lable_Font_SIZE,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ),
-                                                        VerticalDivider(
-                                                          color: Colors.grey.shade400,
-                                                          width: 5,
-                                                          thickness: 2,
-                                                          indent: 15,
-                                                          endIndent: 15,
-                                                        ),
-                                                        Expanded(
-                                                          child: TextButton(
-                                                              onPressed: () {
-                                                                setState(() {
-                                                                  transferBW_project_Controller.deleteParticularList(transferBW_project_Controller.ItemGetTableListdata[index]);
-                                                                  transferBW_project_Controller.ItemGetTableListdata.remove(transferBW_project_Controller.ItemGetTableListdata[index]);
-                                                                  transferBW_project_Controller.getItemlistTablesDatas();
-                                                                  Navigator.pop(context);
-                                                                });
-                                                              },
-                                                              child: const Text("Delete", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: RequestConstant.Lable_Font_SIZE))),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                      );
-                                    },
-                                    child: const Icon(
-                                      Icons.remove_circle,
-                                      color: Colors.red,
+                          child: Expanded(
+                            child: Row(
+                              mainAxisAlignment:
+                              MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    "${transferBW_project_Controller.ItemGetTableListdata[index].materialName} ( ${transferBW_project_Controller.ItemGetTableListdata[index].scale} ) ",
+                                    style: TextStyle(
+                                      color: Theme.of(context).primaryColor,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
                                     ),
                                   ),
                                 ),
-                            ],
+                                if (transferBW_project_Controller
+                                    .type.value !=
+                                    "Direct")
+                                  Text(
+                                    "Bal Qty ( ${transferBW_project_Controller.ItemGetTableListdata[index].balQty} ) ",
+                                    style: TextStyle(
+                                      color: Colors.red,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                    ),
+                                  ),
+                                if (transferBW_project_Controller
+                                    .type.value ==
+                                    "Direct")
+                                  SizedBox(
+                                    width: 50,
+                                    child: InkWell(
+                                      onTap: () {
+                                        showDialog(
+                                          context:
+                                          context,
+                                          builder:
+                                              (context) =>
+                                              AlertDialog(
+                                                title:
+                                                const Text(
+                                                  RequestConstant.DO_YOU_WANT_DELETE,
+                                                  style:
+                                                  TextStyle(color: Colors.black),
+                                                ),
+                                                actions: <Widget>[
+                                                  Container(
+                                                    // margin: const EdgeInsets.only(left: 20, right: 20),
+                                                    child: IntrinsicHeight(
+                                                      child: Row(
+                                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                        children: [
+                                                          Expanded(
+                                                            child: TextButton(
+                                                              onPressed: () {
+                                                                Navigator.pop(context);
+                                                              },
+                                                              child: const Text(
+                                                                "Cancel",
+                                                                style: TextStyle(
+                                                                  color: Colors.grey,
+                                                                  fontWeight: FontWeight.bold,
+                                                                  fontSize: RequestConstant.Lable_Font_SIZE,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                          VerticalDivider(
+                                                            color: Colors.grey.shade400,
+                                                            width: 5,
+                                                            thickness: 2,
+                                                            indent: 15,
+                                                            endIndent: 15,
+                                                          ),
+                                                          Expanded(
+                                                            child: TextButton(
+                                                                onPressed: () {
+                                                                  setState(() {
+                                                                    transferBW_project_Controller.deleteParticularList(transferBW_project_Controller.ItemGetTableListdata[index]);
+                                                                    transferBW_project_Controller.ItemGetTableListdata.remove(transferBW_project_Controller.ItemGetTableListdata[index]);
+                                                                    transferBW_project_Controller.getItemlistTablesDatas();
+                                                                    Navigator.pop(context);
+                                                                  });
+                                                                },
+                                                                child: const Text("Delete", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontSize: RequestConstant.Lable_Font_SIZE))),
+                                                          )
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                        );
+                                      },
+                                      child: const Icon(
+                                        Icons.remove_circle,
+                                        color: Colors.red,
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
                           )),
                       Container(
                         margin: const EdgeInsets.fromLTRB(7, 5, 7, 8),

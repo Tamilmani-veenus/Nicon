@@ -21,6 +21,7 @@ class TransferbetSaveApiReq {
   String? entryType;
   String? entryDate;
   String? dcNo;
+  int? dcType;
   String? reqOrdNo;
   int? createdBy;
   int? updatedBy;
@@ -45,6 +46,7 @@ class TransferbetSaveApiReq {
     this.entryType,
     this.entryDate,
     this.dcNo,
+    this.dcType,
     this.totalAmount,
     this.transportAmount,
     this.createdBy,
@@ -69,6 +71,7 @@ class TransferbetSaveApiReq {
     entryType: json["entryType"],
     entryDate: json["entryDate"],
     dcNo: json["dcNo"],
+    dcType: json["dcType"],
     totalAmount: json["totalAmount"],
     transportAmount: json["transportAmount"],
     createdBy: json["createdBy"],
@@ -94,6 +97,7 @@ class TransferbetSaveApiReq {
       "entryType": entryType,
       "entryDate": entryDate,
       "dcNo": dcNo,
+      "dcType": dcType,
       "transportAmount": transportAmount,
       "totalAmount": totalAmount,
       "createdBy": createdBy,
