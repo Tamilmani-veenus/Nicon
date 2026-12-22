@@ -63,7 +63,19 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
   PunchInController punchInController = Get.put(PunchInController());
 
   @override
+  void initState() {
+    super.initState();
+
+    menuController.getMenuList(context);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final homeMenus = menuController.menuListDatas
+        .where((element) =>
+    element.moduleName.toString().trim().toLowerCase() == "home")
+        .expand((element) => element.menu ?? [])
+        .toList();
     return SafeArea(
       top: false,
       child: Scaffold(
@@ -138,146 +150,244 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                             style: TextStyle(
                                 fontWeight: FontWeight.bold, fontSize: 20),
                           )),
-                      if(_currentPage == 0)    SizedBox(
+                      if(_currentPage == 0)
+                        SizedBox(
                           width: 24,
                           height: 24,
-                        child: PopupMenuButton<String>(
-                          padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints(),
-                          icon: Container(
-                            margin: const EdgeInsets.only(right: 10),
-                            child: Icon(
-                              Icons.widgets_outlined,
-                              size: 24,
-                              color: Theme.of(context).primaryColor,
-                            ),
-                          ),
-                          offset: const Offset(70, 35),
-                          onSelected: (value) {
-                            setState(() {
-                              _showPunchPage = false;
-                              isLabour = value == "Labour";
-                              isAdmin = value == "Admin";
-                              isMaterial = value == "Material";
-                              isHr = value == "Hr";
-                              isSite = value == "Site";
-                              _currentPage = 0;
-                            });
-                          },
-                          itemBuilder: (context) => [
-                            // PopupMenuItem(
-                            //   value: "Admin",
-                            //   child: Row(
-                            //     children: [
-                            //       SizedBox(
-                            //         width: 30,
-                            //         child: Icon(
-                            //           Icons.person,
-                            //           size: 20,
-                            //           color: Theme.of(context).primaryColor,
-                            //         ),
-                            //       ),
-                            //       const SizedBox(width: 8),
-                            //       const Text(
-                            //         "Admin Dashboard",
-                            //         style: TextStyle(fontSize: 14),
-                            //       ),
-                            //     ],
-                            //   ),
-                            // ),
-
-                            PopupMenuItem(
-                              value: "Labour",
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 30,
-                                    child: Icon(
-                                      Icons.group,
-                                      size: 20,
-                                      color: Theme.of(context).primaryColor,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  const Text(
-                                    "Labour Dashboard",
-                                    style: TextStyle(fontSize: 14),
-                                  ),
-                                ],
+                          child: PopupMenuButton<int>(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            icon: Container(
+                              margin: const EdgeInsets.only(right: 10),
+                              child: Icon(
+                                Icons.widgets_outlined,
+                                size: 24,
+                                color: Theme.of(context).primaryColor,
                               ),
                             ),
+                            offset: const Offset(70, 35),
 
-                            PopupMenuItem(
-                              value: "Material",
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 30,
-                                    child: Icon(
-                                      Icons.layers,
-                                      size: 20,
-                                      color: Theme.of(context).primaryColor,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  const Text(
-                                    "Material Dashboard",
-                                    style: TextStyle(fontSize: 14),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if(!AppClient.isPrahkurti && !AppClient.isAaraa)
-                            PopupMenuItem(
-                              value: "Hr",
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 30,
-                                    height: 24,
-                                    child: Center(
-                                      child: FaIcon(
-                                        FontAwesomeIcons.userTie,
-                                        size: 18,
-                                        color: Theme.of(context).primaryColor,
+                            onSelected: (value) {
+                              setState(() {
+                                _showPunchPage = false;
+
+                                // Reset dashboard selections
+                                isLabour = false;
+                                isAdmin = false;
+                                isMaterial = false;
+                                isHr = false;
+                                isSite = false;
+
+                                switch (value) {
+                                  case 1:
+                                    isAdmin = true;
+                                    break;
+
+                                  case 2:
+                                    isMaterial = true;
+                                    break;
+
+                                  case 3:
+                                    isHr = true;
+                                    break;
+
+                                  case 323:
+                                    isLabour = true;
+                                    break;
+
+                                  case 15325:
+                                    isSite = true;
+                                    break;
+
+                                  case 11325:
+                                  // Marketing Dashboard
+                                  // Add your marketing dashboard condition here.
+                                    break;
+                                }
+
+                                _currentPage = 0;
+                              });
+                            },
+
+                            itemBuilder: (context) {
+                              return homeMenus.map((menu) {
+                                IconData menuIcon;
+
+                                switch (menu.menuId) {
+                                  case 1:
+                                    menuIcon = Icons.dashboard_outlined;
+                                    break;
+
+                                  case 2:
+                                    menuIcon = Icons.layers;
+                                    break;
+
+                                  case 3:
+                                    menuIcon = Icons.person_outline;
+                                    break;
+
+                                  case 323:
+                                    menuIcon = Icons.group;
+                                    break;
+
+                                  case 11325:
+                                    menuIcon = Icons.campaign_outlined;
+                                    break;
+
+                                  case 15325:
+                                    menuIcon = Icons.engineering_outlined;
+                                    break;
+
+                                  default:
+                                    menuIcon = Icons.widgets_outlined;
+                                }
+
+                                return PopupMenuItem<int>(
+                                  value: menu.menuId,
+                                  child: Row(
+                                    children: [
+                                      SizedBox(
+                                        width: 30,
+                                        child: Icon(
+                                          menuIcon,
+                                          size: 20,
+                                          color: Theme.of(context).primaryColor,
+                                        ),
                                       ),
-                                    ),
+                                      const SizedBox(width: 8),
+                                      Flexible(
+                                        child: Text(
+                                          menu.dynamicMenuName ?? menu.menuName ?? "",
+                                          style: const TextStyle(fontSize: 14),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  const SizedBox(width: 8),
-                                  const Text(
-                                    "HR Dashboard",
-                                    style: TextStyle(fontSize: 14),
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                            // PopupMenuItem(
-                            //   value: "Site",
-                            //   child: Row(
-                            //     children: [
-                            //       SizedBox(
-                            //         width: 30,
-                            //         height: 24,
-                            //         child: Center(
-                            //           child: FaIcon(
-                            //             FontAwesomeIcons.helmetSafety,
-                            //             size: 18,
-                            //             color: Theme.of(context).primaryColor,
-                            //           ),
-                            //         ),
-                            //       ),
-                            //       const SizedBox(width: 8),
-                            //       const Text(
-                            //         "SiteUser Dashboard",
-                            //         style: TextStyle(fontSize: 14),
-                            //       ),
-                            //     ],
-                            //   ),
-                            // ),
-                          ],
-                        )
-                      ),
+                                );
+                              }).toList();
+                            },
+                          ),
+                        ),
+                      //   SizedBox(
+                      //     width: 24,
+                      //     height: 24,
+                      //   child: PopupMenuButton<String>(
+                      //     padding: EdgeInsets.zero,
+                      //     constraints: const BoxConstraints(),
+                      //     icon: Container(
+                      //       margin: const EdgeInsets.only(right: 10),
+                      //       child: Icon(
+                      //         Icons.widgets_outlined,
+                      //         size: 24,
+                      //         color: Theme.of(context).primaryColor,
+                      //       ),
+                      //     ),
+                      //     offset: const Offset(70, 35),
+                      //     onSelected: (value) {
+                      //       setState(() {
+                      //         _showPunchPage = false;
+                      //         isLabour = value == "Labour";
+                      //         isAdmin = value == "Admin";
+                      //         isMaterial = value == "Material";
+                      //         isHr = value == "Hr";
+                      //         isSite = value == "Site";
+                      //         _currentPage = 0;
+                      //       });
+                      //     },
+                      //     itemBuilder: (context) => [
+                      //
+                      //       PopupMenuItem(
+                      //         value: "Labour",
+                      //         child: Row(
+                      //           children: [
+                      //             SizedBox(
+                      //               width: 30,
+                      //               child: Icon(
+                      //                 Icons.group,
+                      //                 size: 20,
+                      //                 color: Theme.of(context).primaryColor,
+                      //               ),
+                      //             ),
+                      //             const SizedBox(width: 8),
+                      //             const Text(
+                      //               "Labour Dashboard",
+                      //               style: TextStyle(fontSize: 14),
+                      //             ),
+                      //           ],
+                      //         ),
+                      //       ),
+                      //
+                      //       PopupMenuItem(
+                      //         value: "Material",
+                      //         child: Row(
+                      //           children: [
+                      //             SizedBox(
+                      //               width: 30,
+                      //               child: Icon(
+                      //                 Icons.layers,
+                      //                 size: 20,
+                      //                 color: Theme.of(context).primaryColor,
+                      //               ),
+                      //             ),
+                      //             const SizedBox(width: 8),
+                      //             const Text(
+                      //               "Material Dashboard",
+                      //               style: TextStyle(fontSize: 14),
+                      //             ),
+                      //           ],
+                      //         ),
+                      //       ),
+                      //       if(!AppClient.isPrahkurti && !AppClient.isAaraa)
+                      //       PopupMenuItem(
+                      //         value: "Hr",
+                      //         child: Row(
+                      //           children: [
+                      //             SizedBox(
+                      //               width: 30,
+                      //               height: 24,
+                      //               child: Center(
+                      //                 child: FaIcon(
+                      //                   FontAwesomeIcons.userTie,
+                      //                   size: 18,
+                      //                   color: Theme.of(context).primaryColor,
+                      //                 ),
+                      //               ),
+                      //             ),
+                      //             const SizedBox(width: 8),
+                      //             const Text(
+                      //               "HR Dashboard",
+                      //               style: TextStyle(fontSize: 14),
+                      //             ),
+                      //           ],
+                      //         ),
+                      //       ),
+                      //
+                      //       // PopupMenuItem(
+                      //       //   value: "Site",
+                      //       //   child: Row(
+                      //       //     children: [
+                      //       //       SizedBox(
+                      //       //         width: 30,
+                      //       //         height: 24,
+                      //       //         child: Center(
+                      //       //           child: FaIcon(
+                      //       //             FontAwesomeIcons.helmetSafety,
+                      //       //             size: 18,
+                      //       //             color: Theme.of(context).primaryColor,
+                      //       //           ),
+                      //       //         ),
+                      //       //       ),
+                      //       //       const SizedBox(width: 8),
+                      //       //       const Text(
+                      //       //         "SiteUser Dashboard",
+                      //       //         style: TextStyle(fontSize: 14),
+                      //       //       ),
+                      //       //     ],
+                      //       //   ),
+                      //       // ),
+                      //     ],
+                      //   )
+                      // ),
                       // Container(
                       //   child: InkWell(
                       //     child: Container(

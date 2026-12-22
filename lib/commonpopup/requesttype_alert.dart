@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nicon/controller/transferbw_project_controller.dart';
 import 'package:nicon/utilities/apiconstant.dart';
 import '../controller/man_power_controller.dart';
 import '../controller/mrn_request_indent_controller.dart';
@@ -135,6 +136,94 @@ class _RequestType_AlertState extends State<RequestType_Alert> {
                             mrnRequest_PreIndent_Controller.ReqType.value =
                                 typeValue;
                           }
+                          if (mounted) {
+                            Navigator.pop(context);
+                          }
+                        },
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Column(
+                              mainAxisAlignment:
+                              MainAxisAlignment.center,
+                              children: <Widget>[
+                                Container(
+                                    width: BaseUtitiles.getWidthtofPercentage(context, 60),
+                                    child: Text(list[index].toString(), textAlign: TextAlign.center,style: const TextStyle(fontSize: RequestConstant.ALERT_Font_SIZE,fontWeight: FontWeight.bold),)),
+                                Divider(color: Theme.of(context).primaryColorLight,)
+                              ],
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class DCType_Alert extends StatefulWidget {
+  final String? type;
+  const DCType_Alert({Key? key,  this.type}) : super(key: key);
+
+  @override
+  State<DCType_Alert> createState() => _DCType_AlertState();
+}
+
+class _DCType_AlertState extends State<DCType_Alert> {
+
+  ProjectController projectcontroller = Get.put(ProjectController());
+  SiteController siteController = Get.put(SiteController());
+  TransferBW_project_Controller transferBW_project_Controller = Get.put(TransferBW_project_Controller());
+
+  late final List<String> list;
+
+  @override
+  void initState() {
+    super.initState();
+
+    list = ["RDC", "NRDC"];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      contentPadding: const EdgeInsets.all(5.0),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(10.0)),
+      ),
+      content: SingleChildScrollView(
+        child: Container(
+          child: Column(
+            children: <Widget>[
+              Container(
+                height: BaseUtitiles.getheightofPercentage(context, 4),
+                color: Theme.of(context).primaryColor,
+                child:  Center(child: Text("DC Type",style: TextStyle(color: Colors.white),)),
+              ),
+
+              Container(
+                margin: const EdgeInsets.only(top: 20),
+                width: BaseUtitiles.getWidthtofPercentage(context, 80),
+                height: BaseUtitiles.getheightofPercentage(context,12),
+                child: ListView.builder(
+                    itemCount: list.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return InkWell(
+                        onTap: () async {
+
+                          if(index == 0) {
+                            transferBW_project_Controller.dctype.value = 1;
+                            transferBW_project_Controller.dcTypeText.text = "RDC";
+                          }
+                          else {
+                              transferBW_project_Controller.dctype.value = 2;
+                              transferBW_project_Controller.dcTypeText.text = "NDRC";
+                            }
                           if (mounted) {
                             Navigator.pop(context);
                           }

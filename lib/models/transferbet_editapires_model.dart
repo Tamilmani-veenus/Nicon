@@ -57,6 +57,7 @@ class transEditResult {
   String? matTransferReqNo;
   String? createdName;
   String? reqOrdNo;
+  int? dcType;
   List<transEditDetResult>? materialTransLinks;
 
   transEditResult({
@@ -84,6 +85,7 @@ class transEditResult {
     this.matTransferReqNo,
     this.createdName,
     this.reqOrdNo,
+    this.dcType,
     this.materialTransLinks,
   });
 
@@ -112,6 +114,7 @@ class transEditResult {
     matTransferReqNo: json["matTransferReqNo"],
     createdName: json["createdName"],
     reqOrdNo: json["reqOrdNo"],
+      dcType: json["dcType"],
     materialTransLinks: List<transEditDetResult>.from(json["materialTransLinks"].map((x) => transEditDetResult.fromJson(x))),
   );
 
@@ -140,6 +143,7 @@ class transEditResult {
     "matTransferReqNo": matTransferReqNo,
     "createdName": createdName,
     "reqOrdNo": reqOrdNo,
+    "dcType": dcType,
     "materialTransLinks": List<dynamic>.from(materialTransLinks!.map((x) => x.toJson())),
   };
 }
