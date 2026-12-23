@@ -33,6 +33,8 @@ import '../menus/main_menuslist.dart';
 import 'admin_dashboard.dart';
 import 'dashboard_otheruser.dart';
 import 'material_dashboard.dart';
+// Outside the State class
+enum HomeDashboard { admin, material, hr, labour, site, unknown }
 
 class Dashboard_screen extends StatefulWidget {
   const Dashboard_screen({Key? key}) : super(key: key);
@@ -50,11 +52,10 @@ class MyBehavior extends ScrollBehavior {
 }
 
 class _Dashboard_screenState extends State<Dashboard_screen> {
-  bool isLabour = false;
-  bool isAdmin = false;
-  bool isMaterial = false;
-  bool isHr = false;
-  bool isSite = false;
+  HomeDashboard _current = HomeDashboard.unknown;
+  HomeDashboard _default = HomeDashboard.unknown;
+  bool _isDashboardLoading = true;
+
   bool _showPunchPage = false;
   int _currentPage = 0;
   final _pageController = PageController();
@@ -64,12 +65,99 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
 
   bool _isMenuLoading = false;
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadDefaultDashboard());
+  }
+
+  Future<void> _loadDefaultDashboard() async {
+    if (_isMenuLoading) return;
+    _isMenuLoading = true;
+
+    try {
+      await menuController.getMenuList(context);
+    } catch (e) {
+      debugPrint("Menu API error: $e");
+    } finally {
+      _isMenuLoading = false;
+    }
+
+    if (!mounted) return;
+    _applyMenuList(resetToDefault: true);
+  }
+
+  Widget _buildHomePage() {
+    if (_showPunchPage) {
+      return HomeScreenOtherUser(
+        Url: "Admin",
+        onPunchCompleted: () {
+          setState(() => _showPunchPage = false);
+          punchInController.getProjectPunchInSts();
+        },
+      );
+    }
+
+    if (_isDashboardLoading) return const CircularProgressIndicator();
+
+    switch (_current) {
+      case HomeDashboard.admin:
+        return AdminHomeScreen(
+          onPunchTap: () => setState(() => _showPunchPage = true),
+        );
+      case HomeDashboard.material:
+        return const MaterialHomeScreen();
+      case HomeDashboard.hr:
+        return const HrDashboard();
+      case HomeDashboard.labour:
+        return const HomeScreen();
+      case HomeDashboard.site:
+        return const SiteHomeScreen();
+      case HomeDashboard.unknown:
+        return const Text("No dashboard available");
+    }
+  }
+
+  // Inside the State class
+  HomeDashboard _dashboardFromName(String name) {
+    switch (name.trim().toLowerCase()) {
+      case 'admin dashboard':
+        return HomeDashboard.admin;
+      case 'material dashboard':
+        return HomeDashboard.material;
+      case 'hr dashboard':
+        return HomeDashboard.hr;
+      case 'labour dashboard':
+        return HomeDashboard.labour;
+      case 'site engineer dashboard':
+        return HomeDashboard.site;
+      default:
+        return HomeDashboard.unknown;
+    }
+  }
+
+  IconData _menuIcon(HomeDashboard dashboard) {
+    switch (dashboard) {
+      case HomeDashboard.admin:
+        return Icons.dashboard_outlined;
+      case HomeDashboard.material:
+        return Icons.layers;
+      case HomeDashboard.hr:
+        return FontAwesomeIcons.userTie;
+      case HomeDashboard.labour:
+        return Icons.group;
+      case HomeDashboard.site:
+        return Icons.engineering_outlined;
+      case HomeDashboard.unknown:
+        return Icons.widgets_outlined;
+    }
+  }
+
   Future<void> _openHomeMenu(BuildContext buttonContext) async {
     if (_isMenuLoading) return; // prevent double taps
     _isMenuLoading = true;
 
     try {
-      // Call the API on every tap and wait for it
       await menuController.getMenuList(context);
     } catch (e) {
       debugPrint("Menu API error: $e"); // the old list will be shown
@@ -79,7 +167,8 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
 
     if (!mounted || !buttonContext.mounted) return;
 
-    // Build the list AFTER the API response
+    _applyMenuList();
+
     final homeMenus = menuController.menuListDatas
         .where((e) => e.moduleName.toString().trim().toLowerCase() == "home")
         .expand((e) => e.menu ?? [])
@@ -95,7 +184,7 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
       ancestor: overlay,
     );
 
-    final value = await showMenu<int>(
+    final selected = await showMenu<String>(
       context: context,
       position: RelativeRect.fromLTRB(
         overlay.size.width, // push to the right side
@@ -103,25 +192,28 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
         40,
         0,
       ),
-      items: homeMenus.map<PopupMenuEntry<int>>((menu) {
-        return PopupMenuItem<int>(
-          value: menu.menuId,
+      items: homeMenus.map<PopupMenuEntry<String>>((menu) {
+        final String dynamicName =
+        (menu.dynamicMenuName ?? "").toString().trim();
+        final String name = dynamicName.isNotEmpty
+            ? dynamicName
+            : (menu.menuName ?? "").toString();
+
+        return PopupMenuItem<String>(
+          value: name,
           child: Row(
             children: [
               SizedBox(
                 width: 30,
                 child: Icon(
-                  _menuIcon(menu.menuId),
+                  _menuIcon(_dashboardFromName(name)),
                   size: 20,
                   color: Theme.of(context).primaryColor,
                 ),
               ),
               const SizedBox(width: 8),
               Flexible(
-                child: Text(
-                  menu.dynamicMenuName ?? menu.menuName ?? "",
-                  style: const TextStyle(fontSize: 14),
-                ),
+                child: Text(name, style: const TextStyle(fontSize: 14)),
               ),
             ],
           ),
@@ -129,45 +221,56 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
       }).toList(),
     );
 
-    if (value == null || !mounted) return;
+    if (selected == null || !mounted) return;
+
+    final dashboard = _dashboardFromName(selected);
+    if (dashboard == HomeDashboard.unknown) {
+      debugPrint("No dashboard mapped for: $selected");
+      return;
+    }
 
     setState(() {
       _showPunchPage = false;
-      isAdmin = value == 1;
-      isMaterial = value == 2;
-      isHr = value == 3;
-      isLabour = value == 323;
-      isSite = value == 15325;
+      _current = dashboard;
       _currentPage = 0;
     });
   }
 
-  IconData _menuIcon(int? menuId) {
-    switch (menuId) {
-      case 1:
-        return Icons.dashboard_outlined;
-      case 2:
-        return Icons.layers;
-      case 3:
-        return Icons.person_outline;
-      case 323:
-        return Icons.group;
-      case 11325:
-        return Icons.campaign_outlined;
-      case 15325:
-        return Icons.engineering_outlined;
-      default:
-        return Icons.widgets_outlined;
-    }
+  void _applyMenuList({bool resetToDefault = false}) {
+    final available = menuController.menuListDatas
+        .where((e) => e.moduleName.toString().trim().toLowerCase() == "home")
+        .expand((e) => e.menu ?? [])
+        .map((menu) {
+      final dynamicName = (menu.dynamicMenuName ?? "").toString().trim();
+      return _dashboardFromName(dynamicName.isNotEmpty
+          ? dynamicName
+          : (menu.menuName ?? "").toString());
+    })
+        .where((d) => d != HomeDashboard.unknown)
+        .toList();
+
+    setState(() {
+      if (available.contains(HomeDashboard.admin)) {
+        _default = HomeDashboard.admin;
+      } else if (available.isNotEmpty) {
+        _default = available.first;
+      } else {
+        _default = HomeDashboard.unknown; // no Home module
+      }
+
+      // Keep the selected dashboard if it's still available
+      if (resetToDefault || !available.contains(_current)) {
+        _current = _default;
+        _showPunchPage = false;
+      }
+
+      _isDashboardLoading = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final homeMenus = menuController.menuListDatas
-        .where((element) =>
-    element.moduleName.toString().trim().toLowerCase() == "home")
-        .expand((element) => element.menu ?? [])
-        .toList();
+
     return SafeArea(
       top: false,
       child: Scaffold(
@@ -181,6 +284,9 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                 _currentPage = index;
                 _showPunchPage = false;
               });
+              if (index == 0) {
+                _loadDefaultDashboard(); // calls getMenuList
+              }
             },
             items: const <BottomBarItem>[
               BottomBarItem(
@@ -214,20 +320,18 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                   Row(
                     children: [
                       const SizedBox(width: 15),
-                      if (!Platform.isAndroid &&_currentPage == 0 && (isLabour || isMaterial || isHr || isSite || _showPunchPage))
+                      if (!Platform.isAndroid && _currentPage == 0 && (_current != _default || _showPunchPage))
                         Row(
                           children: [
                             IconButton(
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(),
                               onPressed: () {
-                                Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => const Dashboard_screen(),
-                                  ),
-                                );
-                              },
+                                  setState(() {
+                                    _current = _default;
+                                    _showPunchPage = false;
+                                  });
+                                },
                               icon: const Icon(
                                 Icons.arrow_back_ios_new_rounded,size: 18,
                               ),
@@ -242,7 +346,7 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                             style: TextStyle(
                                 fontWeight: FontWeight.bold, fontSize: 20),
                           )),
-                      if (_currentPage == 0)
+                      if (_currentPage == 0 && _default != HomeDashboard.unknown)
                         Builder(
                           builder: (buttonContext) => InkWell(
                             onTap: () => _openHomeMenu(buttonContext),
@@ -434,26 +538,7 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                       children: [
                         Container(
                           alignment: Alignment.center,
-                          child: _showPunchPage
-                              ? HomeScreenOtherUser(
-                      Url: "Admin",
-                      onPunchCompleted: () {
-                        setState(() {
-                          _showPunchPage = false;
-                        });
-                        punchInController.getProjectPunchInSts();
-                      },
-                    )
-                              : isLabour ? const HomeScreen() : isAdmin ? AdminHomeScreen(onPunchTap: () {
-                            setState(() {
-                              _showPunchPage = true;
-                            });
-                          },)
-                              : isMaterial ? const MaterialHomeScreen() :isHr ? const HrDashboard() : isSite ? const SiteHomeScreen() : AdminHomeScreen(onPunchTap: () {
-                            setState(() {
-                              _showPunchPage = true;
-                            });
-                          },),
+                          child: _buildHomePage(),
                         ),
                         Container(
                           alignment: Alignment.center,
