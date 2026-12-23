@@ -336,7 +336,7 @@ class _AdvReq_voucher_NewState extends State<AdvReq_voucher_New> {
                                   child: ConstIcons.projectName),
                             ),
                             onTap: () async {
-                              if (AppClient.isNicon &&
+                              if (AppClient.isRKCPL &&
                                   (commonVoucherController
                                               .VoucherTypeController.text ==
                                           "Advance" ||
@@ -357,7 +357,7 @@ class _AdvReq_voucher_NewState extends State<AdvReq_voucher_New> {
                               }
                             },
                             validator: (value) {
-                              if (AppClient.isNicon &&
+                              if (AppClient.isRKCPL &&
                                   (commonVoucherController
                                               .VoucherTypeController.text ==
                                           "Advance" ||
@@ -418,7 +418,7 @@ class _AdvReq_voucher_NewState extends State<AdvReq_voucher_New> {
                               if (commonVoucherController
                                           .VoucherTypeController.text ==
                                       "Site Petty Cash" &&
-                                  !AppClient.isNicon) {
+                                  !AppClient.isRKCPL) {
                                 Fluttertoast.showToast(
                                     msg:
                                         "Voc type is site petty cash so can't access");
@@ -444,7 +444,7 @@ class _AdvReq_voucher_NewState extends State<AdvReq_voucher_New> {
                               }
                             },
                             validator: (value) {
-                              if (AppClient.isNicon ||
+                              if (AppClient.isRKCPL ||
                                   commonVoucherController
                                           .VoucherTypeController.text !=
                                       "Site Petty Cash") {
@@ -492,7 +492,7 @@ class _AdvReq_voucher_NewState extends State<AdvReq_voucher_New> {
                                   child: ConstIcons.accountName),
                             ),
                             onTap: () async {
-                              if (AppClient.isNicon &&
+                              if (AppClient.isRKCPL &&
                                   (commonVoucherController
                                               .VoucherTypeController.text ==
                                           "Advance" ||
@@ -515,7 +515,7 @@ class _AdvReq_voucher_NewState extends State<AdvReq_voucher_New> {
                               }
                             },
                             validator: (value) {
-                              if (AppClient.isNicon &&
+                              if (AppClient.isRKCPL &&
                                   (commonVoucherController
                                               .VoucherTypeController.text ==
                                           "Advance" ||

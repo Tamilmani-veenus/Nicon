@@ -78,7 +78,7 @@ class _VoucherTypeAlertState extends State<VoucherTypeAlert> {
                               break;
                           }
                         });
-                        if(AppClient.isNicon && commonVoucherController.VoucherTypeController.text == "Site Petty Cash"){
+                        if(AppClient.isRKCPL && commonVoucherController.VoucherTypeController.text == "Site Petty Cash"){
                           projectController.projectname.text = "--SELECT--";
                           projectController.selectedProjectId.value = 0;
                         }
