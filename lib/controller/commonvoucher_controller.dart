@@ -66,7 +66,7 @@ class CommonVoucherController extends GetxController{
     if (value != null) {
       if (value.success == true) {
         if (value.result!.isNotEmpty) {
-          if (AppClient.isNicon) {
+          if (AppClient.isRKCPL) {
             if (vocType == "P") {
               getdropDownvalue.value = value.result!
                   .where((element) =>
