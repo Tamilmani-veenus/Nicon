@@ -537,7 +537,7 @@ class TransferBW_project_Controller extends GetxController {
           : "A",
       entryDate: entryDateText.text,
       dcNo: dcNoText.text,
-      dcType: dctype.value,
+      dcType: dctype.value == 0 ? null : dctype.value,
       reqOrdNo: appNoText.text,
       createdBy: isSubmit?int.parse(loginController.EmpId()):createdById.value,
       approveStatus: saveButton.value == RequestConstant.APPROVAL ? "Y" : "N",

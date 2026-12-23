@@ -97,6 +97,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
 
   @override
   Widget build(BuildContext context) {
+    final double height = MediaQuery.of(context).size.height * 50 / 100;
     return SafeArea(
       top: false,
       child: Form(
@@ -179,7 +180,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
           body: Stack(
             children: [
               SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
+                physics: const ScrollPhysics(),
                 child: Column(
                   children: [
                     SizedBox(height: 40),
@@ -495,6 +496,51 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                         ),
                       ),
                     ),
+
+                    Obx(() =>
+                      Container(
+                        margin:
+                        const EdgeInsets.only(top: 2, left: 10, right: 10),
+                        child: Card(
+                          shape: RoundedRectangleBorder(
+                            side:
+                            const BorderSide(color: Colors.white70, width: 1),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          elevation: 3,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                                top: 3, left: 10, bottom: 5),
+                            child: TextFormField(
+                              readOnly: true,
+                              autovalidateMode:
+                              AutovalidateMode.always,
+                              controller:
+                              TextEditingController(
+                                text: companyNmrAttendanceController
+                                    .cmpNmr_getDbDetList.value.length.toString(),
+                              ),
+                              cursorColor: Colors.black,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: const InputDecoration(
+                                contentPadding: EdgeInsets.zero,
+                                border: InputBorder.none,
+                                labelText: "Total NOS",
+                                labelStyle: TextStyle(
+                                    color: Colors.grey,
+                                    fontSize: RequestConstant.Lable_Font_SIZE),
+                                prefixIconConstraints:
+                                BoxConstraints(minWidth: 0, minHeight: 0),
+                                prefixIcon: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        vertical: 8, horizontal: 8),
+                                    child: ConstIcons.nos),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                     Container(
                       margin:
                       const EdgeInsets.only(top: 2, left: 10, right: 10),
@@ -576,7 +622,8 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                           ),
                         ),
                       ),
-                    )
+                    ),
+                    SizedBox(height: height),
                   ],
                 ),
               ),
