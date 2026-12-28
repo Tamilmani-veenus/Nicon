@@ -6,6 +6,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
+import '../../controller/company_nmr_controller.dart';
 import '../../controller/dailyentries_controller.dart';
 import '../../controller/dailywrk_done_dpr_controller.dart';
 import '../../controller/dailywrk_done_dprnew_controller.dart';
@@ -35,7 +36,7 @@ class _ImageGalleryPopup_AlertState extends State<ImageGalleryPopup_Alert> {
   StaffVoucher_Controller staffVoucher_Controller = Get.put(StaffVoucher_Controller());
   InwardPending_Controller inwardPendingcontroller =
   Get.put(InwardPending_Controller());
-
+  CompanyNmrAttendanceController companyNmrAttendanceController = Get.put(CompanyNmrAttendanceController());
 
   @override
   Widget build(BuildContext context) {
@@ -129,6 +130,14 @@ class _ImageGalleryPopup_AlertState extends State<ImageGalleryPopup_Alert> {
                                   fromScreen: "DPR",
                                 ));
                               }
+                            else if(widget.imageUrl == "Company NMR")
+                            {
+                              Get.back();
+
+                              Get.to(() => CameraCapturePage(
+                                fromScreen: "Company NMR Attendance",
+                              ));
+                            }
                             else if(widget.imageUrl == "DPR NEW")
                               {
                                 Get.back(); // close dialog
@@ -234,44 +243,42 @@ class _ImageGalleryPopup_AlertState extends State<ImageGalleryPopup_Alert> {
         }
       }
 
-        if(widget.imageUrl == "SITE VOUCHER")
-        {
-          siteVoucher_Controller.imageFiles.addAll(compressedImages);
-          siteVoucher_Controller.pickedImageCount.value += compressedImages.length;
-        }
-      else if(widget.imageUrl == "STAFF VOUCHER")
-      {
+      if(widget.imageUrl == "SITE VOUCHER") {
+        siteVoucher_Controller.imageFiles.addAll(compressedImages);
+        siteVoucher_Controller.pickedImageCount.value += compressedImages.length;
+      }
+      else if(widget.imageUrl == "STAFF VOUCHER") {
         staffVoucher_Controller.imageFiles.addAll(compressedImages);
         staffVoucher_Controller.pickedImageCount.value += compressedImages.length;
       }
-        else if(widget.imageUrl == "DLR")
-          {
-            dailyEntriesController.imageFiles.addAll(compressedImages);
-            dailyEntriesController.pickedImageCount.value += compressedImages.length;
-          }
-        else if(widget.imageUrl == "DPR")
-        {
-          dailyWrkDone_DPR_Controller.imageFiles.addAll(compressedImages);
-          dailyWrkDone_DPR_Controller.pickedImageCount.value += compressedImages.length;
-        }
-        else if(widget.imageUrl == "DPR NEW")
-        {
-          dailyWrkDone_DPRNEW_Controller.imageFiles.addAll(compressedImages);
-          dailyWrkDone_DPRNEW_Controller.pickedImageCount.value += compressedImages.length;
-        }
-        else if(widget.imageUrl == "Inward" || widget.imageUrl == "InwardButton")
-        {
-          inwardPendingcontroller.imageFiles.addAll(compressedImages);
-          inwardPendingcontroller.count.value += compressedImages.length;
-          inwardPendingcontroller.checkImgList.value = true;
-          print(
-            "Image Count: ${inwardPendingcontroller.imageFiles.length}",
-          );
+      else if(widget.imageUrl == "DLR") {
+        dailyEntriesController.imageFiles.addAll(compressedImages);
+        dailyEntriesController.pickedImageCount.value += compressedImages.length;
+      }
+      else if(widget.imageUrl == "Company NMR") {
+        companyNmrAttendanceController.imageFiles.addAll(compressedImages);
+        companyNmrAttendanceController.pickedImageCount.value += compressedImages.length;
+      }
+      else if(widget.imageUrl == "DPR") {
+        dailyWrkDone_DPR_Controller.imageFiles.addAll(compressedImages);
+        dailyWrkDone_DPR_Controller.pickedImageCount.value += compressedImages.length;
+      }
+      else if(widget.imageUrl == "DPR NEW") {
+        dailyWrkDone_DPRNEW_Controller.imageFiles.addAll(compressedImages);
+        dailyWrkDone_DPRNEW_Controller.pickedImageCount.value += compressedImages.length;
+      }
+      else if(widget.imageUrl == "Inward" || widget.imageUrl == "InwardButton") {
+        inwardPendingcontroller.imageFiles.addAll(compressedImages);
+        inwardPendingcontroller.count.value += compressedImages.length;
+        inwardPendingcontroller.checkImgList.value = true;
+        print(
+          "Image Count: ${inwardPendingcontroller.imageFiles.length}",
+        );
 
-          for (var img in inwardPendingcontroller.imageFiles) {
-            print(img.path);
-          }
+        for (var img in inwardPendingcontroller.imageFiles) {
+          print(img.path);
         }
+      }
     } else {
       debugPrint('No images selected.');
     }

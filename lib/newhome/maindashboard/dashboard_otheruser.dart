@@ -3,6 +3,7 @@ import 'package:bottom_bar/bottom_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:upgrader/upgrader.dart';
 import '../../app_theme/app_colors.dart';
 import '../../constants/storage_constant.dart';
 import '../../controller/auto_yrwise_no_controller.dart';
@@ -262,6 +263,8 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
   SiteLocationController siteLocationController = Get.put(SiteLocationController());
   PunchInController punchInController = Get.put(PunchInController());
 
+  final _upgrader = Upgrader(debugLogging: true, durationUntilAlertAgain: const Duration(seconds: 10));
+
   Future<bool> showExitPopup(BuildContext context) async {
     return await showDialog(
       context: context,
@@ -357,7 +360,8 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
   @override
   Widget build(BuildContext context) {
     ScreenUtil.init(context);
-    return GestureDetector(
+
+    final Widget child = GestureDetector(
       onTap: () {
         setState(() {
           punchInController.selectedRadio.value = 0;
@@ -371,7 +375,7 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
       child: Scaffold(
         body: SingleChildScrollView(
           child: PopScope(
-              canPop: false,
+            canPop: false,
             onPopInvoked: (didPop) {
               if (didPop) return;
               if(widget.Url == "Admin"){
@@ -458,55 +462,55 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
                         ],
                       )),
                       if (!AppClient.isPrahkurti && !AppClient.isAaraa)
-                          Obx(() {
-                            return punchInController.punchTypeList.isNotEmpty
-                                ? FadeAnimation(
-                              1.5,
-                              Card(
-                                elevation: 5,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(32),
-                                ),
-                                child: Container(
-                                  decoration: kGradientBoxDecoration,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(2.0),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(32),
-                                      ),
-                                      width: BaseUtitiles.getWidthtofPercentage(context, 70),
-                                      child: Column(
-                                        children: [
+                        Obx(() {
+                          return punchInController.punchTypeList.isNotEmpty
+                              ? FadeAnimation(
+                            1.5,
+                            Card(
+                              elevation: 5,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(32),
+                              ),
+                              child: Container(
+                                decoration: kGradientBoxDecoration,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(2.0),
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(32),
+                                    ),
+                                    width: BaseUtitiles.getWidthtofPercentage(context, 70),
+                                    child: Column(
+                                      children: [
 
-                                          SizedBox(
-                                            height: BaseUtitiles.getheightofPercentage(context, 1),
-                                          ),
+                                        SizedBox(
+                                          height: BaseUtitiles.getheightofPercentage(context, 1),
+                                        ),
 
-                                          /// ACTIVE LIST
-                                          Obx(() {
-                                            final activeList = punchInController.punchTypeList
-                                                .where((item) => item.active == "Y" || item.active == "y")
-                                                .toList();
+                                        /// ACTIVE LIST
+                                        Obx(() {
+                                          final activeList = punchInController.punchTypeList
+                                              .where((item) => item.active == "Y" || item.active == "y")
+                                              .toList();
 
-                                            return activeList.length==0?SizedBox():ListView.builder(
-                                              shrinkWrap: true,
-                                              padding: EdgeInsets.zero,
-                                              physics: const NeverScrollableScrollPhysics(),
-                                              itemCount: activeList.length,
-                                              itemBuilder: (context, index) {
-                                                final item = activeList[index];
+                                          return activeList.length==0?SizedBox():ListView.builder(
+                                            shrinkWrap: true,
+                                            padding: EdgeInsets.zero,
+                                            physics: const NeverScrollableScrollPhysics(),
+                                            itemCount: activeList.length,
+                                            itemBuilder: (context, index) {
+                                              final item = activeList[index];
 
-                                                return FadeAnimation(
-                                                  1.5,
-                                                  Center(
-                                                    child: Container(
-                                                      width: BaseUtitiles.getWidthtofPercentage(
-                                                          context, 55),
-                                                      height: BaseUtitiles.getheightofPercentage(
-                                                          context, 5),
-                                                      child: Obx(()=>
+                                              return FadeAnimation(
+                                                1.5,
+                                                Center(
+                                                  child: Container(
+                                                    width: BaseUtitiles.getWidthtofPercentage(
+                                                        context, 55),
+                                                    height: BaseUtitiles.getheightofPercentage(
+                                                        context, 5),
+                                                    child: Obx(()=>
                                                         ListTile(
                                                           title: GestureDetector(
                                                             onTap: () {
@@ -533,115 +537,115 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
                                                             },
                                                           ),
                                                         ),
-                                                      ),
                                                     ),
                                                   ),
-                                                );
-                                              },
-                                            );
-                                          }),
-
-                                          SizedBox(
-                                            height: BaseUtitiles.getheightofPercentage(context, 3),
-                                          ),
-
-                                          FadeAnimation(
-                                            1.5,
-                                            Padding(
-                                              padding: EdgeInsets.only(
-                                                bottom: 16.r,
-                                                left: 16.r,
-                                                right: 16.r,
-                                              ),
-                                              child: PunchButtonWidget(
-                                                maxHeight: 40.h,
-                                                maxWidth: 150.w,
-                                                color: Theme
-                                                    .of(context)
-                                                    .primaryColor,
-                                                title: Obx(
-                                                      () =>
-                                                      Text(
-                                                        punchInController.resPunchSts.value == "TRUE"
-                                                            ? "Punch Out"
-                                                            : "Punch In",
-                                                        style: const TextStyle(
-                                                          color: Colors.white,
-                                                          fontSize: 14.0,
-                                                          fontWeight: FontWeight.bold,
-                                                        ),
-                                                        textAlign: TextAlign.center,
-                                                      ),
                                                 ),
-                                                onTap: () async {
-                                                  int selected =
-                                                      punchInController.selectedRadio.value;
+                                              );
+                                            },
+                                          );
+                                        }),
 
-                                                  final selectedItem = punchInController.punchTypeList
-                                                      .firstWhereOrNull(
-                                                        (item) => item.id == selected,
-                                                  );
+                                        SizedBox(
+                                          height: BaseUtitiles.getheightofPercentage(context, 3),
+                                        ),
 
-                                                  if (selectedItem != null) {
-                                                    if (selectedItem.punchinandOutValues == "OD") {
-                                                      await punchInController.getProjectPunchInSts();
+                                        FadeAnimation(
+                                          1.5,
+                                          Padding(
+                                            padding: EdgeInsets.only(
+                                              bottom: 16.r,
+                                              left: 16.r,
+                                              right: 16.r,
+                                            ),
+                                            child: PunchButtonWidget(
+                                              maxHeight: 40.h,
+                                              maxWidth: 150.w,
+                                              color: Theme
+                                                  .of(context)
+                                                  .primaryColor,
+                                              title: Obx(
+                                                    () =>
+                                                    Text(
+                                                      punchInController.resPunchSts.value == "TRUE"
+                                                          ? "Punch Out"
+                                                          : "Punch In",
+                                                      style: const TextStyle(
+                                                        color: Colors.white,
+                                                        fontSize: 14.0,
+                                                        fontWeight: FontWeight.bold,
+                                                      ),
+                                                      textAlign: TextAlign.center,
+                                                    ),
+                                              ),
+                                              onTap: () async {
+                                                int selected =
+                                                    punchInController.selectedRadio.value;
 
-                                                      if (punchInController.resPunchSts.value == "FALSE") {
-                                                        await Get.to(() =>
-                                                            PunchIn(
-                                                                latitude: "",
-                                                                longitude: "",
-                                                                radius: "",
-                                                            allotedStatus: selectedItem.punchinandOutValues));
-                                                      }
-                                                      else {
-                                                        await Get.to(() =>
-                                                            PunchOut(
-                                                                latitude: "",
-                                                                longitude: "",
-                                                                radius: "",
-                                                            allotedStatus: selectedItem.punchinandOutValues));
-                                                      }
+                                                final selectedItem = punchInController.punchTypeList
+                                                    .firstWhereOrNull(
+                                                      (item) => item.id == selected,
+                                                );
+
+                                                if (selectedItem != null) {
+                                                  if (selectedItem.punchinandOutValues == "OD") {
+                                                    await punchInController.getProjectPunchInSts();
+
+                                                    if (punchInController.resPunchSts.value == "FALSE") {
+                                                      await Get.to(() =>
+                                                          PunchIn(
+                                                              latitude: "",
+                                                              longitude: "",
+                                                              radius: "",
+                                                              allotedStatus: selectedItem.punchinandOutValues));
                                                     }
                                                     else {
-                                                      await punchInController
-                                                          .getProjectPunchInSts();
-
-                                                      punchIn = punchInController
-                                                          .resPunchSts.value ==
-                                                          "FALSE";
-
-                                                      await siteLocationController
-                                                          .getProjectName(
-                                                        selectedItem
-                                                            .punchinandOutValues,
-                                                        "0",
-                                                      );
-
-                                                      Get.to(() =>
-                                                          SiteLocationView(
-                                                            allotedStatus: selectedItem.punchinandOutValues,
-                                                            checkValue: "0",
-                                                          ),
-                                                      );
+                                                      await Get.to(() =>
+                                                          PunchOut(
+                                                              latitude: "",
+                                                              longitude: "",
+                                                              radius: "",
+                                                              allotedStatus: selectedItem.punchinandOutValues));
                                                     }
-                                                  } else {
-                                                    BaseUtitiles.showToast(
-                                                      "Please select any one",
+                                                  }
+                                                  else {
+                                                    await punchInController
+                                                        .getProjectPunchInSts();
+
+                                                    punchIn = punchInController
+                                                        .resPunchSts.value ==
+                                                        "FALSE";
+
+                                                    await siteLocationController
+                                                        .getProjectName(
+                                                      selectedItem
+                                                          .punchinandOutValues,
+                                                      "0",
+                                                    );
+
+                                                    Get.to(() =>
+                                                        SiteLocationView(
+                                                          allotedStatus: selectedItem.punchinandOutValues,
+                                                          checkValue: "0",
+                                                        ),
                                                     );
                                                   }
-                                                },
-                                              ),
+                                                } else {
+                                                  BaseUtitiles.showToast(
+                                                    "Please select any one",
+                                                  );
+                                                }
+                                              },
                                             ),
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
                                   ),
                                 ),
                               ),
-                            ) : SizedBox();
-                          } )
+                            ),
+                          ) : SizedBox();
+                        } )
                     ],
                   ),
                   const SizedBox(height: 150),
@@ -651,6 +655,17 @@ class _HomeScreenOtherUserState extends State<HomeScreenOtherUser> {
           ),
         ),
       ),
+    );
+    return Platform.isAndroid
+        ? child
+        : UpgradeAlert(
+      cupertinoButtonTextStyle: const TextStyle(fontSize: 16),
+      dialogStyle: UpgradeDialogStyle.cupertino,
+      upgrader: _upgrader,
+      barrierDismissible: false,
+      showIgnore: false,
+      showLater: false,
+      child: child,
     );
   }
 }

@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:nicon/newhome/maindashboard/hrDashboard.dart';
 import 'package:nicon/newhome/maindashboard/labourDashboard.dart';
 import 'package:nicon/newhome/maindashboard/siteuser_Dashboard.dart';
+import 'package:upgrader/upgrader.dart';
 import '../../constants/storage_constant.dart';
 import '../../constants/ui_constant/textfont_style.dart';
 import '../../controller/dashboard_controller.dart';
@@ -636,6 +637,8 @@ class _Home_DashboardState extends State<Home_Dashboard> {
   SiteLocationController siteLocationController =
       Get.put(SiteLocationController());
 
+  final _upgrader = Upgrader(debugLogging: true, durationUntilAlertAgain: const Duration(seconds: 10));
+
   @override
   void initState() {
     super.initState();
@@ -707,17 +710,17 @@ class _Home_DashboardState extends State<Home_Dashboard> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    final Widget child = Scaffold(
       backgroundColor: Setmybackground,
       body: SingleChildScrollView(
         child: WillPopScope(
-          onWillPop: () => showExit_Popup(context),
-          child:
+            onWillPop: () => showExit_Popup(context),
+            child:
 
-          Obx((){
-            return dashboard_controller.main_List.isEmpty ?
-            SizedBox() :
-            ListView.builder(
+            Obx((){
+              return dashboard_controller.main_List.isEmpty ?
+              SizedBox() :
+              ListView.builder(
                 shrinkWrap: true,
                 physics: BouncingScrollPhysics(),
                 padding: EdgeInsets.only(
@@ -788,7 +791,7 @@ class _Home_DashboardState extends State<Home_Dashboard> {
                                       SizedBox(height: 16),
                                       Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceEvenly,
+                                        MainAxisAlignment.spaceEvenly,
                                         children: [
                                           Expanded(child: Container()),
                                           const Expanded(
@@ -862,7 +865,7 @@ class _Home_DashboardState extends State<Home_Dashboard> {
                                       SizedBox(height: 16),
                                       Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceEvenly,
+                                        MainAxisAlignment.spaceEvenly,
                                         children: [
                                           Expanded(child: Container()),
                                           Expanded(
@@ -973,10 +976,10 @@ class _Home_DashboardState extends State<Home_Dashboard> {
                                     fontSize: RequestConstant.Lable_Font_SIZE,
                                     fontWeight: FontWeight.bold,
                                     color:
-                                        dashboard_controller.main_List.value[index].cashinHand > 0
-                                            ? Colors.lightGreen
-                                            :
-                                        Colors.red,
+                                    dashboard_controller.main_List.value[index].cashinHand > 0
+                                        ? Colors.lightGreen
+                                        :
+                                    Colors.red,
                                   ),
                                 ),
                               ],
@@ -1036,13 +1039,13 @@ class _Home_DashboardState extends State<Home_Dashboard> {
                                     fontSize: RequestConstant.Lable_Font_SIZE,
                                     fontWeight: FontWeight.bold,
                                     color:
-                                        dashboard_controller
-                                            .main_List
-                                            .value[index]
-                                            .bankAmt >
-                                            0
-                                            ? Colors.lightGreen :
-                                        Colors.red,
+                                    dashboard_controller
+                                        .main_List
+                                        .value[index]
+                                        .bankAmt >
+                                        0
+                                        ? Colors.lightGreen :
+                                    Colors.red,
                                   ),
                                 ),
                               ],
@@ -1111,14 +1114,14 @@ class _Home_DashboardState extends State<Home_Dashboard> {
                                     fontSize: RequestConstant.Lable_Font_SIZE,
                                     fontWeight: FontWeight.bold,
                                     color:
-                                        dashboard_controller
-                                            .main_List
-                                            .value[index]
-                                            .supplierAmt >
-                                            0
-                                            ? Theme.of(context)
-                                            .primaryColor :
-                                        Colors.red,
+                                    dashboard_controller
+                                        .main_List
+                                        .value[index]
+                                        .supplierAmt >
+                                        0
+                                        ? Theme.of(context)
+                                        .primaryColor :
+                                    Colors.red,
                                   ),
                                 ),
                               ],
@@ -1197,14 +1200,14 @@ class _Home_DashboardState extends State<Home_Dashboard> {
                                     fontSize: RequestConstant.Lable_Font_SIZE,
                                     fontWeight: FontWeight.bold,
                                     color:
-                                        dashboard_controller
-                                            .main_List
-                                            .value[index]
-                                            .subContAmt >
-                                            0
-                                            ? Theme.of(context)
-                                            .primaryColor:
-                                        Colors.red,
+                                    dashboard_controller
+                                        .main_List
+                                        .value[index]
+                                        .subContAmt >
+                                        0
+                                        ? Theme.of(context)
+                                        .primaryColor:
+                                    Colors.red,
                                   ),
                                 ),
                               ],
@@ -1226,72 +1229,83 @@ class _Home_DashboardState extends State<Home_Dashboard> {
                       ),
                       const SizedBox(height: 14),
                       if (!AppClient.isPrahkurti && !AppClient.isAaraa)
-                      Container(
-                        margin: const EdgeInsets.only(left: 15),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 40,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).primaryColor,
-                                borderRadius: const BorderRadius.all(
-                                  Radius.circular(10),
+                        Container(
+                          margin: const EdgeInsets.only(left: 15),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).primaryColor,
+                                  borderRadius: const BorderRadius.all(
+                                    Radius.circular(10),
+                                  ),
+                                  // gradient: LinearGradient(
+                                  //   begin: Alignment.topLeft,
+                                  //   end: Alignment.bottomRight,
+                                  //   colors: [
+                                  //     purple,
+                                  //     blue,
+                                  //   ],
+                                  // ),
                                 ),
-                                // gradient: LinearGradient(
-                                //   begin: Alignment.topLeft,
-                                //   end: Alignment.bottomRight,
-                                //   colors: [
-                                //     purple,
-                                //     blue,
-                                //   ],
-                                // ),
+                                child: const Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.gps_fixed,
+                                      color: Colors.white,
+                                      size: 25,
+                                    )
+                                    // Image.asset('assets/images/ic_wallet.png',
+                                    //     width: 22),
+                                  ],
+                                ),
                               ),
-                              child: const Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.gps_fixed,
-                                    color: Colors.white,
-                                    size: 25,
-                                  )
-                                  // Image.asset('assets/images/ic_wallet.png',
-                                  //     width: 22),
-                                ],
+                              const SizedBox(width: 14),
+                              Text(
+                                'Pin Site Locations',
+                                style: subHeader,
                               ),
-                            ),
-                            const SizedBox(width: 14),
-                            Text(
-                              'Pin Site Locations',
-                              style: subHeader,
-                            ),
-                            const Spacer(),
-                            IconButton(
-                              onPressed: () async {
-                                await siteLocationController.getProjectName(
-                                    "0", "1");
-                                Get.to(() => const SiteLocationView(
-                                      allotedStatus: "0",
-                                      checkValue: "1",
-                                    ));
-                              },
-                              icon: Image.asset(
-                                'assets/images/ic_arrow.png',
-                                height: 24,
+                              const Spacer(),
+                              IconButton(
+                                onPressed: () async {
+                                  await siteLocationController.getProjectName(
+                                      "0", "1");
+                                  Get.to(() => const SiteLocationView(
+                                    allotedStatus: "0",
+                                    checkValue: "1",
+                                  ));
+                                },
+                                icon: Image.asset(
+                                  'assets/images/ic_arrow.png',
+                                  height: 24,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
                       const SizedBox(height: 20),
                     ],
                   );
                 },
               );},
-          )
+            )
 
         ),
       ),
+    );
+    return Platform.isAndroid
+        ? child
+        : UpgradeAlert(
+      cupertinoButtonTextStyle: const TextStyle(fontSize: 16),
+      dialogStyle: UpgradeDialogStyle.cupertino,
+      upgrader: _upgrader,
+      barrierDismissible: false,
+      showIgnore: false,
+      showLater: false,
+      child: child,
     );
   }
 }

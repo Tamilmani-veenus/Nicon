@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -6,7 +8,9 @@ import 'package:intl/intl.dart';
 import 'package:nicon/controller/labourDashboard_controller.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+import 'package:upgrader/upgrader.dart';
 import '../../commonpopup/labourAttendanceTable.dart';
+import '../../login/animation_signinpage/signin_page.dart';
 import '../../models/labourDashboard_model.dart';
 import '../../utilities/baseutitiles.dart';
 import 'dashboard.dart';
@@ -31,6 +35,9 @@ class _HomeScreenState extends State<HomeScreen>
 
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
   GlobalKey<RefreshIndicatorState>();
+
+  final _upgrader = Upgrader(debugLogging: true, durationUntilAlertAgain: const Duration(seconds: 10));
+
 
   @override
   void initState() {
@@ -89,6 +96,7 @@ class _HomeScreenState extends State<HomeScreen>
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
+      SignInPage.checkVersion(context);
       await labourDashboardController.getLabourDashboardDetails();
     });
   }
@@ -100,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
+    final Widget child = PopScope(
       canPop: false,
       onPopInvoked: (didPop) {
         if (didPop) return;
@@ -2334,6 +2342,17 @@ class _HomeScreenState extends State<HomeScreen>
           ),
         ),
       ),
+    );
+    return Platform.isAndroid
+        ? child
+        : UpgradeAlert(
+      cupertinoButtonTextStyle: const TextStyle(fontSize: 16),
+      dialogStyle: UpgradeDialogStyle.cupertino,
+      upgrader: _upgrader,
+      barrierDismissible: false,
+      showIgnore: false,
+      showLater: false,
+      child: child,
     );
   }
 

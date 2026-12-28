@@ -5,8 +5,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
 import 'package:nicon/splash/splash.dart';
-import 'package:permission_handler/permission_handler.dart';
-
+import 'package:upgrader/upgrader.dart';
 import '../login/animation_signinpage/signin_page.dart';
 import '../utilities/baseutitiles.dart';
 
@@ -26,6 +25,7 @@ class _InternetLostConnectionState extends State<InternetLostConnection> {
   late StreamSubscription _connectivitySubscription;
   bool? _isConnectionSuccessful;
 
+  final _upgrader = Upgrader(debugLogging: true, durationUntilAlertAgain: const Duration(seconds: 10));
 
   @override
   void initState() {
@@ -75,7 +75,7 @@ class _InternetLostConnectionState extends State<InternetLostConnection> {
   @override
   Widget build(BuildContext context) {
     ScreenUtil.init(context);
-    return Scaffold(
+    final Widget child = Scaffold(
       body: Container(
         height: ScreenUtil().screenHeight,
         width:  ScreenUtil().screenWidth,
@@ -107,35 +107,35 @@ class _InternetLostConnectionState extends State<InternetLostConnection> {
             const Text("Please check your internet connection...!", ),
             SizedBox(height:50.h,),
             // const Spacer(),
-          ElevatedButton(
-            onPressed: () async {
-              // Refresh connectivity before checking
-              final ConnectivityResult result =
-              await Connectivity().checkConnectivity();
+            ElevatedButton(
+              onPressed: () async {
+                // Refresh connectivity before checking
+                final ConnectivityResult result =
+                await Connectivity().checkConnectivity();
 
-              if (!mounted) return;
+                if (!mounted) return;
 
-              setState(() {
-                _connectivityResult = result;
-              });
+                setState(() {
+                  _connectivityResult = result;
+                });
 
-              debugPrint("Button Connectivity: $_connectivityResult");
+                debugPrint("Button Connectivity: $_connectivityResult");
 
-              if (_connectivityResult == ConnectivityResult.wifi ||
-                  _connectivityResult == ConnectivityResult.mobile) {
+                if (_connectivityResult == ConnectivityResult.wifi ||
+                    _connectivityResult == ConnectivityResult.mobile) {
 
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const Splash(),
-                  ),
-                );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const Splash(),
+                    ),
+                  );
 
-              } else {
-                BaseUtitiles.showToast("Still no internet connection");
-              }
-            },
-            // Keep your existing style and child
+                } else {
+                  BaseUtitiles.showToast("Still no internet connection");
+                }
+              },
+              // Keep your existing style and child
 
               style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
@@ -158,6 +158,17 @@ class _InternetLostConnectionState extends State<InternetLostConnection> {
           ],
         ),
       ),
+    );
+    return Platform.isAndroid
+        ? child
+        : UpgradeAlert(
+      cupertinoButtonTextStyle: const TextStyle(fontSize: 16),
+      dialogStyle: UpgradeDialogStyle.cupertino,
+      upgrader: _upgrader,
+      barrierDismissible: false,
+      showIgnore: false,
+      showLater: false,
+      child: child,
     );
   }
 }

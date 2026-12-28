@@ -8,9 +8,11 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:intl/intl.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+import 'package:upgrader/upgrader.dart';
 import '../../commonpopup/material_dash_view_all.dart';
 import '../../controller/logincontroller.dart';
 import '../../controller/material_dashboard_controller.dart';
+import '../../login/animation_signinpage/signin_page.dart';
 import '../../utilities/baseutitiles.dart';
 import 'dashboard.dart';
 
@@ -36,6 +38,8 @@ class _MaterialHomeScreenState extends State<MaterialHomeScreen> {
     {"key": "fy", "label": "This FY"},
     {"key": "lastfy", "label": "Last FY"},
   ];
+
+  final _upgrader = Upgrader(debugLogging: true, durationUntilAlertAgain: const Duration(seconds: 10));
 
   @override
   void initState() {
@@ -125,13 +129,14 @@ class _MaterialHomeScreenState extends State<MaterialHomeScreen> {
       },
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      SignInPage.checkVersion(context);
       selectFilterTab("today");
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
+    final Widget child = PopScope(
       canPop: false,
       onPopInvoked: (didPop) {
         if (didPop) return;
@@ -307,7 +312,7 @@ class _MaterialHomeScreenState extends State<MaterialHomeScreen> {
                         });
                       }
                     }),
-                     SizedBox(
+                    SizedBox(
                       height:!Platform.isAndroid?100: 60,
                     ),
                   ],
@@ -317,6 +322,17 @@ class _MaterialHomeScreenState extends State<MaterialHomeScreen> {
           ),
         ),
       ),
+    );
+    return Platform.isAndroid
+        ? child
+        : UpgradeAlert(
+      cupertinoButtonTextStyle: const TextStyle(fontSize: 16),
+      dialogStyle: UpgradeDialogStyle.cupertino,
+      upgrader: _upgrader,
+      barrierDismissible: false,
+      showIgnore: false,
+      showLater: false,
+      child: child,
     );
   }
 
