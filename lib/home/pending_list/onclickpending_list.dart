@@ -15379,7 +15379,7 @@ class _AdvanceReqAprovalState extends State<AdvanceReqAproval> {
                                                   pendingListController
                                                       .mainlist[index]
                                                       .projectName
-                                                      .toString(),
+                                                      ?? "-",
                                                   style: TextStyle(
                                                     color: Colors.black,
                                                   ),
@@ -22246,22 +22246,22 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                         itemBuilder: (context, index) {
                           return InkWell(
                             onTap: () async {
-                              if(widget.heading=="MACHINERY DPR APPROVAL PENDING") {
+                              if(widget.checkheading=="MACHINERY DPR APPROVAL PENDING") {
                                 await machineryDPRController.MaterialDPRList_EditApi(
                                     pendingListController
                                         .mainlist
                                         .value[index]
                                         .id,
-                                    widget.heading,"Approve",
+                                    widget.checkheading,"Approve",
                                     context);
                               }
-                              if(widget.heading=="MACHINERY BILL VERIFICATION PENDING" || widget.heading=="MACHINERY BILL APPROVAL PENDING") {
+                              else if(widget.checkheading=="MACHINERY BILL VERIFICATION PENDING" || widget.checkheading=="MACHINERY BILL APPROVAL PENDING") {
                                 await machineryBillController.MaterialBillEditApi(
                                     pendingListController
                                         .mainlist
                                         .value[index]
                                         .id,
-                                    widget.heading,widget.heading=="MACHINERY BILL VERIFICATION PENDING"? "Verify" :"Approve",
+                                    widget.checkheading,widget.checkheading=="MACHINERY BILL VERIFICATION PENDING"? "Verify" :"Approve",
                                     context);
                               }
                               else{
@@ -22275,12 +22275,12 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                                       .mainlist
                                       .value[index]
                                       .id!,
-                                  widget.heading,
+                                  widget.checkheading,
                                   context,
-                                  widget.heading ==
+                                  widget.checkheading ==
                                       "MACHINERY VERIFICATION PENDING"
                                       ? "Verify"
-                                      : widget.heading ==
+                                      : widget.checkheading ==
                                       "MACHINERY PRE APPROVAL PENDING"
                                       ? "Preapprove"
                                       : "approve",
@@ -22314,7 +22314,7 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                                                 Text(
                                                   pendingListController.mainlist
                                                       .value[index].reqOrdDate
-                                                       ?? pendingListController.mainlist
+                                                      ?? pendingListController.mainlist
                                                       .value[index].workDate ?? pendingListController.mainlist
                                                       .value[index].entryDate,
                                                   style: TextStyle(
@@ -22329,17 +22329,19 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                                           Container(
                                             margin: EdgeInsets.only(right: 10),
                                             child: Text(
-                                              pendingListController.mainlist
-                                                  .value[index].reqOrdNo.trim() ?? pendingListController.mainlist
-                                                  .value[index].workNo ?? pendingListController.mainlist
-                                                  .value[index].entryNo,
-                                              style: TextStyle(
-                                                  fontWeight: FontWeight.bold),
+                                              pendingListController.mainlist.value[index].reqOrdNo?.trim().isNotEmpty == true
+                                                  ? pendingListController.mainlist.value[index].reqOrdNo!.trim()
+                                                  : pendingListController.mainlist.value[index].workNo?.trim().isNotEmpty == true
+                                                  ? pendingListController.mainlist.value[index].workNo!.trim()
+                                                  : pendingListController.mainlist.value[index].entryNo ?? '',
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                             ),
                                           ),
                                         ],
                                       ),
-                                      if(widget.heading!="MACHINERY DPR APPROVAL PENDING" && widget.heading!="MACHINERY BILL VERIFICATION PENDING" && widget.heading!="MACHINERY BILL APPROVAL PENDING")Column(crossAxisAlignment: CrossAxisAlignment.start,
+                                      if(widget.checkheading!="MACHINERY DPR APPROVAL PENDING" && widget.checkheading!="MACHINERY BILL VERIFICATION PENDING" && widget.checkheading!="MACHINERY BILL APPROVAL PENDING")Column(crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           SizedBox(height: 10),
                                           Row(
@@ -22431,7 +22433,7 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                                         ],
                                       ),
                                       SizedBox(height: 10),
-                                      (widget.heading!="MACHINERY DPR APPROVAL PENDING" && widget.heading!="MACHINERY BILL VERIFICATION PENDING" && widget.heading!="MACHINERY BILL APPROVAL PENDING")?Row(
+                                      (widget.checkheading!="MACHINERY DPR APPROVAL PENDING" && widget.checkheading!="MACHINERY BILL VERIFICATION PENDING" && widget.checkheading!="MACHINERY BILL APPROVAL PENDING")?Row(
                                         children: <Widget>[
                                           Container(
                                             margin: EdgeInsets.only(
@@ -22480,13 +22482,13 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                                           Expanded(
                                               flex: 7,
                                               child: Text(
-                                                widget.heading=="MACHINERY BILL APPROVAL PENDING"?pendingListController
+                                                widget.checkheading=="MACHINERY BILL APPROVAL PENDING"?pendingListController
                                                     .mainlist
                                                     .value[index]
                                                     .SubcontName:pendingListController
-                                                  .mainlist
-                                                  .value[index]
-                                                  .SubcontractName,
+                                                    .mainlist
+                                                    .value[index]
+                                                    .SubcontractName,
                                                 style: TextStyle(
                                                   color: Colors.black,
                                                 ),
@@ -22515,13 +22517,13 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                                           Expanded(
                                               flex: 7,
                                               child: Text(
-                                                  widget.heading=="MACHINERY DPR APPROVAL PENDING"?pendingListController.mainlist
+                                                widget.checkheading=="MACHINERY DPR APPROVAL PENDING"?pendingListController.mainlist
                                                     .value[index].prepareby
-                                                    .toString():widget.heading=="MACHINERY BILL VERIFICATION PENDING" || widget.heading=="MACHINERY BILL APPROVAL PENDING"?pendingListController.mainlist
-                                                      .value[index].preparedName
-                                                      .toString():pendingListController.mainlist
-                                                      .value[index].createdByNamebill
-                                                      .toString(),
+                                                    .toString():widget.checkheading=="MACHINERY BILL VERIFICATION PENDING" || widget.checkheading=="MACHINERY BILL APPROVAL PENDING"?pendingListController.mainlist
+                                                    .value[index].preparedName
+                                                    .toString():pendingListController.mainlist
+                                                    .value[index].createdByNamebill
+                                                    .toString(),
                                                 style: TextStyle(
                                                   color: Colors.black,
                                                 ),
@@ -22560,16 +22562,16 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                                                 onTap: () {
                                                   pendingListController
                                                       .GetDetDetails(
-                                                      widget.heading=="MACHINERY DPR APPROVAL PENDING"?"MACHINERY DPR":widget.heading=="MACHINERY BILL VERIFICATION PENDING" || widget.heading=="MACHINERY BILL APPROVAL PENDING"?"MACHINERY BILL":"MACHINERY INDENT",
+                                                      widget.checkheading=="MACHINERY DPR APPROVAL PENDING"?"MACHINERY DPR":widget.checkheading=="MACHINERY BILL VERIFICATION PENDING" || widget.checkheading=="MACHINERY BILL APPROVAL PENDING"?"MACHINERY BILL":"MACHINERY INDENT",
                                                       pendingListController
                                                           .mainlist
                                                           .value[index]
                                                           .id!,
-                                                      widget.heading=="MACHINERY DPR APPROVAL PENDING"|| widget.heading=="MACHINERY BILL APPROVAL PENDING" ?pendingListController
+                                                      widget.checkheading=="MACHINERY DPR APPROVAL PENDING"|| widget.checkheading=="MACHINERY BILL APPROVAL PENDING" ?pendingListController
                                                           .mainlist
                                                           .value[index]
                                                           .workNo
-                                                          .toString():widget.heading=="MACHINERY BILL VERIFICATION PENDING" ?pendingListController
+                                                          .toString():widget.checkheading=="MACHINERY BILL VERIFICATION PENDING" ?pendingListController
                                                           .mainlist
                                                           .value[index]
                                                           .entryNo
@@ -22607,4 +22609,4 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
       ),
     );
   }
- }
+}

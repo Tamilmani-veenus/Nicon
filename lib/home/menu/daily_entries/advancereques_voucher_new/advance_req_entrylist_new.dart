@@ -380,7 +380,7 @@ class _AdvReq_Voucher_EntryList_newState extends State<AdvReq_Voucher_EntryList_
                                 child: Text(
                                   advanceReqVoucherController_new
                                       .entryList.value[index].projectName
-                                      .toString(),
+                                      ?? "-",
                                   style: TextStyle(
                                     color: Colors.black,
                                   ),
@@ -512,7 +512,7 @@ class _AdvReq_Voucher_EntryList_newState extends State<AdvReq_Voucher_EntryList_
                                                           Container(
                                                             margin: EdgeInsets.only(right: 10),
                                                             child: Text(
-                                                              advanceReqVoucherController_new.entryList.value[index].projectName.toString(),
+                                                              advanceReqVoucherController_new.entryList.value[index].projectName??"",
                                                               style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),
                                                             ),
                                                           ),

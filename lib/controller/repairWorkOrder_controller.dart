@@ -84,7 +84,7 @@ class RepairWorkOrderController extends GetxController{
         BaseUtitiles.showToast(response.message ?? 'Something went wrong..');
       }
     }else {
-        BaseUtitiles.showToast("Something Went Wrong...");
+      BaseUtitiles.showToast("Something Went Wrong...");
     }
   }
 
@@ -164,7 +164,6 @@ class RepairWorkOrderController extends GetxController{
 
     if (list != null) {
       if (list["success"] == true) {
-        clearDatas();
         BaseUtitiles.showToast(list["message"]);
         if (saveButton.value == RequestConstant.VERIFY ||
             saveButton.value == RequestConstant.APPROVAL) {
@@ -174,6 +173,7 @@ class RepairWorkOrderController extends GetxController{
           workOrderDirectController.workOrder_itemlistTable_Delete();
         }
         BaseUtitiles.popMultiple(context, count: 5);
+        clearDatas();
       } else {
         BaseUtitiles.showToast(list["message"] ?? 'Something went wrong..');
         BaseUtitiles.popMultiple(context, count: 2);
