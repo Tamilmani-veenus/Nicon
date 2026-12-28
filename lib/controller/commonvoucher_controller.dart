@@ -192,9 +192,9 @@ class CommonVoucherController extends GetxController{
 
   //---Payfor alert
 
-  Future getPayforList() async {
+  Future getPayforList({type}) async {
     getPayfordropDownvalue.value.clear();
-    final value = await CommonProvider.getPayforType();
+    final value = await CommonProvider.getPayforType(type);
     if (value != null) {
       if(value.success == true){
         if(value.result!.isNotEmpty){

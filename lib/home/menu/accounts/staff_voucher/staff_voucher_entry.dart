@@ -377,7 +377,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                             ),
                             onTap: () async {
                               await commonVoucherController
-                                  .getAccountTypeList();
+                                  .getAccountTypeList(type: "Staff Vou");
                               bottomsheetControllers.AccountType(
                                   context,
                                   commonVoucherController
@@ -702,7 +702,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                                   child: ConstIcons.payfor),
                             ),
                             onTap: () async {
-                              await commonVoucherController.getPayforList();
+                              await commonVoucherController.getPayforList(type: "Staff Vou");
                               bottomsheetControllers.Payfor(
                                   context,
                                   commonVoucherController

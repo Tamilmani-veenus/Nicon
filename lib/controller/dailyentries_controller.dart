@@ -778,7 +778,7 @@ class DailyEntriesController extends GetxController {
 
   /// Delete image.....
 
-  Future<bool> deletingImage(int imageId) async {
-    return await Inward_Pending_provider.deleteImageProvider(imageId, "DLR");
+  Future<bool> deletingImage(int imageId,String type) async {
+    return await Inward_Pending_provider.deleteImageProvider(imageId, type);
   }
 }

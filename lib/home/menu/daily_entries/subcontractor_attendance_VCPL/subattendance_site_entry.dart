@@ -4317,7 +4317,7 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
                                 dailyEntriesController.imageIds[index];
 
                             final isDeleted = await dailyEntriesController
-                                .deletingImage(imageId);
+                                .deletingImage(imageId,"DLR");
 
                             if (isDeleted) {
                               dailyEntriesController.gettingNetworkImages

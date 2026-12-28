@@ -8,6 +8,7 @@ import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:permission_handler/permission_handler.dart';
+import '../../controller/company_nmr_controller.dart';
 import '../../controller/dailyentries_controller.dart';
 import '../../controller/dailywrk_done_dpr_controller.dart';
 import '../../controller/dailywrk_done_dprnew_controller.dart';
@@ -37,6 +38,7 @@ class _CameraCapturePageState extends State<CameraCapturePage> with WidgetsBindi
   InwardPending_Controller inwardPendingcontroller = Get.put(InwardPending_Controller());
   StaffVoucher_Controller staffVoucher_Controller =
   Get.put(StaffVoucher_Controller());
+  CompanyNmrAttendanceController companyNmrAttendanceController = Get.put(CompanyNmrAttendanceController());
   CameraController? _controller;
   Future<void>? _initializeControllerFuture;
   List<CameraDescription> cameras = [];
@@ -86,6 +88,10 @@ class _CameraCapturePageState extends State<CameraCapturePage> with WidgetsBindi
     if(widget.fromScreen=="Subcontractor Attendance"){
       dailyEntriesController.imageFiles.add(file);
       newlyAddedIndex = dailyEntriesController.imageFiles.length - 1;
+    }
+    else if(widget.fromScreen=="Company NMR Attendance"){
+      companyNmrAttendanceController.imageFiles.add(file);
+      newlyAddedIndex = companyNmrAttendanceController.imageFiles.length - 1;
     }
     else if(widget.fromScreen=="DPR"){
       dailyWrkDone_DPR_Controller.imageFiles.add(file);
@@ -371,92 +377,6 @@ class _CameraCapturePageState extends State<CameraCapturePage> with WidgetsBindi
     }
   }
 
-  Future<void> takePictures() async {
-    if (_isCameraBusy) return;
-
-    setState(() => _isCameraBusy = true);
-
-    try {
-      await _initializeControllerFuture;
-      await _controller!.setFlashMode(FlashMode.off);
-
-      final image = await _controller!.takePicture();
-
-      final appDir = await getApplicationDocumentsDirectory();
-      final fileName = path.basename(image.path);
-      final originalFile = File(image.path);
-
-      final compressedFile = await FlutterImageCompress.compressAndGetFile(
-        originalFile.path,
-        '${appDir.path}/$fileName',
-        quality: 80,
-        minWidth: 1000,
-        minHeight: 1000,
-      );
-
-
-      if (compressedFile == null) {
-        debugPrint('Compression failed.');
-        return;
-      }
-
-      final watermarkedFile = await addWatermark(
-        File(compressedFile.path),
-        flip: isFrontCamera,
-      );
-
-      setState(() {
-        initial = true;
-        if(widget.fromScreen=="Punch In"){
-          punchInController.isSelect.value = true;
-          punchInController.imageFile.value = XFile(watermarkedFile.path);
-        }
-        else if(widget.fromScreen=="Punch Out"){
-          punchInController.isSelect.value = true;
-          punchInController.punchOutImageFile.value = XFile(watermarkedFile.path);
-        }
-        else if(widget.fromScreen=="Subcontractor Attendance"){
-          dailyEntriesController.imageFiles.add(watermarkedFile);
-          newlyAddedIndex = dailyEntriesController.imageFiles.length - 1;
-        }
-        else if(widget.fromScreen=="DPR"){
-          dailyWrkDone_DPR_Controller.imageFiles.add(watermarkedFile);
-          newlyAddedIndex = dailyWrkDone_DPR_Controller.imageFiles.length - 1;
-        }
-        else if(widget.fromScreen=="DPR-NEW"){
-          dailyWrkDone_DPRNEW_Controller.imageFiles.add(watermarkedFile);
-          newlyAddedIndex = dailyWrkDone_DPRNEW_Controller.imageFiles.length - 1;
-        }
-        else if(widget.fromScreen=="Site Voucher"){
-          siteVoucher_Controller.imageFiles.add(watermarkedFile);
-          newlyAddedIndex = siteVoucher_Controller.imageFiles.length - 1;
-        }
-        else if(widget.fromScreen=="Staff Voucher"){
-          staffVoucher_Controller.imageFiles.add(watermarkedFile);
-          newlyAddedIndex = staffVoucher_Controller.imageFiles.length - 1;
-        }
-        else if(widget.fromScreen=="Inward"){
-          inwardPendingcontroller.checkImgList.value = true;
-          inwardPendingcontroller.imageFiles.add(watermarkedFile);
-          newlyAddedIndex = inwardPendingcontroller.imageFiles.length - 1;
-          inwardPendingcontroller.count = inwardPendingcontroller.count + 1;
-          inwardPendingcontroller.pickedImageCount.value++;
-        }
-        else if(widget.fromScreen=="InwardAddButton"){
-          inwardPendingcontroller.imageFiles.add(watermarkedFile);
-          newlyAddedIndex = inwardPendingcontroller.imageFiles.length - 1;
-          inwardPendingcontroller.count = inwardPendingcontroller.count + 1;
-          inwardPendingcontroller.pickedImageCount.value++;
-        }
-      });
-    } catch (e) {
-      debugPrint("Error taking picture: $e");
-    }
-    finally {
-      setState(() => _isCameraBusy = false);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     if (_controller == null) {
@@ -477,6 +397,10 @@ class _CameraCapturePageState extends State<CameraCapturePage> with WidgetsBindi
         }
         else if (widget.fromScreen == "Subcontractor Attendance" && newlyAddedIndex != null) {
           dailyEntriesController.imageFiles.removeAt(newlyAddedIndex!);
+          newlyAddedIndex = null;
+        }
+        else if (widget.fromScreen == "Company NMR Attendance" && newlyAddedIndex != null) {
+          companyNmrAttendanceController.imageFiles.removeAt(newlyAddedIndex!);
           newlyAddedIndex = null;
         }
         else if (widget.fromScreen == "DPR" && newlyAddedIndex != null) {
@@ -640,6 +564,7 @@ class _CameraCapturePageState extends State<CameraCapturePage> with WidgetsBindi
                 if ((widget.fromScreen == "Punch In" && punchInController.imageFile.value != null) ||
                     (widget.fromScreen == "Punch Out" && punchInController.punchOutImageFile.value != null) ||
                     (widget.fromScreen == "Subcontractor Attendance" && dailyEntriesController.imageFiles != null) ||
+                    (widget.fromScreen == "Company NMR Attendance" && companyNmrAttendanceController.imageFiles != null) ||
                     (widget.fromScreen == "DPR" && dailyWrkDone_DPR_Controller.imageFiles.isNotEmpty) ||
                     (widget.fromScreen == "DPR-NEW" && dailyWrkDone_DPRNEW_Controller.imageFiles.isNotEmpty) ||
                     (widget.fromScreen == "Site Voucher" && siteVoucher_Controller.imageFiles.isNotEmpty) ||
@@ -660,6 +585,11 @@ class _CameraCapturePageState extends State<CameraCapturePage> with WidgetsBindi
                         else if(widget.fromScreen == "Subcontractor Attendance") {
                           if (dailyEntriesController.imageFiles.isNotEmpty) {
                             selectedImage = XFile(dailyEntriesController.imageFiles.last.path); // ✔ safe
+                          }
+                        }
+                        else if(widget.fromScreen == "Company NMR Attendance") {
+                          if (companyNmrAttendanceController.imageFiles.isNotEmpty) {
+                            selectedImage = XFile(companyNmrAttendanceController.imageFiles.last.path); // ✔ safe
                           }
                         }
                         else if(widget.fromScreen == "DPR") {
@@ -727,6 +657,10 @@ class _CameraCapturePageState extends State<CameraCapturePage> with WidgetsBindi
                                 }
                                 else if (widget.fromScreen == "Subcontractor Attendance" && newlyAddedIndex != null) {
                                   dailyEntriesController.imageFiles.removeAt(newlyAddedIndex!);
+                                  newlyAddedIndex = null;
+                                }
+                                else if (widget.fromScreen == "Company NMR Attendance" && newlyAddedIndex != null) {
+                                  companyNmrAttendanceController.imageFiles.removeAt(newlyAddedIndex!);
                                   newlyAddedIndex = null;
                                 }
                                 else if (widget.fromScreen == "DPR" && newlyAddedIndex != null) {
