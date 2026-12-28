@@ -20,7 +20,10 @@ import '../../../../controller/sitecontroller.dart';
 import '../../../../utilities/apiconstant.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/common_date_fields.dart';
+import '../../../../utilities/image_view.dart';
 import '../../../../utilities/requestconstant.dart';
+import '../../../punch_in_out/Image_galleryScreen.dart';
+import '../../../punch_in_out/camera_screen.dart';
 
 class Company_nmr_entryscreen extends StatefulWidget {
   final String heading;
@@ -70,6 +73,9 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
         await autoYearWiseNoController.AutoYearWiseNo("COMPANY NMR");
         companyNmrAttendanceController.Company_EntryNo.text =
             autoYearWiseNoController.companyNMR_autoYrsWise.value;
+        companyNmrAttendanceController.imageFiles.value = [];
+        companyNmrAttendanceController.gettingNetworkImages.value = [];
+        companyNmrAttendanceController.pickedImageCount.value = 0;
       }
 
       else if(companyNmrAttendanceController.saveButton.value == RequestConstant.RESUBMIT || companyNmrAttendanceController.saveButton.value == RequestConstant.APPROVAL) {
@@ -87,6 +93,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
           dailyEntriesController.Nmr_Rate.value = element.workType!;
           companyNmrAttendanceController.Company_EntryRemarks.text=element.remarks.toString();
         });
+        await companyNmrAttendanceController.gettingImage();
       }
       if (!mounted) return;
 
@@ -588,6 +595,202 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                     ),
                     SizedBox(
                         height: BaseUtitiles.getheightofPercentage(context, 1)),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 30, right: 30),
+                      child: Row(
+                        // mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  primary: Setmybackground,
+                                ),
+                                onPressed: () async {
+                                  if (_formkey.currentState!.validate()) {
+                                    companyNmrAttendanceController.getLabourList(
+                                        context,
+                                        subcontractorController
+                                            .selectedSubcontId.value);
+                                  }
+                                },
+                                child: Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Expanded(
+                                      flex: 2,
+                                      child: Icon(
+                                        Icons.add,
+                                        color: Theme.of(context).primaryColor,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Expanded(
+                                      flex: 8,
+                                      child: Text(
+                                        "Add Labour Details",
+                                        style: TextStyle(
+                                            color: Theme.of(context)
+                                                .primaryColor),
+                                      ),
+                                    ),
+                                  ],
+                                )),
+                          ),
+                          const SizedBox(
+                            width: 14,
+                          ),
+                          Expanded(
+                            child: ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  primary: Setmybackground,
+                                ),
+                                onPressed: () async {
+
+                                  if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (_) => CameraCapturePage(
+                                            fromScreen:
+                                            "Company NMR Attendance",
+                                          )),
+                                    );
+                                  } else {
+                                    showDialog(
+                                        context: context,
+                                        builder: (BuildContext context) {
+                                          return const ImageGalleryPopup_Alert(
+                                              imageUrl: "Company NMR");
+                                        });
+                                  }
+                                },
+                                child: Row(
+                                  mainAxisAlignment:
+                                  MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Icon(
+                                      Icons.add,
+                                      color: Theme.of(context).primaryColor,
+                                    ),
+                                    Text(
+                                      "Add Image",
+                                      style: TextStyle(
+                                          color:
+                                          Theme.of(context).primaryColor),
+                                    ),
+                                  ],
+                                )),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: height * 0.05),
+                    Obx(() {
+                      final allImages = [
+                        ...companyNmrAttendanceController.gettingNetworkImages,
+                        ...companyNmrAttendanceController.imageFiles,
+                      ];
+
+                      if (allImages.isEmpty) return SizedBox();
+                      return Container(
+                        height:
+                        BaseUtitiles.getheightofPercentage(context, 37),
+                        width:
+                        BaseUtitiles.getWidthtofPercentage(context, 95),
+                        child: Builder(
+                          builder: (context) {
+                            return GridView.builder(
+                              padding: const EdgeInsets.all(8),
+                              physics: const BouncingScrollPhysics(),
+                              gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                crossAxisSpacing: 8,
+                                mainAxisSpacing: 8,
+                                childAspectRatio: 1,
+                              ),
+                              itemCount: allImages.length,
+                              itemBuilder: (context, index) {
+                                final image = allImages[index];
+                                final isNetwork = image
+                                is String; // URL → network, File → local
+
+                                return Stack(
+                                  children: [
+                                    GestureDetector(
+                                      child: ClipRRect(
+                                        borderRadius:
+                                        BorderRadius.circular(10),
+                                        child: AspectRatio(
+                                          aspectRatio: 1,
+                                          child: isNetwork
+                                              ? Image.network(
+                                            "$image?time=${DateTime.now().millisecondsSinceEpoch}",
+                                            fit: BoxFit.cover,
+                                            width: double.infinity,
+                                          )
+                                              : Image.file(
+                                            image
+                                            as File, // 👈 cast to File
+                                            fit: BoxFit.cover,
+                                            width: double.infinity,
+                                          ),
+                                        ),
+                                      ),
+                                      onTap: () {
+                                        if (image is String) {
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      ImageViewPage(
+                                                        imageUrl:
+                                                        "$image?time=${DateTime.now().millisecondsSinceEpoch}",
+                                                        netUrl: true,
+                                                      )));
+                                        } else if (image is File) {
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      ImageViewPage(
+                                                        imagePath: image,
+                                                        netUrl: false,
+                                                      )));
+                                        }
+                                      },
+                                    ),
+                                    Positioned(
+                                      top: 4,
+                                      right: 4,
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          if (image is String) {
+                                            DeleteAlert(
+                                                context, index, "String");
+                                          } else if (image is File) {
+                                            DeleteAlert(
+                                                context, index, "File");
+                                          }
+                                        },
+                                        child: const CircleAvatar(
+                                          backgroundColor: Colors.red,
+                                          radius: 12,
+                                          child: Icon(Icons.close,
+                                              color: Colors.white, size: 16),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      );
+                    }),
+                    SizedBox(height: height),
                     Center(
                       child: SizedBox(
                         width: 220, // Fixed width
@@ -703,6 +906,82 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
       ),
     );
   }
+
+  Future DeleteAlert(BuildContext context, int index, itemType) async {
+    return await showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Alert!'),
+        content: const Text('Do you want to Delete?'),
+        actions: [
+          Container(
+            margin: const EdgeInsets.only(left: 20, right: 20),
+            child: IntrinsicHeight(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: TextButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        child: const Text("Cancel",
+                            style: TextStyle(
+                                color: Colors.grey,
+                                fontWeight: FontWeight.bold,
+                                fontSize: RequestConstant.Lable_Font_SIZE))),
+                  ),
+                  VerticalDivider(
+                    color: Colors.grey.shade400, //color of divider
+                    width: 5, //width space of divider
+                    thickness: 2, //thickness of divier line
+                    indent: 15, //Spacing at the top of divider.
+                    endIndent: 15, //Spacing at the bottom of divider.
+                  ),
+                  Expanded(
+                    child: TextButton(
+                        onPressed: () async {
+                          if (itemType == "String") {
+                            final imageId =
+                            companyNmrAttendanceController.imageIds[index];
+
+                            final isDeleted = await dailyEntriesController
+                                .deletingImage(imageId,"Company NMR");
+
+                            if (isDeleted) {
+                              companyNmrAttendanceController.gettingNetworkImages
+                                  .removeAt(index);
+                            }
+                          } else if (itemType == "File") {
+                            int localIndex = index -
+                                companyNmrAttendanceController
+                                    .gettingNetworkImages.length;
+                            if (localIndex >= 0 &&
+                                localIndex <
+                                    companyNmrAttendanceController.imageFiles.length) {
+                              setState(() {
+                                companyNmrAttendanceController.imageFiles
+                                    .removeAt(localIndex);
+                              });
+                            }
+                          }
+                          Navigator.pop(context);
+                        },
+                        child: const Text("Delete",
+                            style: TextStyle(
+                                color: Colors.red,
+                                fontWeight: FontWeight.bold,
+                                fontSize: RequestConstant.Lable_Font_SIZE))),
+                  )
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
 
   Future ResetAlert(BuildContext context) async {
     return await showDialog(

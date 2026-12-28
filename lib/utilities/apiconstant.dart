@@ -294,11 +294,15 @@ class ApiConstant {
   static String get GETCASHBOOK_STAFF => BASE_URL_CORE + "api/AccountsReports/getCashBookStaff";
   static String get GETACCOUNTTYPEDROPDOWNLIST => BASE_URL_CORE + "api/SiteVoucher/GetAccountType";
   static String get GETACCOUNTTYPEDROPDOWNLISTADVREQ => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvReqVocAccTypeDropDown";
+  static String get GETSTAFF_ACCOUNTTYPEDROPDOWNLIST => BASE_URL_CORE + "api/StaffVoucher/GetStaffVocAccType";
+
   static String get GetADVREQ_SITEWISEPAYMENTLIST => BASE_URL_CORE + "api/AdvanceReqVoucher/GetSupplierNdSubcontAdvanceReqVoucher";
   static String get GetSUPPLIER_MAT_RETURN => BASE_URL_CORE + "api/GenericMaster/GetSupplier";
   static String get GETPAYMODEDROPDOWNLIST => BASE_URL_CORE + "api/GenericMaster/GetPaymentMode";
   static String get GETPAYMENTDROPDOWNLIST => BASE_URL_CORE + "api/SiteVoucher/GetPaymentTypeDet";
   static String get GETPAYFORDROPDOWNLIST => BASE_URL_CORE + "api/SiteVoucher/GetAccountPayFor";
+  static String get GETSTAFF_PAYFORDROPDOWNLIST => BASE_URL_CORE + "api/StaffVoucher/GetAccountPayFor";
+
   static String get ACCOUNTNAMEDROPDWONLISTAPI => BASE_URL_CORE + "api/SiteVoucher/GetAccountName";
   static String get STAFFDROPDWONLISTAPI => BASE_URL_CORE + "api/StaffRequisition/GetStaffDd";
   static String get STAFFVOUSTAFFLISTAPI => BASE_URL_CORE + "api/StaffVoucher/GetAllStaffNameDropDown";
@@ -462,6 +466,7 @@ class ApiConstant {
   static String get GET_DLR_IMAGE_LIST => BASE_URL_CORE + "api/SubContLabourAttendance/GetDLRImageList";
   static String get GET_VOC_IMAGE_LIST => BASE_URL_CORE + "api/SiteVoucher/GetSiteVoucherImageList";
   static String get GET_STAFF_VOC_IMAGE_LIST => BASE_URL_CORE + "api/StaffVoucher/GetStaffVoucherImageList";
+  static String get GET_NMR_IMAGE_LIST => BASE_URL_CORE + "api/NMRLabourAttendance/GetNMRimagelist";
 
   static String get GET_DPR_IMAGE_LIST => BASE_URL_CORE + "api/SubContractorDailyWork/GetDPRImageList";
   static String get GETPUNCHREPORTSTAFF => BASE_URL_CORE + "api/GenericMaster/GetEmployee";
@@ -611,6 +616,7 @@ class ApiConstant {
   static String get DPR_IMAGE_DELETE => BASE_URL_CORE + "api/SubContractorDailyWork/DeleteDPRImage";
   static String get DELETE_MATERIALREQPREINDENT_ENTRYLIST_API => BASE_URL_CORE + "api/SiteRequest/DeletePreIndent";
   static String get DELETE_TERMSANDCONDITION => BASE_URL_CORE + "api/TermsAndCondition/DeleteTermsAndConditionSubcontractorWo";
+  static String get NMR_IMAGE_DELETE => BASE_URL_CORE + "api/NMRLabourAttendance/DeleteNMRImage";
 
 
   static String get ACCOUNTDELETION => BASE_URL_CORE + "api/IOSUser/DeleteAccount";

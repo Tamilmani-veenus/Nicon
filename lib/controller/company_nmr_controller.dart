@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nicon/controller/subcontcontroller.dart';
@@ -11,6 +12,7 @@ import '../db_services/companynmr_services.dart';
 import '../home/menu/daily_entries/company_nmr_attendance/company_nmr_entryscreen.dart';
 import '../home/menu/daily_entries/company_nmr_attendance/listpopup_alert.dart';
 import '../provider/companynmr_atdprovider.dart';
+import '../provider/inward_pending_provider.dart';
 import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
@@ -42,6 +44,12 @@ class CompanyNmrAttendanceController extends GetxController{
   RxString saveButton=RequestConstant.SUBMIT.obs;
   RxList Entrylist=[].obs;
   RxList pendingAllDatasList = [].obs;
+
+  var imageFiles = <File>[].obs;
+  var gettingNetworkImages = <String>[].obs;
+  List<int> imageIds = []; // store IDs for delete
+
+  RxInt pickedImageCount = 0.obs;
 
   late List<bool> isChecked;
 
@@ -184,6 +192,22 @@ class CompanyNmrAttendanceController extends GetxController{
     });
     var savedatas = await companyNMR_DetService.CompanyNMR_DetTable_Save(cmpnmrTableList);
     return Navigator.pop(context, savedatas);
+  }
+
+  Future<void> gettingImage() async {
+    gettingNetworkImages.clear();
+    imageIds.clear();
+    imageFiles.clear();
+    final value =
+    await Inward_Pending_provider.gettingImageProvider(attendId!, "company nmr");
+    if (value != null) {
+      for (int i = 0; i < value!.length; i++) {
+        gettingNetworkImages.add(value[i].url.toString());
+        imageIds.add(value[i].id);
+      }
+    } else {
+      BaseUtitiles.showToast('Something went wrong..');
+    }
   }
 
   Future getcmpNMRTablesDatas() async {

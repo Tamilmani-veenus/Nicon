@@ -37,7 +37,7 @@ class _StatusAlertState extends State<StatusAlert> {
               Container(
                 margin: const EdgeInsets.only(top: 10),
                 width: BaseUtitiles.getWidthtofPercentage(context, 80),
-                height: BaseUtitiles.getheightofPercentage(context,15),
+                height: BaseUtitiles.getheightofPercentage(context,companyNmrAttendanceController.labourStatusList.length > 4 ? 18 : 15),
                 child: ListView.builder(
                     itemCount: companyNmrAttendanceController.labourStatusList.length,
                     itemBuilder: (BuildContext context, int index) {
@@ -83,5 +83,4 @@ class _StatusAlertState extends State<StatusAlert> {
       ),
     );
   }
-
 }

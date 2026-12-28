@@ -286,6 +286,7 @@ class Inward_Pending_provider {
           type=="siteVoucher"?"${ApiConstant.GET_VOC_IMAGE_LIST}?id=$Id":
           type=="staffVoucher"?"${ApiConstant.GET_STAFF_VOC_IMAGE_LIST}?id=$Id":
           type == "DPR" ? "${ApiConstant.GET_DPR_IMAGE_LIST}?id=$Id":
+          type=="company nmr"?"${ApiConstant.GET_NMR_IMAGE_LIST}?id=$Id":
           "${ApiConstant.GET_DLR_IMAGE_LIST}?id=$Id");
       print('API Response: ${value}');
       return gettingImageFromJson(value);
@@ -307,6 +308,7 @@ class Inward_Pending_provider {
           type=="siteVoucher"?"${ApiConstant.SITE_VOC_IMAGE_DELETE }?Id=$imageId":
           type=="staffVoucher"?"${ApiConstant.STAFF_VOC_IMAGE_DELETE }?Id=$imageId":
           type=="DPR"?"${ApiConstant.DPR_IMAGE_DELETE }?id=$imageId":
+          type=="Company NMR"?"${ApiConstant.NMR_IMAGE_DELETE}?imgId=$imageId":
           "${ApiConstant.DELETE_DLR_IMAGE_API }?imgId=$imageId");
 
       final Map<String, dynamic> decoded = jsonDecode(response);

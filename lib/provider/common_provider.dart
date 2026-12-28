@@ -506,7 +506,7 @@ class CommonProvider {
 
   static Future<AccountTypeReponse?> getAccountType(type) async {
     try {
-      final value = await ApiManager.getAPICall(type=="AdvReq"?ApiConstant.GETACCOUNTTYPEDROPDOWNLISTADVREQ:ApiConstant.GETACCOUNTTYPEDROPDOWNLIST);
+      final value = await ApiManager.getAPICall(type=="AdvReq"?ApiConstant.GETACCOUNTTYPEDROPDOWNLISTADVREQ:type=="Staff Vou" ? ApiConstant.GETSTAFF_ACCOUNTTYPEDROPDOWNLIST:ApiConstant.GETACCOUNTTYPEDROPDOWNLIST);
       return accountTypeReponseFromJson(value);
     } catch (e) {
       print("Error == $e");
@@ -534,9 +534,9 @@ class CommonProvider {
     }
   }
 
-  static Future<PayforReponse?> getPayforType() async {
+  static Future<PayforReponse?> getPayforType(type) async {
     try {
-      final value = await ApiManager.getAPICall(ApiConstant.GETPAYFORDROPDOWNLIST);
+      final value = await ApiManager.getAPICall(type == "Staff Vou" ? ApiConstant.GETSTAFF_PAYFORDROPDOWNLIST : ApiConstant.GETPAYFORDROPDOWNLIST);
       return payforReponseFromJson(value);
     } catch (e) {
       print("Error == $e");
