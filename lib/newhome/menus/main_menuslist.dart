@@ -208,6 +208,9 @@ class _MainManusListState extends State<MainManusList> {
       case "Repair Work Order":
         return FontAwesomeIcons.screwdriverWrench;
 
+      case "Repair Bill":
+        return FontAwesomeIcons.filePen;
+
       default:
         return Icons.apps_rounded;
     }
@@ -232,7 +235,8 @@ class _MainManusListState extends State<MainManusList> {
       "Labour Creation",
       "Staff Voucher",
       "Cash Book/Staff",
-      "Repair Work Order"
+      "Repair Work Order",
+      "Repair Bill"
     };
     return fontAwesomeMenus.contains(name) ? 20 : 25;
   }

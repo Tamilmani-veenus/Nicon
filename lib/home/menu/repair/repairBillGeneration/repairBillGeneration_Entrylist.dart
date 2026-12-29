@@ -431,7 +431,7 @@ class _RepairBillGeneration_EntrylistState_Site
                                     Expanded(
                                         flex: 8,
                                         child: Text(
-                                          repairBillGenerationController.repairBill_entryList.value[index].subContractorName.toString(),
+                                          repairBillGenerationController.repairBill_entryList.value[index].supplierName.toString(),
                                           style: TextStyle(
                                             color: Colors.black,
                                           ),
@@ -448,7 +448,7 @@ class _RepairBillGeneration_EntrylistState_Site
                                     Expanded(
                                         flex: 4,
                                         child: Text(
-                                          "From Date",
+                                          "Bill Amount",
                                           style: TextStyle(
                                             fontWeight: FontWeight.bold,
                                             color: Colors.black,),
@@ -456,7 +456,7 @@ class _RepairBillGeneration_EntrylistState_Site
                                     Expanded(
                                         flex: 8,
                                         child: Text(
-                                          repairBillGenerationController.repairBill_entryList.value[index].fromWorkDate.toString(),
+                                          repairBillGenerationController.repairBill_entryList.value[index].billAmount.toString(),
                                           style: TextStyle(
                                             color: Colors.black,
                                           ),
@@ -473,7 +473,7 @@ class _RepairBillGeneration_EntrylistState_Site
                                     Expanded(
                                         flex: 4,
                                         child: Text(
-                                          "To Date",
+                                          "Net Amount",
                                           style: TextStyle(
                                             fontWeight: FontWeight.bold,
                                             color: Colors.black,),
@@ -481,7 +481,7 @@ class _RepairBillGeneration_EntrylistState_Site
                                     Expanded(
                                         flex: 8,
                                         child: Text(
-                                          repairBillGenerationController.repairBill_entryList.value[index].toWorkDate.toString(),
+                                          repairBillGenerationController.repairBill_entryList.value[index].netPayAmount.toString(),
                                           style: TextStyle(
                                             color: Colors.black,),
                                         )),
@@ -497,7 +497,7 @@ class _RepairBillGeneration_EntrylistState_Site
                                     Expanded(
                                         flex: 4,
                                         child: Text(
-                                          "Preparedby",
+                                          "Prepared By",
                                           style: TextStyle(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.black),
@@ -505,7 +505,7 @@ class _RepairBillGeneration_EntrylistState_Site
                                     Expanded(
                                         flex: 8,
                                         child: Text(
-                                          repairBillGenerationController.repairBill_entryList.value[index].createdName.toString(),
+                                          repairBillGenerationController.repairBill_entryList.value[index].createdByName.toString(),
                                           style: TextStyle(color: Colors.black),
                                         )),
                                   ],

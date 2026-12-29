@@ -243,6 +243,7 @@ class ApiConstant {
   static String get GET_MAC_BILL_ADD_LESS => BASE_URL_CORE + "api/SubContractorMachineryBill/GetMachineryWorkOrderAddLess";
   static String get GET_DIRECTBILL_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorWorkQty/GetAllSubContractorWorkQty";
   static String get GET_BOQBILL_ENTRY_LIST => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetAllSubContractorWorkQty";
+  static String get GET_REPAIRBILL_ENTRY_LIST => BASE_URL_CORE + "api/RepairBillGeneration/GetAllRepairWorkQty";
   static String get GET_MANPOWER_ENTRY_LIST => BASE_URL_CORE + "api/ManPower/GetAllManPower";
   static String get GET_MANPOWER_LEVEL3_LIST => BASE_URL_CORE + "api/ManPower/GetLevel3ItemManPower";
   static String get GET_LEVEL3_MRN_LIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetLevel3itemforMRN";
@@ -584,6 +585,7 @@ class ApiConstant {
   static String get DELETE_DIRECTBILL_API => BASE_URL_CORE + "api/SubContractorWorkQty/DeleteSubContractorWorkQty";
   static String get DELETE_WORKORDERDIRECT_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/DeleteWorkOrder";
   static String get DELETE_WORKORDER_BOQ_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/DeleteWorkOrder";
+  static String get DELETE_REPAIRBILL_API => BASE_URL_CORE + "api/RepairBillGeneration/DeleteSubContractorWorkQty";
 
   static String get DELETE_REPAIR_WORKORDER_API => BASE_URL_CORE + "api/RepairWorkOrder/DeleteWorkOrderRepair";
 
