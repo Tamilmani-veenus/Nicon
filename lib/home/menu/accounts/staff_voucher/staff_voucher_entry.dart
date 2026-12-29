@@ -377,7 +377,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                             ),
                             onTap: () async {
                               await commonVoucherController
-                                  .getAccountTypeList(type: "Staff Vou");
+                                  .getAccountTypeList(type: "staff");
                               bottomsheetControllers.AccountType(
                                   context,
                                   commonVoucherController

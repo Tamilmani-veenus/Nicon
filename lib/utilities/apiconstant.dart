@@ -294,7 +294,7 @@ class ApiConstant {
   static String get GETCASHBOOK_STAFF => BASE_URL_CORE + "api/AccountsReports/getCashBookStaff";
   static String get GETACCOUNTTYPEDROPDOWNLIST => BASE_URL_CORE + "api/SiteVoucher/GetAccountType";
   static String get GETACCOUNTTYPEDROPDOWNLISTADVREQ => BASE_URL_CORE + "api/AdvanceReqVoucher/GetAdvReqVocAccTypeDropDown";
-  static String get GETSTAFF_ACCOUNTTYPEDROPDOWNLIST => BASE_URL_CORE + "api/StaffVoucher/GetStaffVocAccType";
+  static String get GETACCOUNTTYPE_STAFF_VOUCHER => BASE_URL_CORE + "api/StaffVoucher/GetStaffVocAccType";
 
   static String get GetADVREQ_SITEWISEPAYMENTLIST => BASE_URL_CORE + "api/AdvanceReqVoucher/GetSupplierNdSubcontAdvanceReqVoucher";
   static String get GetSUPPLIER_MAT_RETURN => BASE_URL_CORE + "api/GenericMaster/GetSupplier";

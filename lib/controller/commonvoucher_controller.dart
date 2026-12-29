@@ -66,7 +66,7 @@ class CommonVoucherController extends GetxController{
     if (value != null) {
       if (value.success == true) {
         if (value.result!.isNotEmpty) {
-          if (AppClient.isRKCPL) {
+          if (AppClient.isRKCPL && type=="AdvReq") {
             if (vocType == "P") {
               getdropDownvalue.value = value.result!
                   .where((element) =>
@@ -80,10 +80,6 @@ class CommonVoucherController extends GetxController{
             }
           } else {
             getdropDownvalue.value = value.result!;
-          }
-
-          if (getdropDownvalue.isEmpty) {
-            BaseUtitiles.showToast("No Record Found..");
           }
         } else {
           BaseUtitiles.showToast("No Record Found..");

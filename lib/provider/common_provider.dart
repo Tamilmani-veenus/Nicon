@@ -506,7 +506,7 @@ class CommonProvider {
 
   static Future<AccountTypeReponse?> getAccountType(type) async {
     try {
-      final value = await ApiManager.getAPICall(type=="AdvReq"?ApiConstant.GETACCOUNTTYPEDROPDOWNLISTADVREQ:type=="Staff Vou" ? ApiConstant.GETSTAFF_ACCOUNTTYPEDROPDOWNLIST:ApiConstant.GETACCOUNTTYPEDROPDOWNLIST);
+      final value = await ApiManager.getAPICall(type=="AdvReq"?ApiConstant.GETACCOUNTTYPEDROPDOWNLISTADVREQ:type=="staff"?ApiConstant.GETACCOUNTTYPE_STAFF_VOUCHER:ApiConstant.GETACCOUNTTYPEDROPDOWNLIST);
       return accountTypeReponseFromJson(value);
     } catch (e) {
       print("Error == $e");
