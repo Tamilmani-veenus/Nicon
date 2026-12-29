@@ -93,6 +93,7 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
           dailyEntriesController.Nmr_Rate.value = element.workType!;
           companyNmrAttendanceController.Company_EntryRemarks.text=element.remarks.toString();
         });
+        if(AppClient.isRishi && AppClient.isAaraa)
         await companyNmrAttendanceController.gettingImage();
       }
       if (!mounted) return;
@@ -595,6 +596,44 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                     ),
                     SizedBox(
                         height: BaseUtitiles.getheightofPercentage(context, 1)),
+                    if(!AppClient.isAaraa && !AppClient.isRishi)...[
+                      Center(
+                        child: SizedBox(
+                          width: 220, // Fixed width
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Setmybackground,
+                            ),
+                            onPressed: () async {
+                              if (_formkey.currentState!.validate()) {
+                                companyNmrAttendanceController.getLabourList(
+                                    context,
+                                    subcontractorController
+                                        .selectedSubcontId.value);
+                              }
+                            },
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.add,
+                                  color: Theme.of(context).primaryColor,
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  "Add Labour Details",
+                                  style: TextStyle(
+                                    color: Theme.of(context).primaryColor,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    SizedBox(height: height)]
+                    else...[
                     Padding(
                       padding: const EdgeInsets.only(left: 30, right: 30),
                       child: Row(
@@ -790,43 +829,8 @@ class _Company_nmr_entryscreenState extends State<Company_nmr_entryscreen> {
                         ),
                       );
                     }),
-                    SizedBox(height: height),
-                    Center(
-                      child: SizedBox(
-                        width: 220, // Fixed width
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Setmybackground,
-                          ),
-                          onPressed: () async {
-                            if (_formkey.currentState!.validate()) {
-                              companyNmrAttendanceController.getLabourList(
-                                  context,
-                                  subcontractorController
-                                      .selectedSubcontId.value);
-                            }
-                          },
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.add,
-                                color: Theme.of(context).primaryColor,
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                "Add Labour Details",
-                                style: TextStyle(
-                                  color: Theme.of(context).primaryColor,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: height),
+                    SizedBox(height: height)],
+
                   ],
                 ),
               ),

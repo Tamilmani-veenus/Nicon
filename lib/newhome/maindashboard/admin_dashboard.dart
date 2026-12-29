@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -6,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:nicon/utilities/apiconstant.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
+import 'package:upgrader/upgrader.dart';
 import 'dart:math' as math;
 import '../../commonpopup/adminDashViewAllScreen.dart';
 import '../../controller/admin_dashboard_controller.dart';
@@ -26,6 +28,8 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
   late TooltipBehavior _tooltipBehavior;
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
   GlobalKey<RefreshIndicatorState>();
+
+  final _upgrader = Upgrader(debugLogging: true, durationUntilAlertAgain: const Duration(seconds: 10));
 
   @override
   void initState() {
@@ -54,7 +58,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return  WillPopScope(
+    final Widget child = WillPopScope(
       onWillPop: () => showExit_Popup(context),
       child: SafeArea(
         top: false,
@@ -274,7 +278,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                             height: 10,
                           ),
                           if(!AppClient.isPrahkurti && !AppClient.isAaraa)
-                          _pinSiteLocationCard(context),
+                            _pinSiteLocationCard(context),
 
                           if(AppClient.isNicon)
                             punchAttendanceCard(context),
@@ -441,9 +445,9 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                                                       Text(
                                                         "PO: ₹${item.poValue!}",
                                                         style: TextStyle(
-                                                          fontWeight: FontWeight.w800,
-                                                          fontSize: 13,
-                                                          color: Theme.of(context).primaryColor
+                                                            fontWeight: FontWeight.w800,
+                                                            fontSize: 13,
+                                                            color: Theme.of(context).primaryColor
                                                         ),
                                                       ),
                                                     ],
@@ -1526,13 +1530,13 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Obx(()=> Text(adminDashboardController.boqProgressTableList.length >= 2
-                                          ? "Top 2 Active Projects"
-                                          : adminDashboardController.boqProgressTableList.length == 1
-                                          ? "Top 1 Active Project"
-                                          : "Top Active Project",
-                                        style: TextStyle(
-                                            fontSize: 14, fontWeight: FontWeight.bold),
-                                      ),
+                                        ? "Top 2 Active Projects"
+                                        : adminDashboardController.boqProgressTableList.length == 1
+                                        ? "Top 1 Active Project"
+                                        : "Top Active Project",
+                                      style: TextStyle(
+                                          fontSize: 14, fontWeight: FontWeight.bold),
+                                    ),
                                     ),
                                     Obx(
                                           () => Visibility(
@@ -1880,6 +1884,17 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
           ),
         ),
       ),
+    );
+    return Platform.isAndroid
+        ? child
+        : UpgradeAlert(
+      cupertinoButtonTextStyle: const TextStyle(fontSize: 16),
+      dialogStyle: UpgradeDialogStyle.cupertino,
+      upgrader: _upgrader,
+      barrierDismissible: false,
+      showIgnore: false,
+      showLater: false,
+      child: child,
     );
   }
 

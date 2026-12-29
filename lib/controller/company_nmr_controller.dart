@@ -343,48 +343,114 @@ class CompanyNmrAttendanceController extends GetxController{
 
   //----- SAVE AND UPDATE Button----
   Future SaveAPI(BuildContext context, int id) async {
-    await Future.delayed(const Duration(seconds:0));
-    String body = cmpNmrSaveReqModelToJson(CmpNmrSaveReqModel(
-      id: id,
-      nmrLabourAttendanceNo: Company_EntryNo.text,
-      nmrLabourAttendanceDate: Company_EntryDate.text,
-      projectId: projectController.selectedProjectId.value,
-      siteId: siteController.selectedsiteId.value,
-      subContractorId: subcontractorController.selectedSubcontId.value,
-      billStatus: "N",
-      workType: dailyEntriesController.Nmr_Rate.value,
-      remarks: Company_EntryRemarks.text,
-      createdBy: int.tryParse(loginController.EmpId()),
-      createdDt: BaseUtitiles().convertToUtcIso(Company_EntryDate.text),
-      approveStatus: saveButton.value == RequestConstant.APPROVAL ?"Y":"N",
-      approvedBy: int.tryParse(loginController.EmpId()),
-      approveDt: BaseUtitiles().convertToUtcIso(Company_EntryDate.text),
-      nmrLbrattendDetLink: attendanceListDet(id),
-    ));
+    await Future.delayed(const Duration(seconds: 0));
 
-    final decodedJson = jsonDecode(body);
+    if (AppClient.isAaraa || AppClient.isRishi) {
+      // Aaraa and Rishi
+      CmpNmrSaveReqModel formdata = CmpNmrSaveReqModel(
+        id: id,
+        nmrLabourAttendanceNo: Company_EntryNo.text,
+        nmrLabourAttendanceDate: Company_EntryDate.text,
+        projectId: projectController.selectedProjectId.value,
+        siteId: siteController.selectedsiteId.value,
+        subContractorId: subcontractorController.selectedSubcontId.value,
+        billStatus: "N",
+        workType: dailyEntriesController.Nmr_Rate.value,
+        remarks: Company_EntryRemarks.text.isEmpty
+            ? "-"
+            : Company_EntryRemarks.text,
+        createdBy: int.tryParse(loginController.EmpId()),
+        createdDt: BaseUtitiles().convertToUtcIso(Company_EntryDate.text),
+        approveStatus:
+        saveButton.value == RequestConstant.APPROVAL ? "Y" : "N",
+        approvedBy: int.tryParse(loginController.EmpId()),
+        approveDt: BaseUtitiles().convertToUtcIso(Company_EntryDate.text),
+        nmrLbrattendDetLink: attendanceListDet(id),
+      );
 
-    const JsonEncoder encoder = JsonEncoder.withIndent('  ');
-    final prettyJson = encoder.convert(decodedJson);
+      final Map<String, dynamic> jsonData = formdata.toJson();
 
-    debugPrint(prettyJson, wrapWidth: 1024);
+      print("========== FORM DATA ==========");
 
-    final list = await CompanyNmrAttendance_Provider.SaveEntryScreenAPI(body, id,context);
-    if (list != null ) {
-      if(list["success"] == true){
-        BaseUtitiles.showToast(list["message"]);
-        clearDatas();
-        await getCompanyEntryList();
-        BaseUtitiles.popMultiple(context, count: 3);
-      }
-      else {
-        BaseUtitiles.showToast(list["message"] ?? 'Something went wrong..');
+      jsonData.forEach((key, value) {
+        if (key == 'NMRLbrattendDetLink' && value is List) {
+          for (int i = 0; i < value.length; i++) {
+            final details = value[i] as Map<String, dynamic>;
+
+            details.forEach((detailKey, detailValue) {
+              print('NMRLbrattendDetLink[$i].$detailKey: $detailValue');
+            });
+          }
+        } else {
+          print('$key: $value');
+        }
+      });
+
+      print("========== END FORM DATA ==========");
+
+      final list = await CompanyNmrAttendance_Provider.SaveEntryScreenAPIWithImages(
+          formdata, imageFiles);
+
+      if (list != null) {
+        if (list["success"] == true) {
+          BaseUtitiles.showToast(list["message"]);
+          clearDatas();
+          await getCompanyEntryList();
+          BaseUtitiles.popMultiple(context, count: 3);
+        } else {
+          BaseUtitiles.showToast(
+              list["message"] ?? 'Something went wrong..');
+          BaseUtitiles.popMultiple(context, count: 2);
+        }
+      } else {
+        BaseUtitiles.showToast("Something went wrong..");
         BaseUtitiles.popMultiple(context, count: 2);
       }
-    }
-    else {
-      BaseUtitiles.showToast("Something went wrong..");
-      BaseUtitiles.popMultiple(context, count: 2);
+    } else {
+      // Other companies - existing save logic
+      String body = cmpNmrSaveReqModelToJson(CmpNmrSaveReqModel(
+        id: id,
+        nmrLabourAttendanceNo: Company_EntryNo.text,
+        nmrLabourAttendanceDate: Company_EntryDate.text,
+        projectId: projectController.selectedProjectId.value,
+        siteId: siteController.selectedsiteId.value,
+        subContractorId: subcontractorController.selectedSubcontId.value,
+        billStatus: "N",
+        workType: dailyEntriesController.Nmr_Rate.value,
+        remarks: Company_EntryRemarks.text,
+        createdBy: int.tryParse(loginController.EmpId()),
+        createdDt: BaseUtitiles().convertToUtcIso(Company_EntryDate.text),
+        approveStatus:
+        saveButton.value == RequestConstant.APPROVAL ? "Y" : "N",
+        approvedBy: int.tryParse(loginController.EmpId()),
+        approveDt: BaseUtitiles().convertToUtcIso(Company_EntryDate.text),
+        nmrLbrattendDetLink: attendanceListDet(id),
+      ));
+
+      final decodedJson = jsonDecode(body);
+      const JsonEncoder encoder = JsonEncoder.withIndent('  ');
+      final prettyJson = encoder.convert(decodedJson);
+
+      debugPrint(prettyJson, wrapWidth: 1024);
+
+      final list = await CompanyNmrAttendance_Provider
+          .SaveEntryScreenAPI(body, id, context);
+
+      if (list != null) {
+        if (list["success"] == true) {
+          BaseUtitiles.showToast(list["message"]);
+          clearDatas();
+          await getCompanyEntryList();
+          BaseUtitiles.popMultiple(context, count: 3);
+        } else {
+          BaseUtitiles.showToast(
+              list["message"] ?? 'Something went wrong..');
+          BaseUtitiles.popMultiple(context, count: 2);
+        }
+      } else {
+        BaseUtitiles.showToast("Something went wrong..");
+        BaseUtitiles.popMultiple(context, count: 2);
+      }
     }
   }
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:new_version_plus/new_version_plus.dart';
+import 'package:upgrader/upgrader.dart';
 import '../../controller/accountsettings_controller.dart';
 import '../../controller/logincontroller.dart';
 import '../../signalr_service.dart';
@@ -43,6 +44,7 @@ class _SignInPageState extends State<SignInPage> {
   LoginController loginController = Get.put(LoginController());
   AccountSetingController accountSetingController = Get.put(AccountSetingController());
 
+  final _upgrader = Upgrader(debugLogging: true, durationUntilAlertAgain: const Duration(seconds: 10));
 
   final kInnerDecoration = BoxDecoration(
     color: Colors.white,
@@ -69,7 +71,7 @@ class _SignInPageState extends State<SignInPage> {
   @override
   Widget build(BuildContext context) {
     ScreenUtil.init(context);
-    return WillPopScope(
+    final Widget child = WillPopScope(
       onWillPop: () =>showExit_Popup(context),
       child: SafeArea(
         top: false,
@@ -197,7 +199,7 @@ class _SignInPageState extends State<SignInPage> {
                           prefixIcon: IconButton(
                             icon: Icon(
                               _isObscure?Icons.visibility_off:
-                                   Icons.visibility,
+                              Icons.visibility,
                               color: Colors.indigo,
                             ),
                             onPressed: () {
@@ -304,6 +306,17 @@ class _SignInPageState extends State<SignInPage> {
           ),
         ),
       ),
+    );
+    return Platform.isAndroid
+        ? child
+        : UpgradeAlert(
+      cupertinoButtonTextStyle: const TextStyle(fontSize: 16),
+      dialogStyle: UpgradeDialogStyle.cupertino,
+      upgrader: _upgrader,
+      barrierDismissible: false,
+      showIgnore: false,
+      showLater: false,
+      child: child,
     );
   }
 }
