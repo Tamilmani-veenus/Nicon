@@ -21,14 +21,14 @@ class ApiConfig {
     if (liveEndpoint != null) {
 
       APIURL = "${liveEndpoint}ERPNEW/";
-      WebURL = "${liveEndpoint}erpnewUi2/";
+      WebURL = "${liveEndpoint}erpnewui/";
 
     } else {
 
       APIURL = DEFAULT_BASE_URL;
       WebURL = DEFAULT_BASE_URL.replaceAll(
         "NiconAPI/",
-        "erpnewUi2/",
+        "erpnewui/",
       );
     }
 
@@ -199,6 +199,7 @@ class ApiConstant {
   static String get GETINWARDREPORTSLISTAPI => BASE_URL_CORE + "api/MaterialInward/GetInwardRepViewListMas";
   static String get GETREQTRACKERLISTAPI => BASE_URL_CORE + "api/AdminReports/MRNRequestTracker";
   static String get GETDPRLISTAPI => BASE_URL_CORE + "api/DailyEntriesReports/GetDPRNewReportMasMob";
+  static String get GETSUB_BILLOVERALL_LISTAPI => BASE_URL_CORE + "api/DailyEntriesReports/SubcontractorBillSummaryReportMobile";
   static String get GETONCLICK_PENDINGLISTAPI => BASE_URL_CORE + "api/CommonFile/GetPendingRecords";
   static String get MRNONITEMSELCT => BASE_URL_CORE + "api/MaterialReqOrdMas/GetAllMRNReportViewListDet";
   static String get INWARDONITEMSELCT => BASE_URL_CORE + "api/MaterialInward/GetInwardReportViewListDet";
