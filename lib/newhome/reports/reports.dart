@@ -138,6 +138,20 @@ class _Reports_screenState extends State<Reports_screen> {
                                         .mobileMenuName ==
                                         'Punch Report'
                                         ? fingerprintOutlined
+                                    :menuController
+                                        .reportListDatas
+                                        .value[
+                                    index]
+                                        .mobileMenuName ==
+                                        'Subcontractor Bill Details - Reports'
+                                        ? Icons.receipt_outlined
+                                        :menuController
+                                        .reportListDatas
+                                        .value[
+                                    index]
+                                        .mobileMenuName ==
+                                        'SubContractor - Bill Summary OverAll'
+                                        ? Icons.description
                                         : menuController.reportListDatas.value[index].mobileMenuName ==
                                         'MRN - Request Tracker'
                                         ? Icons.track_changes
@@ -168,7 +182,7 @@ class _Reports_screenState extends State<Reports_screen> {
                               context,
                               MaterialPageRoute(
                                   builder: (BuildContext context) =>
-                                      MRN_ReqTracker_Report()));
+                                      MRN_ReqTracker_Report(heading: menuController.reportListDatas.value[index].menuName)));
                         }
 
                         if (menuController.reportListDatas.value[index]
@@ -219,6 +233,16 @@ class _Reports_screenState extends State<Reports_screen> {
                               MaterialPageRoute(
                                   builder: (BuildContext context) =>
                                       DPRReport(heading: menuController.reportListDatas.value[index].menuName)));
+                        }
+
+                        if (menuController.reportListDatas.value[index]
+                            .mobileMenuName ==
+                            'SubContractor - Bill Summary OverAll') {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (BuildContext context) =>
+                                      MRN_ReqTracker_Report(heading: menuController.reportListDatas.value[index].menuName)));
                         }
                         if (menuController.reportListDatas.value[index]
                             .mobileMenuName ==
