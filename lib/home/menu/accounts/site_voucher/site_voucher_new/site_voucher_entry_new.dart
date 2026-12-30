@@ -15,6 +15,7 @@ import '../../../../../controller/bottomsheet_Controllers.dart';
 import '../../../../../controller/commonvoucher_controller.dart';
 import '../../../../../controller/dailyentries_controller.dart';
 import '../../../../../controller/logincontroller.dart';
+import '../../../../../controller/mrn_request_indent_controller.dart';
 import '../../../../../controller/nmrweeklybill_controller.dart';
 import '../../../../../controller/projectcontroller.dart';
 import '../../../../../controller/sitecontroller.dart';
@@ -53,6 +54,7 @@ class _SiteVoucher_EntryScreenState extends State<SiteVoucher_EntryScreen> {
   LoginController loginController = Get.put(LoginController());
   BottomsheetControllers bottomsheetControllers =
       Get.put(BottomsheetControllers());
+  MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
 
 
   @override
@@ -60,6 +62,8 @@ class _SiteVoucher_EntryScreenState extends State<SiteVoucher_EntryScreen> {
     // TODO: implement initState
     var duration = const Duration(seconds: 0);
     Future.delayed(duration, () async {
+      await mrn_request_controller.getCheckApprovalLevel();
+
       if (siteVoucher_Controller.SaveButton.value == RequestConstant.SUBMIT) {
         siteVoucher_Controller.gettingNetworkImages.value = [];
         siteVoucher_Controller.imageFiles.value = [];
@@ -85,7 +89,8 @@ class _SiteVoucher_EntryScreenState extends State<SiteVoucher_EntryScreen> {
         await autoYearWiseNoController.AutoYearWiseNo("SITE VOUCHER");
         siteVoucher_Controller.AutoYearwiseSiteVoc.text =
             autoYearWiseNoController.SiteVoucher_autoYrsWise.value;
-      } else if (siteVoucher_Controller.SaveButton.value == RequestConstant.RESUBMIT || siteVoucher_Controller.SaveButton.value == RequestConstant.APPROVAL) {
+      }
+      else if (siteVoucher_Controller.SaveButton.value == RequestConstant.RESUBMIT || siteVoucher_Controller.SaveButton.value == RequestConstant.APPROVAL) {
         await siteVoucher_Controller.gettingImage();
         siteVoucher_Controller.Sitevoucher_EditListApiValue.forEach((element) {
           siteVoucher_Controller.VocID = element.id;
@@ -1011,7 +1016,13 @@ class _SiteVoucher_EntryScreenState extends State<SiteVoucher_EntryScreen> {
                             onPressed: () async {
                               if (_formKey.currentState!.validate()) {
                                 _formKey.currentState!.save();
-                                if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                // if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                if (mrn_request_controller.checkApprovalLevelData.any(
+                                      (element) =>
+                                  element["screenName"] == "IssitevocGallery" &&
+                                      element["isApproval"] == false
+                                ))
+                                {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(

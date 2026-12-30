@@ -489,7 +489,11 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
                       ),
                     ),
 
-                    if (mrn_request_controller.checkApprovalLevelData.isNotEmpty && (mrn_request_controller.checkApprovalLevelData[0]["isPreApproval"] ?? false)) Container(
+                    if (mrn_request_controller.checkApprovalLevelData.any(
+                          (element) =>
+                      element["screenName"] == "MRN" &&
+                          element["isPreApproval"] == true,
+                    )) Container(
                       margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                       child: Card(
                         shape: RoundedRectangleBorder(
@@ -524,7 +528,11 @@ class _MrnfinalEntryScreenState extends State<MrnfinalEntryScreen> {
                       ),
                     ),
 
-                    if (mrn_request_controller.checkApprovalLevelData.isNotEmpty && (mrn_request_controller.checkApprovalLevelData[0]["isVerification"] ?? false))
+                    if (mrn_request_controller.checkApprovalLevelData.any(
+                          (element) =>
+                      element["screenName"] == "MRN" &&
+                          element["isVerification"] == true,
+                    ))
                       Container(
                       margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                       child: Card(

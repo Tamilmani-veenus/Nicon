@@ -345,7 +345,7 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                           children: [
                             Expanded(
                                 flex: 2,
-                                child: Text("Company Name",style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
+                                child: Text("Company",style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
 
                             Expanded(
                               flex: 3,
@@ -360,7 +360,7 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                           children: [
                             Expanded(
                                 flex: 2,
-                                child: Text("Project Name",style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
+                                child: Text("Project",style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
 
                             Expanded(
                               flex: 3,
@@ -375,7 +375,7 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                           children: [
                             Expanded(
                                 flex: 2,
-                                child: Text("Subcontractor Name",style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
+                                child: Text("Subcontractor",style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
 
                             Expanded(
                               flex: 3,

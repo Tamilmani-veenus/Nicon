@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../../../../../app_theme/app_colors.dart';
 import '../../../../controller/inward_pending_controller.dart';
+import '../../../../controller/mrn_request_indent_controller.dart';
 import '../../../../controller/projectcontroller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../utilities/apiconstant.dart';
@@ -31,6 +32,7 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
   ProjectController projectController = Get.put(ProjectController());
   SiteController siteController = Get.put(SiteController());
   final ScrollController _scrollController = ScrollController();
+  MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
 
   @override
   void dispose() {
@@ -103,7 +105,13 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
                           ),
                         ),
                         onTap: () async {
-                          if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                          // if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                          if (mrn_request_controller.checkApprovalLevelData.any(
+                                  (element) =>
+                              element["screenName"] == "IsinwardGallery" &&
+                                  element["isApproval"] == false
+                          ))
+                          {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -673,7 +681,12 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
                     ),
                   ),
                   onTap: () async {
-                    if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                    // if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                    if (mrn_request_controller.checkApprovalLevelData.any(
+                            (element) =>
+                        element["screenName"] == "IsinwardGallery" &&
+                            element["isApproval"] == false
+                    )){
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -696,7 +709,12 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
                   padding: EdgeInsets.only(left: 16.4, bottom: 24.r),
                   child: GestureDetector(
                     onTap: () async {
-                      if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                      // if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                      if (mrn_request_controller.checkApprovalLevelData.any(
+                              (element) =>
+                          element["screenName"] == "IsinwardGallery" &&
+                              element["isApproval"] == false
+                      )){
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -774,7 +792,12 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
                     ),
                   ),
                   onTap: () async {
-                    if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                    // if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                    if (mrn_request_controller.checkApprovalLevelData.any(
+                            (element) =>
+                        element["screenName"] == "IsinwardGallery" &&
+                            element["isApproval"] == false
+                    )){
                       Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -944,7 +967,12 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Inward_Itemlist> {
       padding: EdgeInsets.only(left: 16.4, bottom: 24.r),
       child: GestureDetector(
         onTap: () async {
-          if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+          // if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+          if (mrn_request_controller.checkApprovalLevelData.any(
+                  (element) =>
+              element["screenName"] == "IsinwardGallery" &&
+                  element["isApproval"] == false
+          )){
             Navigator.push(
               context,
               MaterialPageRoute(

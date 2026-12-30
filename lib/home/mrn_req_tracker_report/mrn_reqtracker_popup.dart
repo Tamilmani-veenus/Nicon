@@ -41,13 +41,24 @@ class MrnReqTrackerPopup extends StatelessWidget {
   // ---------------------------------------------------------------
   // 1) From ReqTrackResult (your existing logic, unchanged)
   // ---------------------------------------------------------------
+
   factory MrnReqTrackerPopup.fromTrack({
     Key? key,
     required ReqTrackResult list,
     required List approvalLevelList,
   }) {
-    bool level(int i, String k) =>
-        approvalLevelList.length > i && approvalLevelList[i][k] == true;
+
+    // Get approval configuration using screenName
+    bool level(String screenName, String k) {
+      final data = approvalLevelList.firstWhere(
+            (element) =>
+        element["screenName"].toString().trim().toLowerCase() ==
+            screenName.trim().toLowerCase(),
+        orElse: () => {},
+      );
+
+      return data[k] == true;
+    }
 
     bool anyStatusNotY() =>
         list.mrnVerifyStatus != "Y" ||
@@ -58,43 +69,115 @@ class MrnReqTrackerPopup extends StatelessWidget {
             list.quoteVerifyStatus != "Y" ||
             list.quoteApproveStatus != "Y";
 
-    TrackerStep step(String title, dynamic date, dynamic time, dynamic by) {
+    TrackerStep step(
+        String title,
+        dynamic date,
+        dynamic time,
+        dynamic by,
+        ) {
       final d = _c(date), t = _c(time), b = _c(by);
-      final cancelled = (title == "PO Made" || title == "Inward" || anyStatusNotY()) &&
-          d == null &&
-          t == null &&
-          b == null;
+
+      final cancelled =
+          (title == "PO Made" || title == "Inward" || anyStatusNotY()) &&
+              d == null &&
+              t == null &&
+              b == null;
+
       return TrackerStep(
-          title: title, date: d, time: t, by: b, isCancelled: cancelled);
+        title: title,
+        date: d,
+        time: t,
+        by: b,
+        isCancelled: cancelled,
+      );
     }
 
     final steps = <TrackerStep>[
-      step("MRN Made", list.mrnDate, list.mrnTime, list.mrnPreparedBy),
-      if (level(0, "isVerification"))
-        step("MRN Verified", list.verifyDate, list.verifyTime, list.verifyBy),
-      if (level(0, "isPreApproval"))
-        step("MRN Pre-Approved", list.preAppovedDate, list.preApprovedTime,
-            list.preApprovedBy),
-      if (level(0, "isApproval"))
-        step("MRN Final Approved", list.approveDate, list.approvedTime,
-            list.approvedBy),
+      step(
+        "MRN Made",
+        list.mrnDate,
+        list.mrnTime,
+        list.mrnPreparedBy,
+      ),
+
+      if (level("MRN", "isVerification"))
+        step(
+          "MRN Verified",
+          list.verifyDate,
+          list.verifyTime,
+          list.verifyBy,
+        ),
+
+      if (level("MRN", "isPreApproval"))
+        step(
+          "MRN Pre-Approved",
+          list.preAppovedDate,
+          list.preApprovedTime,
+          list.preApprovedBy,
+        ),
+
+      if (level("MRN", "isApproval"))
+        step(
+          "MRN Final Approved",
+          list.approveDate,
+          list.approvedTime,
+          list.approvedBy,
+        ),
+
       if (list.quoteNo != "-" && list.mrnApproveType == "Q") ...[
-        step("Quote Made", list.quoteCreatedDate, list.quoteCreatedTime,
-            list.quoteCreatedByName),
-        if (level(5, "isVerification"))
-          step("Quote Verified", list.quoteVerifyDate, list.quoteVerifyTime,
-              list.quoteVerifyByName),
-        if (level(5, "isApproval"))
-          step("Quote Approved", list.quoteApproveDate, list.quoteApprovedTime,
-              list.quoteApprovedByName),
+        step(
+          "Quote Made",
+          list.quoteCreatedDate,
+          list.quoteCreatedTime,
+          list.quoteCreatedByName,
+        ),
+
+        if (level("Quote", "isVerification"))
+          step(
+            "Quote Verified",
+            list.quoteVerifyDate,
+            list.quoteVerifyTime,
+            list.quoteVerifyByName,
+          ),
+
+        if (level("Quote", "isApproval"))
+          step(
+            "Quote Approved",
+            list.quoteApproveDate,
+            list.quoteApprovedTime,
+            list.quoteApprovedByName,
+          ),
       ],
-      step("PO Made", list.poDate, list.poTime, list.poBy),
-      if (level(1, "isVerification"))
-        step("PO Verified", list.poVerifyDate, list.poVerifyTime,
-            list.poVerifyBy),
-      if (level(1, "isApproval"))
-        step("PO Approved", list.poAppDate, list.poApprovedTime, list.poAppBy),
-      step("Inward", list.inwardDate, list.grnCreatedTime, list.inwardBy),
+
+      step(
+        "PO Made",
+        list.poDate,
+        list.poTime,
+        list.poBy,
+      ),
+
+      if (level("PO", "isVerification"))
+        step(
+          "PO Verified",
+          list.poVerifyDate,
+          list.poVerifyTime,
+          list.poVerifyBy,
+        ),
+
+      if (level("PO", "isApproval"))
+        step(
+          "PO Approved",
+          list.poAppDate,
+          list.poApprovedTime,
+          list.poAppBy,
+        ),
+
+      step(
+        "Inward",
+        list.inwardDate,
+        list.grnCreatedTime,
+        list.inwardBy,
+      ),
     ];
 
     return MrnReqTrackerPopup._(
@@ -106,9 +189,11 @@ class MrnReqTrackerPopup extends StatelessWidget {
     );
   }
 
+
   // ---------------------------------------------------------------
   // 2) From TransferModel (abstract screen)
   // ---------------------------------------------------------------
+
   factory MrnReqTrackerPopup.fromTransfer({
     Key? key,
     required TransferModel transfer,
@@ -118,17 +203,27 @@ class MrnReqTrackerPopup extends StatelessWidget {
   }) {
     final t = transfer;
 
-    bool level(int i, String k) =>
-        approvalLevelList.length > i && approvalLevelList[i][k] == true;
+    // Get approval configuration using screenName
+    bool level(String screenName, String k) {
+      final data = approvalLevelList.firstWhere(
+            (element) =>
+        element["screenName"].toString().trim().toLowerCase() ==
+            screenName.trim().toLowerCase(),
+        orElse: () => {},
+      );
 
-    bool enabled(int i, String k, List<dynamic> values) =>
+      return data[k] == true;
+    }
+
+    bool enabled(String screenName, String k, List<dynamic> values) =>
         approvalLevelList.isNotEmpty
-            ? level(i, k)
+            ? level(screenName, k)
             : values.any((v) => _c(v) != null);
 
     TrackerStep step(String title,
         {dynamic no, dynamic date, dynamic time, dynamic by, dynamic extra}) {
       final n = _c(no), d = _c(date), tm = _c(time), b = _c(by);
+
       return TrackerStep(
         title: title,
         no: n,
@@ -140,48 +235,137 @@ class MrnReqTrackerPopup extends StatelessWidget {
       );
     }
 
-    final mv = [t.mrnVerifydate, t.mrnVerifyTime, t.mrnVerifiedBy];
-    final mp = [t.mrnPreApproveDate, t.mrnPreApproveTime, t.mrnPreApprovedby];
-    final ma = [t.mrnApprovedDate, t.mrnApprovedTime, t.mrnApprovedBy];
-    final qv = [t.quoteVerifyDate, t.quoteVerifyTime, t.quoteVerifyByName];
-    final qa = [t.quoteApprovedDt, t.quoteApprovedTime, t.quoteApproveName];
-    final pv = [t.poVerifyDate, t.poVerifyTime, t.poVerifyById];
-    final pa = [t.poApprovedDate, t.poApprovedTime, t.poApprovedBy];
+    final mv = [
+      t.mrnVerifydate,
+      t.mrnVerifyTime,
+      t.mrnVerifiedBy
+    ];
+
+    final mp = [
+      t.mrnPreApproveDate,
+      t.mrnPreApproveTime,
+      t.mrnPreApprovedby
+    ];
+
+    final ma = [
+      t.mrnApprovedDate,
+      t.mrnApprovedTime,
+      t.mrnApprovedBy
+    ];
+
+    final qv = [
+      t.quoteVerifyDate,
+      t.quoteVerifyTime,
+      t.quoteVerifyByName
+    ];
+
+    final qa = [
+      t.quoteApprovedDt,
+      t.quoteApprovedTime,
+      t.quoteApproveName
+    ];
+
+    final pv = [
+      t.poVerifyDate,
+      t.poVerifyTime,
+      t.poVerifyById
+    ];
+
+    final pa = [
+      t.poApprovedDate,
+      t.poApprovedTime,
+      t.poApprovedBy
+    ];
 
     final steps = <TrackerStep>[
-      step("MRN Made",
-          date: t.mrnCreatedDate, time: t.mrnCreatedTime, by: t.mrnPreparedby),
-      if (enabled(0, "isVerification", mv))
-        step("MRN Verified", date: mv[0], time: mv[1], by: mv[2]),
-      if (enabled(0, "isPreApproval", mp))
-        step("MRN Pre-Approved", date: mp[0], time: mp[1], by: mp[2]),
-      if (enabled(0, "isApproval", ma))
-        step("MRN Final Approved", date: ma[0], time: ma[1], by: ma[2]),
+      step(
+        "MRN Made",
+        date: t.mrnCreatedDate,
+        time: t.mrnCreatedTime,
+        by: t.mrnPreparedby,
+      ),
+
+      if (enabled("MRN", "isVerification", mv))
+        step(
+          "MRN Verified",
+          date: mv[0],
+          time: mv[1],
+          by: mv[2],
+        ),
+
+      if (enabled("MRN", "isPreApproval", mp))
+        step(
+          "MRN Pre-Approved",
+          date: mp[0],
+          time: mp[1],
+          by: mp[2],
+        ),
+
+      if (enabled("MRN", "isApproval", ma))
+        step(
+          "MRN Final Approved",
+          date: ma[0],
+          time: ma[1],
+          by: ma[2],
+        ),
+
       if (_c(t.quoteNo) != null) ...[
-        step("Quote Made",
-            no: t.quoteNo,
-            date: t.quoteCreatedDate,
-            time: t.quoteCreatedTime,
-            by: t.quoteCreatedName),
-        if (enabled(5, "isVerification", qv))
-          step("Quote Verified", date: qv[0], time: qv[1], by: qv[2]),
-        if (enabled(5, "isApproval", qa))
-          step("Quote Approved", date: qa[0], time: qa[1], by: qa[2]),
+        step(
+          "Quote Made",
+          no: t.quoteNo,
+          date: t.quoteCreatedDate,
+          time: t.quoteCreatedTime,
+          by: t.quoteCreatedName,
+        ),
+
+        if (enabled("Quote", "isVerification", qv))
+          step(
+            "Quote Verified",
+            date: qv[0],
+            time: qv[1],
+            by: qv[2],
+          ),
+
+        if (enabled("Quote", "isApproval", qa))
+          step(
+            "Quote Approved",
+            date: qa[0],
+            time: qa[1],
+            by: qa[2],
+          ),
       ],
-      step("PO Made",
-          no: t.purchaseOrdNo,
-          date: t.poCreatedDate,
-          time: t.poTime,
-          by: t.poPreparedby),
-      if (enabled(1, "isVerification", pv))
-        step("PO Verified", date: pv[0], time: pv[1], by: pv[2]),
-      if (enabled(1, "isApproval", pa))
-        step("PO Approved", date: pa[0], time: pa[1], by: pa[2]),
-      step("Inward",
-          no: t.inwardno,
-          date: t.inwardDate ?? t.grnCreatedDate,
-          time: t.grnCreatedTime,
-          by: t.inwPreparedby),
+
+      step(
+        "PO Made",
+        no: t.purchaseOrdNo,
+        date: t.poCreatedDate,
+        time: t.poTime,
+        by: t.poPreparedby,
+      ),
+
+      if (enabled("PO", "isVerification", pv))
+        step(
+          "PO Verified",
+          date: pv[0],
+          time: pv[1],
+          by: pv[2],
+        ),
+
+      if (enabled("PO", "isApproval", pa))
+        step(
+          "PO Approved",
+          date: pa[0],
+          time: pa[1],
+          by: pa[2],
+        ),
+
+      step(
+        "Inward",
+        no: t.inwardno,
+        date: t.inwardDate ?? t.grnCreatedDate,
+        time: t.grnCreatedTime,
+        by: t.inwPreparedby,
+      ),
     ];
 
     return MrnReqTrackerPopup._(

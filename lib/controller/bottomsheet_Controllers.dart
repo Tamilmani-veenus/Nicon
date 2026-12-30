@@ -3825,6 +3825,8 @@ class BottomsheetControllers {
                         ),
                         onTap: () async {
                           if(type=="mrnReqTracker" || type=="cashbook"){
+                            reportsController.subBillOverAllList.value=[];
+
                             reportsController.companyName.text=list[index]["companyName"].toString();
                             reportsController.selectedCompanyId.value=list[index]["id"]?? 0;
                             reportsController.salaryMonthName.text = "--ALL--";
