@@ -676,7 +676,7 @@ class _Subcont_Nmr_EntryScreenState_Site
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => Bill_Generation_Itemlist()));
+                                  builder: (context) => Bill_Generation_Itemlist(heading: "Bill Generation Direct Item Lists",)));
                         }
                     },
                   ),

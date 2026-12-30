@@ -1,9 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:nicon/controller/comman_controller.dart';
 
 import '../../../../constants/ui_constant/icons_const.dart';
 import '../../../../controller/billgenerationdirect_controller.dart';
+import '../../../../controller/bottomsheet_Controllers.dart';
 import '../../../../controller/subcontcontroller.dart';
 import '../../../../utilities/requestconstant.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +14,8 @@ import '../../../../utilities/baseutitiles.dart';
 import 'bill_generation_deduction.dart';
 
 class Bill_Generation_Itemlist extends StatefulWidget {
-  const Bill_Generation_Itemlist({Key? key}) : super(key: key);
+  final String heading;
+  const Bill_Generation_Itemlist({Key? key,required this.heading}) : super(key: key);
 
   @override
   State<Bill_Generation_Itemlist> createState() =>
@@ -24,6 +27,9 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
       Get.put(BillGenerationDirectController());
   SubcontractorController subcontractorController =
   Get.put(SubcontractorController());
+  CommanController commanController = Get.put(CommanController());
+  BottomsheetControllers bottomsheetControllers = Get.put(BottomsheetControllers());
+
 
   @override
   void initState() {
@@ -53,8 +59,8 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        "Bill Generation Direct Item Lists",
+                      Text(
+                        widget.heading,
                         style: TextStyle(
                             fontSize: RequestConstant.Heading_Font_SIZE,
                             fontWeight: FontWeight.bold),
@@ -85,7 +91,8 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                       child: TextFormField(
                         controller: billGenerationDirectController.itemDescController,
                         cursorColor: Colors.black,
-                        readOnly: subcontractorController.selectedWorkOrderId.value!=0,
+                        readOnly:  widget.heading != "Repair Bill Item Lists" &&
+                            subcontractorController.selectedWorkOrderId.value != 0,
                         style: const TextStyle(color: Colors.black),
                         decoration: const InputDecoration(
                           floatingLabelBehavior: FloatingLabelBehavior.always,
@@ -135,7 +142,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                 controller: billGenerationDirectController
                                     .itemUnitController,
                                 cursorColor: Colors.black,
-                                readOnly: subcontractorController.selectedWorkOrderId.value!=0,
+                                readOnly: widget.heading == "Repair Bill Item Lists" && subcontractorController.selectedWorkOrderId.value== 0 ? true : false,
                                 style: const TextStyle(color: Colors.black),
                                 decoration: const InputDecoration(
                                   floatingLabelBehavior: FloatingLabelBehavior.always,
@@ -158,6 +165,15 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                     return '\u26A0 Enter user name';
                                   }
                                   return null;
+                                },
+                                onTap: () async {
+                                  if (widget.heading == "Repair Bill Item Lists") {
+                                    await commanController.getScaleList();
+                                    await bottomsheetControllers.ScaleName(
+                                      context,
+                                      commanController.getAllScale.value,
+                                    );
+                                  }
                                 },
                                 onChanged: (value) {
                                   billGenerationDirectController.itemUnitController.value =
@@ -199,7 +215,8 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                 controller: billGenerationDirectController
                                     .itemQuantityController,
                                 cursorColor: Colors.black,
-                                readOnly: subcontractorController.selectedWorkOrderId.value!=0,
+                                readOnly:  widget.heading != "Repair Bill Item Lists" &&
+                                    subcontractorController.selectedWorkOrderId.value != 0,
                                 style: const TextStyle(color: Colors.black),
                                 decoration: const InputDecoration(
                                   floatingLabelBehavior: FloatingLabelBehavior.always,
@@ -253,7 +270,9 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                 ],
                                 controller: billGenerationDirectController
                                     .itemRateController,
-                                readOnly: subcontractorController.selectedWorkOrderId.value!=0,                                cursorColor: Colors.black,
+                                readOnly:  widget.heading != "Repair Bill Item Lists" &&
+                                    subcontractorController.selectedWorkOrderId.value != 0,
+                                cursorColor: Colors.black,
                                 style: const TextStyle(color: Colors.black),
                                 decoration: const InputDecoration(
                                   floatingLabelBehavior: FloatingLabelBehavior.always,
@@ -369,9 +388,6 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: <Widget>[
-
-
-
                 InkWell(
                   child: Container(
                     margin: const EdgeInsets.only(left: 20, right: 20),
@@ -396,12 +412,11 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) =>  Bill_Generation_direct_deduction()));
+                              builder: (context) =>  Bill_Generation_direct_deduction(heading:
+                              widget.heading == "Bill Generation Direct Item Lists" ? "Bill Generation Direct Deduction" : "Repair Bill Deduction",)));
                     });
                   },
                 ),
-
-                // ),
               ],
             ),
           ),
@@ -454,7 +469,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
 
                       const SizedBox(width: 10),
 
-                      if (subcontractorController.selectedWorkOrderId.value == 0)
+                      if (widget.heading == "Repair Bill Item Lists" || subcontractorController.selectedWorkOrderId.value == 0)
                         InkWell(
                           borderRadius: BorderRadius.circular(20),
                           onTap: () {
@@ -595,7 +610,9 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                             height: BaseUtitiles.getheightofPercentage(context, 4),
                             child: TextFormField(
                                 onTap: (){
-                                  if(billGenerationDirectController.itemlist_ListQtyController[index].text != "" && billGenerationDirectController.itemlist_ListQtyController[index].text != "0" && billGenerationDirectController.itemlist_ListQtyController[index].text != "0.0"){
+                                  if(billGenerationDirectController.itemlist_ListQtyController[index].text != ""
+                                      && billGenerationDirectController.itemlist_ListQtyController[index].text != "0"
+                                      && billGenerationDirectController.itemlist_ListQtyController[index].text != "0.0"){
                                     return;
                                   } else {
                                       billGenerationDirectController.itemlist_ListQtyController[index].text = "";
@@ -626,7 +643,8 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                       borderRadius: const BorderRadius.all(Radius.circular(10))),
                                 ),
                               onChanged: (value) async {
-                                await billGenerationDirectController.itemListclickChanged();
+                                  await billGenerationDirectController.itemListclickChanged(widget.heading);
+
                               }),
                           )),
                     ],
@@ -648,7 +666,7 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                           child: SizedBox(
                             height: BaseUtitiles.getheightofPercentage(context, 4),
                             child: TextFormField(
-                                readOnly: subcontractorController.selectedWorkOrderId.value!=0,
+                                readOnly: widget.heading != "Repair Bill Item Lists" ? subcontractorController.selectedWorkOrderId.value!=0 : false,
                                 onTap: (){
                                   if(billGenerationDirectController.itemlist_ListRateController[index].text != "" && billGenerationDirectController.itemlist_ListRateController[index].text != "0" && billGenerationDirectController.itemlist_ListRateController[index].text != "0.0"){
                                     return;
@@ -680,7 +698,9 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                       borderRadius: const BorderRadius.all(Radius.circular(10))),
                                 ),
                               onChanged: (value) async {
-                                await billGenerationDirectController.itemListclickChanged();
+                                  await billGenerationDirectController
+                                        .itemListclickChanged(widget.heading);
+
                               }),
                           )),
                       const Expanded(

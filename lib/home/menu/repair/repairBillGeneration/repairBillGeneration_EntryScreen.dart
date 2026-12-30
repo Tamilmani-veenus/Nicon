@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:nicon/controller/billgenerationdirect_controller.dart';
 import 'package:nicon/controller/repairBillGeneration_controller.dart';
 import '../../../../app_theme/app_colors.dart';
 import '../../../../constants/ui_constant/icons_const.dart';
@@ -10,9 +11,11 @@ import '../../../../controller/bottomsheet_Controllers.dart';
 import '../../../../controller/logincontroller.dart';
 import '../../../../controller/projectcontroller.dart';
 import '../../../../controller/sitecontroller.dart';
+import '../../../../controller/subcontcontroller.dart';
 import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/common_date_fields.dart';
 import '../../../../utilities/requestconstant.dart';
+import '../../daily_entries/bill_generation_direct/bill_generation_itemlist.dart';
 
 class RepairBillGenerationEntryScreen extends StatefulWidget {
   final String heading;
@@ -29,7 +32,9 @@ class _RepairBillGenerationEntryScreenState extends State<RepairBillGenerationEn
   AutoYearWiseNoController autoYearWiseNoController = Get.put(AutoYearWiseNoController());
   BottomsheetControllers bottomsheetControllers = Get.put(BottomsheetControllers());
   RepairBillGenerationController repairBillGenerationController = Get.put(RepairBillGenerationController());
+  BillGenerationDirectController billGenerationDirectController = Get.put(BillGenerationDirectController());
   LoginController loginController = Get.put(LoginController());
+  SubcontractorController subcontractorController = Get.put(SubcontractorController());
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
@@ -71,49 +76,44 @@ class _RepairBillGenerationEntryScreenState extends State<RepairBillGenerationEn
         //   reportsController.selectedCompanyId.value = element.companyId;
         // });
       }
-      // await repairBillGenerationController.DirectBill_CalculationList();
+      await billGenerationDirectController.DirectBill_CalculationList();
       if (repairBillGenerationController.saveButton.value == RequestConstant.SUBMIT) {
-        await autoYearWiseNoController.AutoYearWiseNo("DIRECT BILL");
+        await autoYearWiseNoController.AutoYearWiseNo("REPAIR BILL");
         repairBillGenerationController.autoYearWiseNoController.text =
-            autoYearWiseNoController.DirectBillautoYrsWise.value;
+            autoYearWiseNoController.RepairBill_autoYrWise.value;
         repairBillGenerationController.repairbillentryDateController.text = BaseUtitiles.initiateCurrentDateFormat();
         repairBillGenerationController.workid = 0;
-        // subcontractorController.selectedWorkOrderId.value = 0;
+        subcontractorController.selectedWorkOrderId.value = 0;
         projectController.projectname.text = "--SELECT--";
         projectController.selectedProjectId.value = 0;
         siteController.Sitename.text = "--SELECT--";
         siteController.selectedsiteId.value = 0;
-        // subcontractorController.Subcontractorname.text = "--SELECT--";
-        // subcontractorController.selectedSubcontId.value=0;
-        // repairBillGenerationController.DirectBillTypeText.text = "--SELECT--";
-        // repairBillGenerationController.directBillTypeID.value = "0";
-
-        // subcontractorController.WorkOrderNo.text = "--SELECT--";
-        // repairBillGenerationController.billInvoiceDateController.text = BaseUtitiles.initiateCurrentDateFormat();
-        // subcontractorController.InvoiceNo.text="";
+        subcontractorController.supplierName.text = "--SELECT--";
+        subcontractorController.selectedSupplierId.value=0;
+        subcontractorController.WorkOrderNo.text = "--SELECT--";
         repairBillGenerationController.billPaymentWkDateController.text = BaseUtitiles.initiateCurrentDateFormat();
         repairBillGenerationController.RemarksController.text = "";
-        // repairBillGenerationController.to_be_dection_advance = "0";
+        billGenerationDirectController.to_be_dection_advance = "0";
         repairBillGenerationController.saveButton.value = RequestConstant.SUBMIT;
-        // repairBillGenerationController.billgen_itemlistTable_Delete();
-        // repairBillGenerationController.ItemGetTableListdata.value.clear();
-        //
-        // repairBillGenerationController.Advded.text = "0.0";
-        // repairBillGenerationController.netBillAmt.text = "0.0";
-        // repairBillGenerationController.finalBillAmt.text = "0.0";
-        //
-        // repairBillGenerationController.billamount.text = "0.0";
-        // repairBillGenerationController.Creditamt.text = "0.0";
-        // repairBillGenerationController.Debitamt.text = "0.0";
-        // repairBillGenerationController.materialDebitamt.text = "0.0";
-        // repairBillGenerationController.materialDebitRemarks.text = "-";
-        // repairBillGenerationController.CreditRemarksController.text = "-";
-        // repairBillGenerationController.DebitRemarksController.text = "-";
-        // repairBillGenerationController.Advded.text = repairBillGenerationController.tobededadv.text;
-        // repairBillGenerationController.Roundoff.text = "0.0";
-        // repairBillGenerationController.netpayamt.text = "0.0";
-        // repairBillGenerationController.tobededadv.text = repairBillGenerationControllerd.to_be_dection_advance;
-        // repairBillGenerationController.createdById.value=0;
+        billGenerationDirectController.billgen_itemlistTable_Delete();
+        billGenerationDirectController.ItemGetTableListdata.value.clear();
+
+        billGenerationDirectController.Advded.text = "0.0";
+        billGenerationDirectController.netBillAmt.text = "0.0";
+        billGenerationDirectController.finalBillAmt.text = "0.0";
+
+        billGenerationDirectController.billamount.text = "0.0";
+        billGenerationDirectController.Creditamt.text = "0.0";
+        billGenerationDirectController.Debitamt.text = "0.0";
+        billGenerationDirectController.materialDebitamt.text = "0.0";
+        billGenerationDirectController.materialDebitRemarks.text = "-";
+        billGenerationDirectController.CreditRemarksController.text = "-";
+        billGenerationDirectController.DebitRemarksController.text = "-";
+        billGenerationDirectController.Advded.text = billGenerationDirectController.tobededadv.text;
+        billGenerationDirectController.Roundoff.text = "0.0";
+        billGenerationDirectController.netpayamt.text = "0.0";
+        billGenerationDirectController.tobededadv.text = billGenerationDirectController.to_be_dection_advance;
+        billGenerationDirectController.createdById.value=0;
       }
       if (!mounted) return;
 
@@ -337,7 +337,7 @@ class _RepairBillGenerationEntryScreenState extends State<RepairBillGenerationEn
                         child: TextFormField(
                           autovalidateMode: AutovalidateMode.always,
                           readOnly: true,
-                          // controller: subcontractorController.Subcontractorname,
+                          controller: subcontractorController.supplierName,
                           cursorColor: Colors.black,
                           style: TextStyle(color: Colors.black),
                           decoration: InputDecoration(
@@ -360,8 +360,9 @@ class _RepairBillGenerationEntryScreenState extends State<RepairBillGenerationEn
                                 || repairBillGenerationController.saveButton.value == RequestConstant.APPROVAL)
                             {}
                             else{
-                              // await subcontractorController.getSubcontList(context, projectController.selectedProjectId.value, siteController.selectedsiteId.value,"billdirect");
-                              // bottomsheetControllers.SubcontractorName(context, subcontractorController.getdropDownvalue.value);
+                              await subcontractorController.getSupplierList();
+                              bottomsheetControllers.SupplierName(context,
+                                  subcontractorController.getSupplierdropDownvalue.value,type: "Repair Consumption");
                             }
                           },
                           validator: (value) {
@@ -387,7 +388,7 @@ class _RepairBillGenerationEntryScreenState extends State<RepairBillGenerationEn
                         child: TextFormField(
                           autovalidateMode: AutovalidateMode.always,
                           readOnly: true,
-                          // controller: subcontractorController.WorkOrderNo,
+                          controller: subcontractorController.WorkOrderNo,
                           cursorColor: Colors.black,
                           style: TextStyle(color: Colors.black),
                           decoration: InputDecoration(
@@ -410,12 +411,9 @@ class _RepairBillGenerationEntryScreenState extends State<RepairBillGenerationEn
                                 || repairBillGenerationController.saveButton.value == RequestConstant.APPROVAL)
                             {}
                             else{
-                            //   await subcontractorController.getWorkOrderNoList("BILL DIRECT",
-                            //       projectController.selectedProjectId.value,
-                            //       siteController.selectedsiteId.value,
-                            //       subcontractorController.selectedSubcontId.value);
-                            //   bottomsheetControllers.WorkOrderName(context,
-                            //       subcontractorController.getdpDnWrkOrderValue.value,type: "BILL DIRECT");
+                              await repairBillGenerationController.getRepairBillWorkOrderNoList();
+                              bottomsheetControllers.WorkOrderName(context,
+                                  repairBillGenerationController.repairBill_workOrdNo.value,type: "REPAIR BILL");
                             }
                             },
                         ),
@@ -502,13 +500,13 @@ class _RepairBillGenerationEntryScreenState extends State<RepairBillGenerationEn
                     onTap: () {
                       if(_formKey.currentState!.validate()){
                         _formKey.currentState!.save();
-                        // repairBillGenerationController.tobededadv.addListener(() {
-                        //   repairBillGenerationController.updateAdvanceReadOnly();
-                        // });
-                        // Navigator.push(
-                        //     context,
-                        //     MaterialPageRoute(
-                        //         builder: (context) => Bill_Generation_Itemlist()));
+                        billGenerationDirectController.tobededadv.addListener(() {
+                          billGenerationDirectController.updateAdvanceReadOnly();
+                        });
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => Bill_Generation_Itemlist(heading: "Repair Bill Item Lists",)));
                       }
                     },
                   ),

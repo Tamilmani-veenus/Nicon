@@ -40,6 +40,8 @@ class BillGenerationDirectController extends GetxController {
   List<TextEditingController> itemlist_ListRateController = [];
   List<TextEditingController> itemlist_ListAmtController = [];
 
+  RxInt scaleId = 0.obs;
+
   final billamount = TextEditingController();
   final Creditamt = TextEditingController();
   final CreditRemarksController = TextEditingController();
@@ -343,13 +345,14 @@ class BillGenerationDirectController extends GetxController {
     });
   }
 
-  itemListclickChanged() {
+  itemListclickChanged(type) {
     for (int i = 0; i < ItemGetTableListdata.length; i++) {
       final element = ItemGetTableListdata[i];
 
       final qty = double.tryParse(itemlist_ListQtyController[i].text) ?? 0;
       final rate = double.tryParse(itemlist_ListRateController[i].text) ?? 0;
 
+      if(type != "Repair Bill Item Lists"){
       if (subcontractorController.selectedWorkOrderId.value != 0 &&
           qty > element.balanceBillQty) {
         itemlist_ListQtyController[i].text ="0.0";
@@ -359,7 +362,7 @@ class BillGenerationDirectController extends GetxController {
         );
 
         return;
-      }
+      }}
 
       itemlist_ListAmtController[i].text = (qty * rate).toString();
     }
@@ -387,6 +390,7 @@ class BillGenerationDirectController extends GetxController {
           itemlist_ListRateController[i].text != ""
               ? itemlist_ListRateController[i].text
               : "0");
+
       ItemListTableModel.amount =
           ItemListTableModel.qty! * ItemListTableModel.rate!;
       itemListUpdateModelList.add(ItemListTableModel);
@@ -961,7 +965,17 @@ class BillGenerationDirectController extends GetxController {
         ItemListTableModel.amount = 0;
         ItemListTableModel.isApi  = 1;
         ItemListTableModelList.add(ItemListTableModel);
-      } else {
+      } else if (name == "Repair ItemListDet") {
+        ItemListTableModel = DirectBillGenItemListTableModel();
+        ItemListTableModel.Name = element.itemDesc.toString();
+        ItemListTableModel.workOrderDetId = element.workOrderDetId;
+        ItemListTableModel.unit = element.unit.toString();
+        ItemListTableModel.qty = element.qty;
+        ItemListTableModel.rate = element.rate;
+        ItemListTableModel.amount = element.amount;
+        ItemListTableModel.isApi  = 1;
+        ItemListTableModelList.add(ItemListTableModel);
+      }else {
         element.subContractorWorkQtyDetS!.forEach((value) {
           ItemListTableModel = DirectBillGenItemListTableModel();
           ItemListTableModel.reqDetId = value.reqDetId;
@@ -1041,5 +1055,4 @@ class BillGenerationDirectController extends GetxController {
       ),
     );
   }
-
 }

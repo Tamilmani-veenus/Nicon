@@ -1,11 +1,29 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nicon/controller/billgenerationdirect_controller.dart';
+import 'package:nicon/controller/pendinglistcontroller.dart';
+import 'package:nicon/controller/projectcontroller.dart';
+import 'package:nicon/controller/sitecontroller.dart';
+import 'package:nicon/controller/subcontcontroller.dart';
 import 'package:nicon/provider/repairBillGeneration_provider.dart';
+import '../models/repairBillSave_model.dart';
+import '../provider/common_provider.dart';
 import '../utilities/baseutitiles.dart';
 import '../utilities/requestconstant.dart';
+import 'logincontroller.dart';
 
 class RepairBillGenerationController extends GetxController{
+
+  ProjectController projectController = Get.put(ProjectController());
+  SiteController siteController = Get.put(SiteController());
+  SubcontractorController subcontractorController =
+  Get.put(SubcontractorController());
+  BillGenerationDirectController billGenerationDirectController = Get.put(BillGenerationDirectController());
+  PendingListController pendingListController = Get.put(PendingListController());
+  LoginController loginController = Get.put(LoginController());
 
   final EntrylistFrDate = TextEditingController();
   final EntrylistToDate = TextEditingController();
@@ -15,9 +33,14 @@ class RepairBillGenerationController extends GetxController{
   final RemarksController = TextEditingController();
 
   int workid = 0;
-
+  RxInt createdById = 0.obs;
   RxList main_entryList = [].obs;
   RxList repairBill_entryList = [].obs;
+  RxList repairBill_workOrdNo = [].obs;
+
+  RxList<RepairWorkQtydetLink> getDetList = <RepairWorkQtydetLink>[].obs;
+  RxList<RepairBillAddLessSetupLink> getDetAddLessList =
+      <RepairBillAddLessSetupLink>[].obs;
 
   RxString saveButton=RequestConstant.SUBMIT.obs;
 
@@ -45,6 +68,185 @@ class RepairBillGenerationController extends GetxController{
       BaseUtitiles.showToast("Something Went Wrong...");
     }
   }
+
+  Future getRepairBillWorkOrderNoList() async {
+    repairBill_workOrdNo.value = [];
+    var response = await RepairBillGenerationProvider.getRepairBillWorkOrdNo(
+        projectController.selectedProjectId.value,siteController.selectedsiteId.value,subcontractorController.selectedSupplierId.value);
+    if (response != null) {
+      if (response["success"] == true) {
+        if (response["result"]!.isNotEmpty) {
+          repairBill_workOrdNo.value = response["result"];
+        } else {
+          BaseUtitiles.showToast('No Data Found');
+        }
+      } else {
+        BaseUtitiles.showToast(response["message"] ?? 'Something went wrong..');
+      }
+    } else {
+      BaseUtitiles.showToast("Something went wrong..");
+    }
+  }
+
+  Future getWorkOrderList(name) async {
+    billGenerationDirectController.bill_editListApiDatas.value.clear();
+    final value = await RepairBillGenerationProvider.getWorkOrderList(
+        subcontractorController.selectedWorkOrderId.value,
+        );
+    if (value != null) {
+      if (value.success == true) {
+        if (value.result?.repairWorkOrderDetlink?.isNotEmpty == true) {
+          await billGenerationDirectController.billgen_itemlistTable_Delete();
+          billGenerationDirectController.ItemGetTableListdata.value.clear();
+
+          await billGenerationDirectController.billgen_DeleteApiRows();
+
+          billGenerationDirectController.bill_editListApiDatas.value = value.result!.repairWorkOrderDetlink!;
+
+          await billGenerationDirectController.billgen_EditTable_SaveTable(name);
+
+          await billGenerationDirectController.getItemlistTablesDatas();
+
+        } else {
+          BaseUtitiles.showToast(RequestConstant.NORECORD_FOUND);
+        }
+      } else {
+        BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
+      }
+    } else {
+      BaseUtitiles.showToast("Something Went Wrong...");
+    }
+  }
+
+  clearDatas() {
+    saveButton.value = RequestConstant.SUBMIT;
+    workid = 0;
+    projectController.projectname.text = "--Select--";
+    projectController.selectedProjectId.value = 0;
+    subcontractorController.Subcontractorname.text = "--Select--";
+    subcontractorController.selectedSubcontId.value = 0;
+    RemarksController.clear();
+    repairbillentryDateController.text = BaseUtitiles.initiateCurrentDateFormat();
+    billPaymentWkDateController.text = BaseUtitiles.initiateCurrentDateFormat();
+    siteController.selectedsiteId = 0.obs;
+    siteController.selectedsitedropdownName = "--Select--".obs;
+    siteController.getSiteDropdownvalue.value.clear();
+    siteController.Sitename.text = RequestConstant.SELECT;
+    siteController.siteDropdownName.clear();
+    billGenerationDirectController.billgen_itemlistTable_Delete();
+    billGenerationDirectController.ItemGetTableListdata.value.clear();
+    billGenerationDirectController.billamount.text = "0.0";
+    billGenerationDirectController.Creditamt.text = "0.0";
+    billGenerationDirectController.Debitamt.text = "0.0";
+    billGenerationDirectController.CreditRemarksController.text = "-";
+    billGenerationDirectController.DebitRemarksController.text = "-";
+    billGenerationDirectController.Roundoff.text = "0";
+    billGenerationDirectController.netpayamt.text = "0.0";
+  }
+
+  Future SaveButton_DeductionScreen(
+      BuildContext context, int id, int workOrderId) async {
+    getDetList.value.clear();
+    await Future.delayed(const Duration(seconds: 0));
+    String body = repairBillSaveResToJson(RepairBillSaveRes(
+      id: id != 0 ? id : 0,
+      workNo: autoYearWiseNoController.text,
+      workDate: repairbillentryDateController.text,
+      entryType: "R",
+      projectId: projectController.selectedProjectId.value,
+      siteId: siteController.selectedsiteId.value,
+      supplierId: subcontractorController.selectedSupplierId.value,
+      workOrderId: subcontractorController.selectedWorkOrderId.value,
+      remarks: RemarksController.text,
+      roundOff: double.tryParse(billGenerationDirectController.Roundoff.text) ?? 0.0,
+      billAmount: double.tryParse(billGenerationDirectController.billamount.text)?? 0.0,
+      netBillAmount: double.tryParse(billGenerationDirectController.netBillAmt.text)?? 0.0,
+      netPayAmount: double.tryParse(billGenerationDirectController.netpayamt.text)?? 0.0,
+      debitAmount: double.tryParse(billGenerationDirectController.Debitamt.text)?? 0.0,
+      creditAmount: double.tryParse(billGenerationDirectController.Creditamt.text)?? 0.0,
+      debitRemarks: billGenerationDirectController.DebitRemarksController.text,
+      creditRemarks: billGenerationDirectController.CreditRemarksController.text,
+      finalBillAmount: double.tryParse(billGenerationDirectController.finalBillAmt.text)?? 0.0,
+      paymentDate: billPaymentWkDateController.text,
+      createdBy:  saveButton.value == RequestConstant.SUBMIT?int.parse(loginController.EmpId()):createdById.value,
+      // createdDt: BaseUtitiles().convertToUtcIso(billentryDateController.text),
+      verifyStatus: saveButton.value == RequestConstant.VERIFY ||
+          saveButton.value == RequestConstant.APPROVAL
+          ? "Y"
+          : "N",
+      approveStatus: saveButton.value == RequestConstant.APPROVAL ? "Y" : "N",
+      repairWorkQtydetLink: getNmrBillDet(id),
+      repairBillAddLessSetupLink:
+      getNmrBillDetAddLess(id, autoYearWiseNoController.text),
+    ));
+    final decodedJson = jsonDecode(body);
+
+    const JsonEncoder encoder = JsonEncoder.withIndent('  ');
+    final prettyJson = encoder.convert(decodedJson);
+
+    debugPrint(prettyJson, wrapWidth: 1024);
+
+    final list = await RepairBillGenerationProvider.SaveSubContScreenEntryAPI(
+        body, id, context);
+
+    if (list != null) {
+      if (list["success"] == true) {
+        clearDatas();
+        BaseUtitiles.showToast(list["message"]);
+        if (saveButton.value == RequestConstant.VERIFY ||
+            saveButton.value == RequestConstant.APPROVAL) {
+          await pendingListController.getPendingList();
+        } else {
+          await RepairBill_EntryList();
+          billGenerationDirectController.billgen_itemlistTable_Delete();
+        }
+        BaseUtitiles.popMultiple(context, count: 5);
+      } else {
+        BaseUtitiles.showToast(list["message"] ?? 'Something went wrong..');
+        BaseUtitiles.popMultiple(context, count: 2);
+      }
+    } else {
+      BaseUtitiles.showToast("Something went wrong..");
+      BaseUtitiles.popMultiple(context, count: 2);
+    }
+  }
+
+  List<RepairWorkQtydetLink>? getNmrBillDet(id) {
+    getDetList.value.clear();
+    billGenerationDirectController.ItemGetTableListdata.value.forEach((element) {
+      var list = RepairWorkQtydetLink(
+        id: saveButton.value == RequestConstant.RESUBMIT ? element.reqDetId : 0,
+        repairWorkQtyMasId: id != 0 ? id : 0,
+        itemDescription: element.Name.toString(),
+        scaleName: element.unit.toString(),
+        qty: element.qty,
+        rate: element.rate,
+        amount: element.amount,
+      );
+      getDetList.value.add(list);
+    });
+    return getDetList.value;
+  }
+
+  List<RepairBillAddLessSetupLink>? getNmrBillDetAddLess(int id, workNo) {
+    getDetAddLessList.value.clear();
+    billGenerationDirectController.directBillGen_ItemReadList.value.forEach((element) {
+      if (element.percentValue! > 0) {
+        var list = RepairBillAddLessSetupLink(
+          id: element.reqDetId,
+          repairWorkQtyMasId: id,
+          addLessId: element.addLessId,
+          percentValue: element.percentValue,
+          workNo: workNo,
+          amount: element.amount,
+        );
+        getDetAddLessList.value.add(list);
+      }
+    });
+    return getDetAddLessList.value;
+  }
+
+
 
   Future<bool> EntryList_DeleteApi(int WorkId,status) async {
     return RepairBillGenerationProvider.entryList_deleteAPI(WorkId,status);

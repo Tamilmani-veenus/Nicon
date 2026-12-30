@@ -35,6 +35,7 @@ class AutoYearWiseNoController extends GetxController {
   RxString RepairWorkOrder_autoYrWise = "".obs;
   RxString MachineryDPR_autoYrWise = "".obs;
   RxString MachineryBill_autoYrWise = "".obs;
+  RxString RepairBill_autoYrWise = "".obs;
 
 
   Future AutoYearWiseNo(Url) async {
@@ -160,6 +161,10 @@ class AutoYearWiseNoController extends GetxController {
         else if (Url == "MACHINERY BILL") {
           MachineryBill_autoYrWise.value = value["entryAutoNo"];
           return MachineryBill_autoYrWise.value;
+        }
+        else if (Url == "REPAIR BILL") {
+          RepairBill_autoYrWise.value = value["entryAutoNo"];
+          return RepairBill_autoYrWise.value;
         }
       }
         else {

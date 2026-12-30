@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:nicon/controller/company_nmr_controller.dart';
+import 'package:nicon/controller/repairBillGeneration_controller.dart';
 import 'package:nicon/controller/repairWorkOrder_controller.dart';
 import 'package:nicon/controller/reports_controller.dart';
 import 'package:nicon/controller/requisitionslip_controller_new.dart';
@@ -93,6 +95,7 @@ class BottomsheetControllers {
   LoginController loginController = Get.put(LoginController());
   RepairWorkOrderController repairWorkOrderController = Get.put(RepairWorkOrderController());
   CompanyNmrAttendanceController companyNmrAttendanceController = Get.put(CompanyNmrAttendanceController());
+  RepairBillGenerationController repairBillGenerationController = Get.put(RepairBillGenerationController());
 
   MachineryBillGenController get machineryBillGenController => Get.find<MachineryBillGenController>();
   ProjectController projectController = Get.put(ProjectController());
@@ -465,6 +468,8 @@ class BottomsheetControllers {
                             child: Text(
                               type == "BILL BOQ"
                                   ? list[index].workOrderNoBoq.toString()
+                              : type == "REPAIR BILL"
+                                  ? list[index]["workOrderNo"].toString()
                                   : list[index].workOrderNo.toString(),
                               textAlign: TextAlign.center,
                               style: TextStyle(
@@ -484,12 +489,16 @@ class BottomsheetControllers {
                                 machineryBillGenController.workOrderId.value,
                               );
                               await machineryBillGenController.getBillAddLessList();
-                            } else {
+                            }
+                            else {
                               subcontractorController
                                 ..WorkOrderNo.text = type == "BILL BOQ"
                                     ? list[index].workOrderNoBoq.toString()
+                                    : type == "REPAIR BILL"
+                                    ? list[index]["workOrderNo"]
                                     : list[index].workOrderNo.toString()
-                                ..selectedWorkOrderId.value = list[index].workOrderId;
+                                ..selectedWorkOrderId.value = type == "REPAIR BILL"
+                            ? list[index]["id"] : list[index].workOrderId;
 
                               if (AppClient.isVrindhavana &&
                                   (type == "BILL DIRECT" || type == "BILL BOQ")) {
@@ -508,7 +517,14 @@ class BottomsheetControllers {
                                 await billGenerationDirectController.DirectBill_CalculationList(
                                   type: "WorkOrder",
                                 );
-                              } else if (type == "BILL BOQ") {
+                              } else if(type == "REPAIR BILL"){
+                                await repairBillGenerationController.getWorkOrderList("Repair ItemListDet");
+
+                                await billGenerationDirectController.DirectBill_CalculationList(
+                                  type: "WorkOrder",
+                                );
+                              }
+                              else if (type == "BILL BOQ") {
                                 await billGenerationBoqController.getWorkOrderList(
                                   "ItemListDet",
                                   todate,
@@ -1716,6 +1732,123 @@ class BottomsheetControllers {
       },
     );
   }
+
+  ScaleName(context, list,{String? type}) {
+    searchcontroller.text = "";
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25.0)),
+      ),
+      builder: (BuildContext context) {
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  width: BaseUtitiles.getWidthtofPercentage(context, 50),
+                  margin: EdgeInsets.only(top: 10, left: 15),
+                  child: TextField(
+                    controller: searchcontroller,
+                    decoration: InputDecoration(
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide.none,
+                      ),
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: Colors.black,
+                      ),
+                      hintText: "search..",
+                      hintStyle: TextStyle(color: Colors.black),
+                      isDense: true,
+                      fillColor: Setmybackground,
+                    ),
+                    onEditingComplete: () {
+                      FocusScope.of(context).unfocus();
+                    },
+                    textInputAction: TextInputAction.search,
+                    onChanged: (value) {
+                      list = BaseUtitiles.supplierNamePopupAlert(
+                          value, supplierController.supplierListDropdown.value);
+                    },
+                  ),
+                ),
+                SizedBox(width: 20),
+                Container(
+                  width: BaseUtitiles.getWidthtofPercentage(context, 25),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                        width: 2, color: Theme.of(context).primaryColor),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.all(3),
+                    child: Text(
+                      "Scale",
+                      style: TextStyle(
+                          color: Theme.of(context).primaryColor,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                      searchcontroller.text = "";
+                    },
+                    child: Container(
+                        margin: EdgeInsets.only(right: 10),
+                        child: Icon(Icons.expand_circle_down,
+                            color: Theme.of(context).primaryColor))),
+              ],
+            ),
+            Divider(),
+            Expanded(
+              child: ListView.builder(
+                padding: EdgeInsets.zero,
+                physics: BouncingScrollPhysics(),
+                itemCount: list.length,
+                itemBuilder: (BuildContext context, int index) {
+                  return Column(
+                    children: [
+                      InkWell(
+                        child: Container(
+                          margin: EdgeInsets.only(left: 10),
+                          alignment: Alignment.center,
+                          child: Text(
+                            list[index]["scaleName"].toString(),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontSize: RequestConstant.Lable_Font_SIZE,
+                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        onTap: () {
+                          billGenerationDirectController.itemUnitController.text =
+                              list[index]["scaleName"].toString();
+                          billGenerationDirectController.scaleId.value =
+                              list[index]["id"];
+
+                            searchcontroller.text = "";
+                          Navigator.pop(context);
+                        },
+                      ),
+                      Divider(),
+                    ],
+                  );
+                },
+              ),
+            )
+          ],
+        );
+      },
+    );
+  }
+
 
   RepairConumptionNo (context, list,) {
     searchcontroller.text = "";
