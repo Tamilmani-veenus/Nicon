@@ -34,7 +34,6 @@ class ApiConfig {
 
     BASE_URL = APIURL;
 
-    // Update dependent constants
     ApiConstant.BASE_URL_CORE = APIURL;
     ApiConstant.Web_URL = WebURL;
 

@@ -22,7 +22,8 @@ import '../../utilities/requestconstant.dart';
 import 'mrn_reqtracker_popup.dart';
 
 class MRN_ReqTracker_Report extends StatefulWidget {
-  const MRN_ReqTracker_Report({super.key});
+  final String heading;
+  const MRN_ReqTracker_Report({Key? key,required this.heading}) : super(key: key);
 
   @override
   State<MRN_ReqTracker_Report> createState() => _MRN_ReqTracker_ReportState();
@@ -83,11 +84,13 @@ class _MRN_ReqTracker_ReportState extends State<MRN_ReqTracker_Report> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        "MRN - Request Tracker",
-                        style: TextStyle(
-                            fontSize: RequestConstant.Heading_Font_SIZE,
-                            fontWeight: FontWeight.bold),
+                      Expanded(
+                        child: Text(
+                          widget.heading,
+                          style: TextStyle(
+                              fontSize: RequestConstant.Heading_Font_SIZE,
+                              fontWeight: FontWeight.bold),
+                        ),
                       ),
                       TextButton(
                           onPressed: () {
