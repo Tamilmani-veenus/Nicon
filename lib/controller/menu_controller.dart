@@ -43,6 +43,7 @@ import '../home/menu/materials/mrn_request(preIndent)/mrnreq_preindent_list.dart
 import '../home/menu/materials/transfer_between_projects/transferbetween_projects_list.dart';
 import '../home/menu/materials/transfer_between_sites/transferbetween_sites_list.dart';
 import '../home/menu/payroll/requisitionslip/list_requisitionslip.dart';
+import '../home/menu/repair/repairBillGeneration/repairBillGeneration_Entrylist.dart';
 import '../home/menu/repair/repairConsumption/repair_Consumption_Entrylist.dart';
 import '../models/home_menulistres_model.dart';
 import '../models/report_list_model.dart';
@@ -354,6 +355,10 @@ class Menu_Controller extends GetxController {
 
       case "Repair Work Order":
         await _go(context, RepairWorkOrderEntryList(heading: menuName));
+        break;
+
+      case "Repair Bill":
+        await _go(context, RepairBillGeneration_Entrylist(heading: menuName));
         break;
 
     // ==========================================================
