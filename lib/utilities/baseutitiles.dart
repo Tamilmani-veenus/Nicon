@@ -1,16 +1,19 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
-
+import 'package:http/http.dart' as http;
 import '../models/boqrevised_itemlist_model.dart';
 import '../models/datepicker_model.dart';
 import '../models/labourDashboard_model.dart';
 import '../models/manpowerlevel3_model.dart';
+import 'package:geocoding/geocoding.dart';
 
 String? punchStatus;
 bool punchIn = false;
@@ -1999,6 +2002,68 @@ class ClickUtils {
     }
   }
 }
+
+Future<String> getAddressFromLatLng(
+    double latitude, double longitude) async {
+  try {
+    final placemarks =
+    await placemarkFromCoordinates(latitude, longitude);
+
+    if (placemarks.isEmpty) {
+      return 'Address not found';
+    }
+
+    // Prefer a result containing both street name and house number.
+    Placemark selectedPlace = placemarks.first;
+
+    for (final place in placemarks) {
+      if ((place.thoroughfare?.trim().isNotEmpty ?? false) &&
+          (place.subThoroughfare?.trim().isNotEmpty ?? false)) {
+        selectedPlace = place;
+        break;
+      }
+    }
+
+    // If no result has both, prefer one containing a street name.
+    if (selectedPlace.thoroughfare?.trim().isEmpty ?? true) {
+      for (final place in placemarks) {
+        if (place.thoroughfare?.trim().isNotEmpty ?? false) {
+          selectedPlace = place;
+          break;
+        }
+      }
+    }
+
+    final parts = <String?>[
+      selectedPlace.subThoroughfare,
+      selectedPlace.thoroughfare,
+      selectedPlace.subLocality,
+      selectedPlace.locality,
+      selectedPlace.administrativeArea,
+      selectedPlace.postalCode,
+      selectedPlace.country,
+    ];
+
+    final result = <String>[];
+
+    for (final part in parts) {
+      if (part == null || part.trim().isEmpty) continue;
+
+      final value = part.trim();
+
+      if (!result.any(
+              (existing) => existing.toLowerCase() == value.toLowerCase())) {
+        result.add(value);
+      }
+    }
+
+    return result.isEmpty ? 'Address not found' : result.join(', ');
+  } catch (e) {
+    debugPrint('Reverse Geocoding Error: $e');
+    return 'Address not found';
+  }
+}
+
 
 
 class DashboardErrorWidget extends StatelessWidget {

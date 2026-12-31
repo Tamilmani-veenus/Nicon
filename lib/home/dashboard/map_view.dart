@@ -566,6 +566,7 @@ class _SetMapViewState extends State<SetMapView> {
   }
 
 
+
   Future<void> handleTap(LatLng tapLocation) async {
     setState(() {
       _markers.clear();
@@ -575,7 +576,9 @@ class _SetMapViewState extends State<SetMapView> {
         Marker(
           markerId: const MarkerId('selected_location'),
           position: tapLocation,
-          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+          icon: BitmapDescriptor.defaultMarkerWithHue(
+            BitmapDescriptor.hueRed,
+          ),
         ),
       );
 
@@ -591,39 +594,25 @@ class _SetMapViewState extends State<SetMapView> {
       );
     });
 
-    final url = Uri.parse(
-        'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${tapLocation.latitude}&lon=${tapLocation.longitude}');
-
-    final response = await http.get(
-      url,
-      headers: {
-        'User-Agent': 'FlutterApp (https://skconstructions.in/contact)', // Replace with your email or app name
-      },
+    final formattedAddress = await getAddressFromLatLng(
+      tapLocation.latitude,
+      tapLocation.longitude,
     );
 
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-      final displayName = data['display_name'] ?? 'No address found';
-      final addressData = data['address'] ?? {};
+    siteLocationController.latitude =
+        tapLocation.latitude.toString();
 
-      // You can also use specific fields if you want
-      String formattedAddress = displayName;
+    siteLocationController.longitude =
+        tapLocation.longitude.toString();
 
-      Fluttertoast.showToast(msg: 'Tapped Location Address: $formattedAddress');
-
-      if (kDebugMode) {
-        print('Tapped location: Latitude: ${tapLocation.latitude}, Longitude: ${tapLocation.longitude}');
-        print('Address JSON: ${data['address']}');
-        print('Full Address: $formattedAddress');
-      }
-
-      siteLocationController.latitude = "${tapLocation.latitude}";
-      siteLocationController.longitude = "${tapLocation.longitude}";
-      siteLocationController.punchInAddress = formattedAddress;
-
-    } else {
-      // Fluttertoast.showToast(msg: 'Failed to get address from OSM');
+    siteLocationController.punchInAddress = formattedAddress;
+    if (kDebugMode) {
+      print('Tapped Latitude: ${tapLocation.latitude}');
+      print('Tapped Longitude: ${tapLocation.longitude}');
+      print('Full Address: $formattedAddress');
     }
+    Fluttertoast.showToast(msg: 'Tapped Location Address: \n$formattedAddress');
+
   }
 
 

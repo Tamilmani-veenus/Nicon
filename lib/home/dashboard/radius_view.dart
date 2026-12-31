@@ -9,6 +9,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:nicon/home/dashboard/text_form_field.dart';
 import '../../controller/site_location_controller.dart';
+import '../../utilities/baseutitiles.dart';
 import 'app_bar.dart';
 import 'button_widget.dart';
 import 'map_view.dart';
@@ -226,63 +227,80 @@ class _RadiusViewState extends State<RadiusView> {
     }
   }
 
-  Future determinePosition() async {
-    bool? serviceEnabled;
-    LocationPermission? permission;
 
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  Future<void> determinePosition() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    serviceEnabled =
+    await Geolocator.isLocationServiceEnabled();
+
     if (!serviceEnabled) {
-      Fluttertoast.showToast(msg: 'Please enable Your Location Service');
+      Fluttertoast.showToast(
+        msg: 'Please enable Your Location Service',
+      );
+      return;
     }
 
     permission = await Geolocator.checkPermission();
+
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
+
       if (permission == LocationPermission.denied) {
-        Fluttertoast.showToast(msg: 'Location permissions are denied');
+        Fluttertoast.showToast(
+          msg: 'Location permissions are denied',
+        );
+        return;
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
-      Fluttertoast.showToast(msg: 'Location permissions are permanently denied, we cannot request permissions.');
+      Fluttertoast.showToast(
+        msg: 'Location permissions are permanently denied',
+      );
+      return;
     }
-
-    Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
 
     try {
-      // 📍 Call Nominatim instead of placemarkFromCoordinates
-      final url = Uri.parse(
-          "https://nominatim.openstreetmap.org/reverse?format=json&lat=${position.latitude}&lon=${position.longitude}&addressdetails=1");
-
-      print('url...${url}');
-
-      final response = await http.get(url, headers: {
-        "User-Agent": "FlutterApp/1.0 (https://skconstructions.in/contact)"
+      setState(() {
+        loading = true;
       });
 
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        final displayName = data["display_name"] ?? "Unknown address";
+      Position position =
+      await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
 
-        setState(() {
-          loading = false;
-          siteLocationController.punchInAddress = displayName;
-          siteLocationController.latitude = position.latitude.toString();
-          siteLocationController.longitude = position.longitude.toString();
-          if (kDebugMode) {
-            print("Punch In Address :: $displayName");
-            print("Punch In latitude :: ${position.latitude}");
-            print("Punch In longitude :: ${position.longitude}");
-          }
-        });
-      } else {
-        // Fluttertoast.showToast(msg: "Failed to get address from Nominatim");
-      }
-    }
-    catch (e) {
+      final displayName = await getAddressFromLatLng(
+        position.latitude,
+        position.longitude,
+      );
+
+      setState(() {
+        loading = false;
+        siteLocationController.punchInAddress = displayName;
+        siteLocationController.latitude = position.latitude.toString();
+        siteLocationController.longitude = position.longitude.toString();
+      });
       if (kDebugMode) {
-        print(e);
+        print('Punch In Address :: $displayName');
+        print('Punch In latitude :: ${position.latitude}');
+        print('Punch In longitude :: ${position.longitude}');
       }
+
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        loading = false;
+      });
+
+      debugPrint('Location Error: $e');
+
+      Fluttertoast.showToast(
+        msg: 'Unable to get location address',
+      );
     }
   }
 }
