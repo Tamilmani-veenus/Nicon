@@ -168,11 +168,13 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                 },
                                 onTap: () async {
                                   if (widget.heading == "Repair Bill Item Lists") {
-                                    await commanController.getScaleList();
+                                    await billGenerationDirectController.getScaleList();
                                     await bottomsheetControllers.ScaleName(
                                       context,
-                                      commanController.getAllScale.value,
+                                      billGenerationDirectController.getAllScale.value,
                                     );
+                                    setState(() {
+                                    });
                                   }
                                 },
                                 onChanged: (value) {
@@ -356,8 +358,8 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                   "0") {
                           } else {
                             billGenerationDirectController
-                                .billgen_itemlist_SaveTable();
-                            billGenerationDirectController
+                                  .billgen_itemlist_SaveTable();
+                              billGenerationDirectController
                                 .getItemlistTablesDatas();
                             billGenerationDirectController
                                 .itemDescController.text = "";
@@ -413,7 +415,8 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                           context,
                           MaterialPageRoute(
                               builder: (context) =>  Bill_Generation_direct_deduction(heading:
-                              widget.heading == "Bill Generation Direct Item Lists" ? "Bill Generation Direct Deduction" : "Repair Bill Deduction",)));
+                              widget.heading == "Bill Generation Direct Item Lists"
+                                  ? "Bill Generation Direct Deduction" : "Repair Bill Deduction",)));
                     });
                   },
                 ),

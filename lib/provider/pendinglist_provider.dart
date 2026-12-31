@@ -369,6 +369,12 @@ class PendingListProvider {
       else if (formName == "REPAIR WORK ORDER APPROVAL PENDING") {
         response = await ApiManager.getAPICall(ApiConstant.REPAIR_WORKORDER_APPROVAL_PENDING);
       }
+      else if (formName == "REPAIR BILL VERIFICATION PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.REPAIR_BILL_VERIFY_PENDING);
+      }
+      else if (formName == "REPAIR BILL APPROVAL PENDING") {
+        response = await ApiManager.getAPICall(ApiConstant.REPAIR_BILL_APPROVAL_PENDING);
+      }
       return onclickPendingListResponseFromJson(response);
     } catch (error, stackTrace) {
       print("ERROR...${error}");

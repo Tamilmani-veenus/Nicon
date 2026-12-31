@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../apimanager/apimanager.dart';
+import '../models/repairBillEditRes_model.dart';
 import '../models/repairBillWorkOrdDet_model.dart';
 import '../models/repairBill_Listmodel.dart';
 import '../utilities/apiconstant.dart';
@@ -21,7 +22,6 @@ class RepairBillGenerationProvider {
       return null;
     }
   }
-
 
   static Future<dynamic> getRepairBillWorkOrdNo(int pId,int sId, int supId) async {
     try {
@@ -55,7 +55,7 @@ class RepairBillGenerationProvider {
       var response;
 
       if (id != 0) {
-        response = await ApiManager.putUpdateAPIButton("${ApiConstant.PUT_DIRECTBILL_UPDATE_API}?id=$id", body);
+        response = await ApiManager.putUpdateAPIButton("${ApiConstant.PUT_REPAIRBILL_UPDATE_API}?id=$id", body);
       } else {
         response = await ApiManager.postAPICall(ApiConstant.REPAIRBILL_SAVE_API, body);
       }
@@ -64,6 +64,19 @@ class RepairBillGenerationProvider {
 
     }  catch (error) {
       print("Error == $error");
+      return null;
+    }
+  }
+
+  static Future<RepairBillEditRes?> repairBill_entryList_editAPI(int workId,checksts) async {
+    try{
+      final value = await ApiManager.getAPICall("${ApiConstant.EDIT_REPAIRBILL_API}?id=$workId&isEdit=$checksts");
+      print("AdvEntryList:" + value);
+      return repairBillEditResFromJson(value);
+    }
+    catch(e,F){
+      print("ERROR.....$e");
+      print("ERROR.....$F");
       return null;
     }
   }

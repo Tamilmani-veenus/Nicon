@@ -276,6 +276,7 @@ class ApiConstant {
   static String get EDIT_DIRECTBILL_API => BASE_URL_CORE + "api/SubContractorWorkQty/GetSubContractorWorkQtyById";
   static String get EDIT_WORKORDERDIRECT_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetlSubcontractWorkOrderById";
   static String get EDIT_REPAIR_WORKORDER_API => BASE_URL_CORE + "api/RepairWorkOrder/GetRepairWorkOrderById";
+  static String get EDIT_REPAIRBILL_API => BASE_URL_CORE + "api/RepairBillGeneration/GetRepairWorkQtyById";
 
   static String get GET_REPAIRBILL_WORKORDERDET_LIST => BASE_URL_CORE + "api/RepairWorkOrder/GetRepairWorkOrderById";
 
@@ -417,6 +418,8 @@ class ApiConstant {
   static String get DIRECT_TRANSFERBETPROJECTS_PENDING => BASE_URL_CORE + "api/MaterialTransfer/GetMaterialDirectTransferApprovalPending";
   static String get REPAIR_WORKORDER_PENDING => BASE_URL_CORE + "api/RepairWorkOrder/GetAllWorkOrderRepairVerifyPending";
   static String get REPAIR_WORKORDER_APPROVAL_PENDING => BASE_URL_CORE + "api/RepairWorkOrder/GetAllWorkOrderRepairApprovalPending";
+  static String get REPAIR_BILL_VERIFY_PENDING => BASE_URL_CORE + "api/RepairBillGeneration/GetToBeVerifiedRepairBill";
+  static String get REPAIR_BILL_APPROVAL_PENDING => BASE_URL_CORE + "api/RepairBillGeneration/GetToBeApprovedRepairBill";
 
   static String get GET_WORKORDERAPPROVALLIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllSubcontractWorkOrderVerifyData";
   static String get GET_MANPOWERAPPROVALLIST => BASE_URL_CORE + "api/ManPower/GetManPowerApprovalPending";
@@ -488,6 +491,7 @@ class ApiConstant {
   static String get PUT_DIRECTBILL_UPDATE_API => BASE_URL_CORE + "api/SubContractorWorkQty/UpdateSubContractorWorkQty";
   static String get PUT_WORKORDER_UPDATE_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/UpdateWorkOrder";
   static String get PUT_REPAIR_WORKORDER_UPDATE_API => BASE_URL_CORE + "api/RepairWorkOrder/UpdateWorkOrderRepair";
+  static String get PUT_REPAIRBILL_UPDATE_API => BASE_URL_CORE + "api/RepairBillGeneration/UpdateRepairWorkQty";
 
   static String get PUT_DIRECTBOQ_UPDATE_API => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/UpdateSubContractorWorkQty";
   static String get PUT_POAPPROVAL_API => BASE_URL_CORE + "api/MaterialPurOrdMas/ApproveSelectedRowById";

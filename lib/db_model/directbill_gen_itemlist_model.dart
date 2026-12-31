@@ -9,6 +9,7 @@ class DirectBillGenItemListTableModel{
   double? amount;
   int? reqDetId;
   int? isApi ;
+  int? unitId;
 
   DirectBillGenItemListTableMap() {
     var mapping = Map<String, dynamic>();
@@ -22,6 +23,7 @@ class DirectBillGenItemListTableModel{
     mapping['amount'] = amount != null ? amount : null;
     mapping['reqDetId'] = reqDetId != null ? reqDetId : null;
     mapping['isApi'] = isApi;
+    mapping['unitId'] = unitId != null ? unitId : null;
     return mapping;
   }
 }

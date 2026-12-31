@@ -15,8 +15,6 @@ class CommanController extends GetxController {
   LoginController loginController = Get.put(LoginController());
   Menu_Controller menuController = Get.put(Menu_Controller());
 
-  RxList getAllScale = [].obs;
-
   Future getControllEntryListRights() async {
     deleteMode.value=0;
     editMode.value=0;
@@ -55,24 +53,6 @@ class CommanController extends GetxController {
     else {
       BaseUtitiles.showToast('Something went wrong..');
       print("Date Picker API Failed: ${response?.message}");
-    }
-  }
-
-  Future getScaleList() async {
-    getAllScale.value = [];
-    var response = await CommonProvider.getScaleList();
-    if (response != null) {
-      if (response["success"] == true) {
-        if (response["result"]!.isNotEmpty) {
-          getAllScale.value = response["result"];
-        } else {
-          BaseUtitiles.showToast('No Data Found');
-        }
-      } else {
-        BaseUtitiles.showToast(response["message"] ?? 'Something went wrong..');
-      }
-    } else {
-      BaseUtitiles.showToast("Something went wrong..");
     }
   }
 }

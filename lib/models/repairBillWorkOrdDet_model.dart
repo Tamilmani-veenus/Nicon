@@ -194,7 +194,8 @@ class RepairWorkOrderDetlink {
   int? workOrderDetId;
   String? itemDesc;
   double? qty;
-  String? unit;
+  int? unit;
+  String? scaleName;
   double? rate;
   double? amount;
   String? workRemarks;
@@ -205,6 +206,7 @@ class RepairWorkOrderDetlink {
     this.itemDesc,
     this.qty,
     this.unit,
+    this.scaleName,
     this.rate,
     this.amount,
     this.workRemarks,
@@ -216,6 +218,7 @@ class RepairWorkOrderDetlink {
     itemDesc: json["itemDescription"],
     qty: json["qty"],
     unit: json["unit"],
+    scaleName: json["scaleName"],
     rate: json["rate"],
     amount: json["amount"],
     workRemarks: json["workRemarks"],
@@ -227,6 +230,7 @@ class RepairWorkOrderDetlink {
     "itemDescription": itemDesc,
     "qty": qty,
     "unit": unit,
+    "scaleName": scaleName,
     "rate": rate,
     "amount": amount,
     "workRemarks": workRemarks,
