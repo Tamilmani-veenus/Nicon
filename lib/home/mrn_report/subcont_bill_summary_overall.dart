@@ -3,21 +3,12 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../app_theme/app_colors.dart';
-import '../../commonpopup/worktype_alert.dart';
 import '../../constants/ui_constant/icons_const.dart';
-import '../../controller/accountsettings_controller.dart';
-import '../../controller/attendancecontroller.dart';
 import '../../controller/bottomsheet_Controllers.dart';
 import '../../controller/logincontroller.dart';
-import '../../controller/mrn_request_indent_controller.dart';
-import '../../controller/projectcontroller.dart';
 import '../../controller/reports_controller.dart';
-import '../../controller/sitecontroller.dart';
-import '../../controller/subcontcontroller.dart';
-import '../../models/mrnreq_tracker_reportmodel.dart';
 import '../../utilities/apiconstant.dart';
 import '../../utilities/baseutitiles.dart';
-import '../../utilities/common_date_fields.dart';
 import '../../utilities/requestconstant.dart';
 
 class SubContBillSummaryOverAllRpt extends StatefulWidget {
@@ -29,36 +20,23 @@ class SubContBillSummaryOverAllRpt extends StatefulWidget {
 }
 
 class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAllRpt> {
-  final ProjectController projectController=Get.put(ProjectController());
-  final SubcontractorController subcontractorController=Get.put(SubcontractorController());
-  final AttendanceController attendanceController=Get.put(AttendanceController());
-  final SiteController siteController =Get.put(SiteController());
-  LoginController loginController=Get.put(LoginController());
   ReportsController reportsController = Get.put(ReportsController());
   BottomsheetControllers bottomsheetControllers = Get.put(BottomsheetControllers());
-  AccountSetingController accountSetingController = Get.put(AccountSetingController());
-  MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
+  LoginController loginController = Get.put(LoginController());
+
   final _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
     var duration = const Duration(seconds: 0);
     Future.delayed(duration, () async {
-      siteController.mrnReqTrackerListValue.value=[];
-      DateTime currentDate = DateTime.now();
-      DateTime oneWeekBefore = currentDate.subtract(const Duration(days: 7));
-      siteController.FromdateController.text = oneWeekBefore.toString().substring(0, 10);
-      siteController.TodateController.text = currentDate.toString().substring(0, 10);
+      reportsController.subBillOverAllList.value=[];
+      reportsController.companyName.text = "--SELECT--";
+      reportsController.selectedCompanyId.value = 0;
       reportsController.projectname.text = "--ALL--";
       reportsController.selectedProjectId.value = 0;
-      reportsController.sitename.text = "--ALL--";
-      reportsController.selectedsiteId.value = 0;
-      reportsController.companyName.text = "--ALL--";
-      reportsController.selectedCompanyId.value = 0;
-      reportsController.Subheadername.text = "--ALL--";
-      reportsController.materialDropdowntId.value = 0;
-      reportsController.mrnTracker_Type_Controller.text = "Direct Details";
-      reportsController.mrn_Track_type_DPR.value = "D";
+      reportsController.subcontractorname.text = "--ALL--";
+      reportsController.selectedSubcontId.value = 0;
     });
     super.initState();
   }
@@ -103,46 +81,8 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                   ),
                 ),
 
-                CommonDateFields(
-                  date1: CommonDateFieldConfig(
-                    title: "From Date",
-                    value: siteController.FromdateController.text,
-                    controller: siteController.FromdateController,
-                    selectable: true,
-                    initialDate: DateTime.now().subtract(const Duration(days: 7)),
-                    firstDate: DateTime(1900),
-                    lastDate: DateTime.now(),
-                    onChanged: (date) {
-                      setState(() {
-                        siteController.FromdateController.text =
-                            CommonDateUtils.formatApiDate(date);
-                      });
-                    },
-                  ),
-
-                  date2: CommonDateFieldConfig(
-                    title: "To Date",
-                    value: siteController.TodateController.text,
-                    controller: siteController.TodateController,
-                    selectable: true,
-                    initialDate: DateTime.tryParse(
-                        siteController.FromdateController.text) ??
-                        DateTime.now(),
-                    firstDate: DateTime.tryParse(
-                        siteController.FromdateController.text) ??
-                        DateTime.now(),
-                    lastDate: DateTime.now(),
-                    onChanged: (date) {
-                      setState(() {
-                        siteController.TodateController.text =
-                            CommonDateUtils.formatApiDate(date);
-                      });
-                    },
-                  ),
-                ),
-
                 Container(
-                  margin: EdgeInsets.only(top: 5, left: 10, right: 10),
+                  margin: EdgeInsets.only(top: 10, left: 10, right: 10),
                   child: Card(
                     shape: RoundedRectangleBorder(
                       side: BorderSide(color: Colors.white70, width: 1),
@@ -153,6 +93,7 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                       padding:
                       const EdgeInsets.only(top: 3, left: 10, bottom: 5),
                       child: TextFormField(
+                        autovalidateMode: AutovalidateMode.always,
                         readOnly: true,
                         controller: reportsController.companyName,
                         cursorColor: Colors.black,
@@ -170,11 +111,16 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                               padding: EdgeInsets.symmetric(
                                   vertical: 8, horizontal: 8),
                               child: ConstIcons.billType
-
                           ),
                         ),
+                        validator: (value) {
+                          if (value == "--SELECT--") {
+                            return '\u26A0 ${RequestConstant.VALIDATE}';
+                          }
+                          return null;
+                        },
                         onTap: () async {
-                          await reportsController.getCompanyReportList(type: "MRNReqTracker");
+                          await reportsController.getCompanyReportList();
                           bottomsheetControllers.CompanyName(context, reportsController.getCompanyDropDownvalue.value,type: "mrnReqTracker");
                         },
                       ),
@@ -236,13 +182,13 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                       const EdgeInsets.only(top: 3, left: 10, bottom: 5),
                       child: TextFormField(
                         readOnly: true,
-                        controller: reportsController.sitename,
+                        controller: reportsController.subcontractorname,
                         cursorColor: Colors.black,
                         style: TextStyle(color: Colors.black),
                         decoration: InputDecoration(
                           contentPadding: EdgeInsets.zero,
                           border: InputBorder.none,
-                          labelText: "Site Name",
+                          labelText: "Subcontractor Name",
                           labelStyle: TextStyle(
                               color: Colors.grey,
                               fontSize: RequestConstant.Lable_Font_SIZE),
@@ -251,102 +197,19 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                           prefixIcon: Padding(
                               padding: EdgeInsets.symmetric(
                                   vertical: 8, horizontal: 8),
-                              child: ConstIcons.siteName
+                              child: ConstIcons.subcontractorName
 
                           ),
                         ),
                         onTap: () async {
-                          await siteController.subcontEntry_siteDropdowntList(context, 0,type: "Report");
-                          bottomsheetControllers.siteNameReport(context, siteController.getSiteDropdownvalue.value);
-                        },
-
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                  margin: EdgeInsets.only(top: 5, left: 10, right: 10),
-                  child: Card(
-                    shape: RoundedRectangleBorder(
-                      side: BorderSide(color: Colors.white70, width: 1),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    elevation: 3,
-                    child: Padding(
-                      padding:
-                      const EdgeInsets.only(top: 3, left: 10, bottom: 5),
-                      child: TextFormField(
-                        readOnly: true,
-                        controller: reportsController.Subheadername,
-                        cursorColor: Colors.black,
-                        style: TextStyle(color: Colors.black),
-                        decoration: InputDecoration(
-                          contentPadding: EdgeInsets.zero,
-                          border: InputBorder.none,
-                          labelText: "Material Name",
-                          labelStyle: TextStyle(
-                              color: Colors.grey,
-                              fontSize: RequestConstant.Lable_Font_SIZE),
-                          prefixIconConstraints:
-                          BoxConstraints(minWidth: 0, minHeight: 0),
-                          prefixIcon: Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 8),
-                              child: ConstIcons.materialName
-
-                          ),
-                        ),
-                        onTap: () async {
-                          await reportsController.getReportMaterialList(type:"mrnReqTracker");
-                          bottomsheetControllers.MRNMaterialName(context, reportsController.getMaterialdropDownvalue.value);
+                          await reportsController.getSubcontactorReportList();
+                          bottomsheetControllers.subcontractorNameReport(context, reportsController.getdropDownvalue.value);
                         },
                       ),
                     ),
                   ),
                 ),
-                Container(
-                  margin: EdgeInsets.only(top: 5, left: 10, right: 10),
-                  child: Card(
-                    shape: RoundedRectangleBorder(
-                      side: BorderSide(color: Colors.white70, width: 1),
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    elevation: 3,
-                    child: Padding(
-                      padding:
-                      const EdgeInsets.only(top: 3, left: 10, bottom: 5),
-                      child: TextFormField(
-                        readOnly: true,
-                        controller: reportsController.mrnTracker_Type_Controller,
-                        cursorColor: Colors.black,
-                        style: TextStyle(color: Colors.black),
-                        decoration: InputDecoration(
-                          contentPadding: EdgeInsets.zero,
-                          border: InputBorder.none,
-                          labelText: "Tracker Type",
-                          labelStyle: TextStyle(
-                              color: Colors.grey,
-                              fontSize: RequestConstant.Lable_Font_SIZE),
-                          prefixIconConstraints:
-                          BoxConstraints(minWidth: 0, minHeight: 0),
-                          prefixIcon: Padding(
-                              padding: EdgeInsets.symmetric(
-                                  vertical: 8, horizontal: 8),
-                              child: ConstIcons.types
 
-                          ),
-                        ),
-                        onTap: () async {
-                          showDialog(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return const MrnTrackerTypeAlertAll();
-                              });
-                        },
-                      ),
-                    ),
-                  ),
-                ),
                 Container(
                   margin: EdgeInsets.only(top: 10,),
                   child: IntrinsicHeight(
@@ -375,8 +238,8 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                           ),
                           onTap: () async {
                             if(_formKey.currentState!.validate()){
-                              siteController.mrnReqTrackerListValue.value=[];
-                              await siteController.getMrnReqTrackerList();
+                              reportsController.subBillOverAllList.value=[];
+                              await reportsController.getSubBillOverAllReportList();
                             }
                           },
                         ),
@@ -411,15 +274,13 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                             ),
                           ),
                           onTap: () async {
-                            // if(_formKey.currentState!.validate()){
-                            //   download(
-                            //       reportsController.selectedProjectId.value,
-                            //       reportsController.selectedsiteId.value,
-                            //       reportsController.materialDropdowntId.value,
-                            //       reportsController.mrn_Track_type_DPR.value,
-                            //       siteController.FromdateController.text,
-                            //       siteController.TodateController.text);
-                            // }
+                            if(_formKey.currentState!.validate()){
+                              download(
+                                  reportsController.selectedCompanyId.value,
+                                  reportsController.selectedProjectId.value,
+                                  reportsController.selectedSubcontId.value
+                                 );
+                            }
                           },
                         ),
 
@@ -428,14 +289,270 @@ class _SubContBillSummaryOverAllRptState extends State<SubContBillSummaryOverAll
                   ),
                 ),
 
+                SizedBox(height: BaseUtitiles.getheightofPercentage(context, 2),),
 
-                SizedBox(height: BaseUtitiles.getheightofPercentage(context, 2)),
-                // Obx(() => reportsController.mrn_Track_type_DPR.value == "D"
-                //     ? ListDetails()
-                //     : AbstractListDetails()),
+                ListDetails(context),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget ListDetails(context){
+    return Container(
+      height:BaseUtitiles.getheightofPercentage(context,45),
+      width: BaseUtitiles.getWidthtofPercentage(context,100),
+      child: Obx(()=>ListView.builder(
+          padding: EdgeInsets.zero,
+          shrinkWrap: true,
+          physics: ScrollPhysics(),
+          itemCount: reportsController.subBillOverAllList.value.length,
+          itemBuilder: (context, index) {
+            return InkWell(
+              onTap: (){
+                showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return SubContBillSummaryOverAllPopup(list:reportsController.subBillOverAllList.value,workNo:reportsController.subBillOverAllList.value[index]["WorkNo"]);
+                    });
+              },
+              child: Container(
+                margin: EdgeInsets.only(left: 5, right: 5, top: 5, bottom: 5),
+                child: Card(
+                  elevation: 3,
+                  color: Colors.white,
+                  child: Container(
+                    margin: EdgeInsets.only(left: 10, right: 3, top: 10, bottom: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: <Widget>[
+
+                        Container(
+                          margin: EdgeInsets.only( right: 10),
+                          child: Row(
+                            mainAxisAlignment:
+                            MainAxisAlignment.start,
+                            children: <Widget>[
+                              Text(reportsController.subBillOverAllList.value[index]["WorkNo"].toString(),style: TextStyle(color: Theme.of(context).primaryColor,fontWeight: FontWeight.bold),),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 5,),
+                        Row(
+                          children: [
+                            Expanded(
+                                flex: 2,
+                                child: Text("Company",style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
+
+                            Expanded(
+                              flex: 3,
+                              child: Text(
+                                reportsController.subBillOverAllList.value[index]["CompanyName"].toString(),style: TextStyle(color: Colors.black),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 5,),
+                        Row(
+                          children: [
+                            Expanded(
+                                flex: 2,
+                                child: Text("Project",style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
+
+                            Expanded(
+                              flex: 3,
+                              child: Text(
+                                reportsController.subBillOverAllList.value[index]["ProjectName"].toString(),style: TextStyle(color: Colors.black),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 5,),
+                        Row(
+                          children: [
+                            Expanded(
+                                flex: 2,
+                                child: Text("Subcontractor",style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
+
+                            Expanded(
+                              flex: 3,
+                              child: Text(
+                                reportsController.subBillOverAllList.value[index]["SubcontractName"].toString(),style: TextStyle(color: Colors.black),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
+      ),
+    );
+  }
+
+  download(int compId,int pId,int subId){
+    launch("${ApiConfig.WebURL}mobile-subcontractor-bill-summary?CompanyId=$compId&ProjectId=$pId&SubContractorId=$subId&ReportType=1&GroupBy=B&access_token=${loginController.user.value.accessToken}");
+    print("${ApiConfig.WebURL}mobile-subcontractor-bill-summary?CompanyId=$compId&ProjectId=$pId&SubContractorId=$subId&ReportType=1&GroupBy=B&access_token=${loginController.user.value.accessToken}");
+  }
+
+}
+
+
+class SubContBillSummaryOverAllPopup extends StatelessWidget {
+  const SubContBillSummaryOverAllPopup({
+    Key? key,
+    required this.list,
+    required this.workNo,
+  }) : super(key: key);
+
+  final List list;
+  final String workNo;
+
+  @override
+  Widget build(BuildContext context) {
+    final data = list.isNotEmpty ? list.first : {};
+
+    Widget summaryItem(String title, String value, IconData icon) {
+      return Expanded(
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          margin: const EdgeInsets.all(4),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF7F7FA),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(icon, size: 15, color: Theme.of(context).primaryColor),
+                  const SizedBox(width: 5),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black54,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 7),
+              Text(
+                value,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return AlertDialog(
+      backgroundColor: Colors.white,
+      contentPadding: const EdgeInsets.all(15),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      titlePadding: const EdgeInsets.all(0),
+      title: Container(
+        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 15),
+        decoration: BoxDecoration(
+          color: Theme.of(context).primaryColor,
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(12),
+          ),
+        ),
+        child: Row(
+          children: [
+            const Icon(
+              Icons.receipt_long,
+              color: Colors.white,
+              size: 20,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                workNo,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            InkWell(
+              onTap: () => Navigator.pop(context),
+              child: const Icon(
+                Icons.close,
+                color: Colors.white,
+                size: 20,
+              ),
+            ),
+          ],
+        ),
+      ),
+      content: SizedBox(
+        width: BaseUtitiles.getWidthtofPercentage(context, 85),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                summaryItem(
+                  "Net Bill",
+                  data["FinalBillAmount"].toString(),
+                  Icons.receipt,
+                ),
+                summaryItem(
+                  "Advance",
+                  data["AdvanceAmount"].toString(),
+                  Icons.account_balance_wallet_outlined,
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                summaryItem(
+                  "Other Deduction",
+                  data["OtherDeductionAmount"].toString(),
+                  Icons.remove_circle_outline,
+                ),
+                summaryItem(
+                  "Net Pay",
+                  data["NetPayAmount"].toString(),
+                  Icons.payments_outlined,
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                summaryItem(
+                  "Payment Issued",
+                  data["PayIssuedAmount"].toString(),
+                  Icons.check_circle_outline,
+                ),
+                summaryItem(
+                  "Payment Balance",
+                  data["PayBalanceAmount"].toString(),
+                  Icons.account_balance_outlined,
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

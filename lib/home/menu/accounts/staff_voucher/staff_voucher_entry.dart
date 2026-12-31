@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/services.dart';
+import '../../../../controller/mrn_request_indent_controller.dart';
 import '../../../../home/menu/accounts/staff_voucher/staff_voucher_sitewise.dart';
 import '../../../../constants/ui_constant/icons_const.dart';
 import '../../../../controller/bottomsheet_Controllers.dart';
@@ -51,6 +52,7 @@ class _Subcont_Nmr_EntryScreenState_Site
   ProjectController projectController = Get.put(ProjectController());
   BottomsheetControllers bottomsheetControllers =
       Get.put(BottomsheetControllers());
+  MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
 
   @override
   void initState() {
@@ -1257,7 +1259,13 @@ class _Subcont_Nmr_EntryScreenState_Site
                             onPressed: () async {
                               if (_formKey.currentState!.validate()) {
                                 _formKey.currentState!.save();
-                                if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isAaraa) {
+                                // if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isAaraa) {
+                                if (mrn_request_controller.checkApprovalLevelData.any(
+                                        (element) =>
+                                    element["screenName"] == "IsstaffvocGallery" &&
+                                        element["isApproval"] == false
+                                ))
+                                {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(

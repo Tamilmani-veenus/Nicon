@@ -2278,13 +2278,11 @@ class _MrnPreApprovalState extends State<MrnPreApproval> {
                                         ],
                                       ),
                                       SizedBox(height: 10),
-                                      if (mrn_request_controller
-                                          .checkApprovalLevelData
-                                          .isNotEmpty &&
-                                          (mrn_request_controller
-                                              .checkApprovalLevelData[0]
-                                          ["isVerification"] ??
-                                              false))
+                                      if (mrn_request_controller.checkApprovalLevelData.any(
+                                            (element) =>
+                                        element["screenName"] == "MRN" &&
+                                            element["isVerification"] == true,
+                                      ))
                                         Row(
                                           children: <Widget>[
                                             Container(
@@ -3413,14 +3411,11 @@ class _MrnFinalApprovalState extends State<MrnFinalApproval> {
                                         ],
                                       ),
                                       const SizedBox(height: 10),
-                                      // const Divider(thickness: 1),
-                                      if (mrn_request_controller
-                                          .checkApprovalLevelData
-                                          .isNotEmpty &&
-                                          (mrn_request_controller
-                                              .checkApprovalLevelData[0]
-                                          ["isPreApproval"] ??
-                                              false))
+                                      if (mrn_request_controller.checkApprovalLevelData.any(
+                                            (element) =>
+                                        element["screenName"] == "MRN" &&
+                                            element["isPreApproval"] == true,
+                                      ))
                                         Row(
                                           children: <Widget>[
                                             Container(

@@ -230,6 +230,18 @@ class ReportsProvider{
     }
   }
 
+  static Future getSubContBillOverAllList(int compId,int projectId,int subId) async {
+    try {
+      final response = await ApiManager.getAPICall(ApiConstant.GETSUB_BILLOVERALL_LISTAPI+"?CompanyId=$compId&ProjectId=$projectId&SubcontractorId=$subId&ReportType=1");
+      print("response...${response}");
+      return jsonDecode(response);
+    } catch (error,e) {
+      print("Error == $error");
+      print("ERROR....${e}");
+      return null;
+    }
+  }
+
   Future<GetStockRptListDetails?> stockReportProvider(int projectId,int siteId,int mHId,int mSId,int mId,type) async {
     try {
       final response =

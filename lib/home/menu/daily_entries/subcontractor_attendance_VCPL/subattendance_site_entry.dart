@@ -12,6 +12,7 @@ import '../../../../controller/comman_controller.dart';
 import '../../../../controller/companycontroller.dart';
 import '../../../../controller/dailyentries_controller.dart';
 import '../../../../controller/logincontroller.dart';
+import '../../../../controller/mrn_request_indent_controller.dart';
 import '../../../../controller/projectcontroller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
@@ -49,6 +50,7 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
       Get.put(BottomsheetControllers());
   LoginController loginController = Get.put(LoginController());
   CommanController commanController = Get.put(CommanController());
+  MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
 
@@ -57,6 +59,8 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
     super.initState();
     var duration = const Duration(seconds: 0);
     Future.delayed(duration, () async {
+      await mrn_request_controller.getCheckApprovalLevel();
+
       if (dailyEntriesController.saveButton.value == RequestConstant.SUBMIT) {
         await autoYearWiseNoController.AutoYearWiseNo(
             "SUBCONTRACTOR ATTENDANCE");
@@ -585,7 +589,13 @@ class _SubAttendanceSiteEntryState extends State<SubattendanceSiteEntry> {
                                           msg:
                                               "Image cannot be added for 'NO WORK'.");
                                     } else {
-                                      if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isNicon) {
+                                      // if (!AppClient.isPrahkurti && !AppClient.isVrindhavana && !AppClient.isNicon) {
+                                      if (mrn_request_controller.checkApprovalLevelData.any(
+                                              (element) =>
+                                          element["screenName"] == "IssubcontAttendanceGallery" &&
+                                              element["isApproval"] == false
+                                      ))
+                                      {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(

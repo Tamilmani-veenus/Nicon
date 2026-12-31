@@ -25,6 +25,7 @@ import '../../home/dashboard/supplier_outstanding.dart';
 import '../../home/menu/voiceRecording.dart';
 import '../../login/animation_signinpage/signin_page.dart';
 import '../../utilities/apiconstant.dart';
+import '../../utilities/face recog_sample_screen.dart';
 import '../pendinglist.dart';
 import '../reports/reports.dart';
 import '../../app_theme/app_colors.dart';
@@ -498,7 +499,23 @@ class _Dashboard_screenState extends State<Dashboard_screen> {
                       //     },
                       //   ),
                       // ),
-
+                      Container(
+                        child: InkWell(
+                          child: Container(
+                              margin:
+                              const EdgeInsets.only(left: 20, right: 10),
+                              child: Icon(Icons.face,
+                                  color: Theme.of(context).primaryColor)),
+                          onTap: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (BuildContext context) =>
+                                    const CaptureUploadScreen()));
+                            // Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) =>  VoiceToTextExample()));
+                          },
+                        ),
+                      ),
                       Container(
                         child: InkWell(
                           child: Container(

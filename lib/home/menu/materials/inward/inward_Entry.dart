@@ -5,6 +5,7 @@ import '../../../../controller/auto_yrwise_no_controller.dart';
 import '../../../../controller/comman_controller.dart';
 import '../../../../controller/inward_pending_controller.dart';
 import '../../../../controller/logincontroller.dart';
+import '../../../../controller/mrn_request_indent_controller.dart';
 import '../../../../controller/projectcontroller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
@@ -34,6 +35,7 @@ class _InwardState extends State<Inward_entry> {
   AutoYearWiseNoController autoYearWiseNoController =
       Get.put(AutoYearWiseNoController());
   CommanController commanController = Get.put(CommanController());
+  MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
 
   @override
   void initState() {
@@ -44,6 +46,7 @@ class _InwardState extends State<Inward_entry> {
       inward_controller.count.value = 0;
       inward_controller.pickedImageCount.value = 0;
       inward_controller.imageFiles.value=[];
+      await mrn_request_controller.getCheckApprovalLevel();
 
       if (inward_controller.saveButton.value == RequestConstant.SUBMIT) {
         if(AppClient.isNeoHeights){
@@ -805,8 +808,7 @@ class _InwardState extends State<Inward_entry> {
                             ),
                   ),
                 ),
-                onTap: () {
-                  setState(() {
+                onTap: () async {
                     if (_formKey.currentState!.validate()) {
                       _formKey.currentState!.save();
                       if ((inward_controller.InwardDCNoText.text!.trim().isEmpty || inward_controller.InwardDCNoText.text.trim()=="null" || inward_controller.InwardDCNoText.text.trim()=="0") &&
@@ -816,7 +818,6 @@ class _InwardState extends State<Inward_entry> {
                         Navigator.push(context, MaterialPageRoute(builder: (BuildContext context) => Inward_Itemlist(heading: widget.heading,)));
                       }
                     }
-                  });
                 },
               ),
             ),

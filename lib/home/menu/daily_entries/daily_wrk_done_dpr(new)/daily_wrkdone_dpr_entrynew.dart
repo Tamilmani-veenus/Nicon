@@ -11,6 +11,7 @@ import '../../../../controller/comman_controller.dart';
 import '../../../../controller/dailywrk_done_dprnew_controller.dart';
 import '../../../../controller/headname_controller.dart';
 import '../../../../controller/logincontroller.dart';
+import '../../../../controller/mrn_request_indent_controller.dart';
 import '../../../../controller/projectcontroller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
@@ -46,12 +47,14 @@ class _DailyWork_done_DPR_New_EntryState extends State<DailyWork_done_DPR_Entry_
   SiteController siteController = Get.put(SiteController());
   AutoYearWiseNoController autoYearWiseNoController = Get.put(AutoYearWiseNoController());
   BottomsheetControllers bottomsheetControllers = Get.put(BottomsheetControllers());
-
+  MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
 
   @override
   void initState() {
     var duration = Duration(seconds:0);
     Future.delayed(duration,() async {
+      await mrn_request_controller.getCheckApprovalLevel();
+
       dailyWrkDone_DPRNEW_Controller.imageFiles.value=[];
       dailyWrkDone_DPRNEW_Controller.gettingNetworkImages.value = [];
 
@@ -603,7 +606,13 @@ class _DailyWork_done_DPR_New_EntryState extends State<DailyWork_done_DPR_Entry_
                                 primary: Setmybackground,
                               ),
                               onPressed: () async {
-                                if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                // if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                if (mrn_request_controller.checkApprovalLevelData.any(
+                                        (element) =>
+                                    element["screenName"] == "IsdprnewGallery" &&
+                                        element["isApproval"] == false
+                                ))
+                                {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(

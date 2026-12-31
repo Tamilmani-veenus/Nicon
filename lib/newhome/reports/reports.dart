@@ -14,6 +14,7 @@ import '../../home/dpr_report/dpr_report.dart';
 import '../../home/inward_report/inward_report.dart';
 import '../../home/mrn_report/mrn_report.dart';
 import '../../home/mrn_report/salary_payslip_report.dart';
+import '../../home/mrn_report/subcont_bill_summary_overall.dart';
 import '../../home/mrn_req_tracker_report/mrn_req_tracker_report.dart';
 import '../../home/stock_site/stock_site.dart';
 import '../maindashboard/dashboard.dart';
@@ -242,7 +243,7 @@ class _Reports_screenState extends State<Reports_screen> {
                               context,
                               MaterialPageRoute(
                                   builder: (BuildContext context) =>
-                                      MRN_ReqTracker_Report(heading: menuController.reportListDatas.value[index].menuName)));
+                                      SubContBillSummaryOverAllRpt(heading: menuController.reportListDatas.value[index].menuName)));
                         }
                         if (menuController.reportListDatas.value[index]
                             .mobileMenuName ==

@@ -17,6 +17,7 @@ import '../../../../controller/dailyentries_controller.dart';
 import '../../../../controller/dailywrk_done_dpr_controller.dart';
 import '../../../../controller/dailywrk_done_dprnew_controller.dart';
 import '../../../../controller/logincontroller.dart';
+import '../../../../controller/mrn_request_indent_controller.dart';
 import '../../../../controller/projectcontroller.dart';
 import '../../../../controller/sitecontroller.dart';
 import '../../../../controller/subcontcontroller.dart';
@@ -56,6 +57,7 @@ class _DailyWork_done_DPR_EntryState extends State<DailyWork_done_DPR_Entry> {
   AutoYearWiseNoController autoYearWiseNoController = Get.put(AutoYearWiseNoController());
   BottomsheetControllers bottomsheetControllers = Get.put(BottomsheetControllers());
   DailyEntriesController dailyEntriesController = Get.put(DailyEntriesController());
+  MRN_Request_Controller mrn_request_controller = Get.put(MRN_Request_Controller());
 
 
   @override
@@ -63,6 +65,8 @@ class _DailyWork_done_DPR_EntryState extends State<DailyWork_done_DPR_Entry> {
     var duration = Duration(seconds:0);
     dailyWrkDone_DPR_Controller.imageFiles.value=[];
     Future.delayed(duration,() async {
+      await mrn_request_controller.getCheckApprovalLevel();
+
       if(dailyWrkDone_DPR_Controller.saveButton.value==RequestConstant.RESUBMIT || dailyWrkDone_DPR_Controller.saveButton.value==RequestConstant.APPROVAL){
         await dailyWrkDone_DPR_Controller.gettingImage();
         dailyWrkDone_DPR_Controller.dpr_EditListApiValue.value.forEach((element) {
@@ -541,7 +545,13 @@ class _DailyWork_done_DPR_EntryState extends State<DailyWork_done_DPR_Entry> {
                                   primary: Setmybackground,
                                 ),
                                 onPressed: () async {
-                                  if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                  // if (!AppClient.isPrahkurti && !AppClient.isVrindhavana) {
+                                  if (mrn_request_controller.checkApprovalLevelData.any(
+                                          (element) =>
+                                      element["screenName"] == "IsdprGallery" &&
+                                          element["isApproval"] == false
+                                  ))
+                                  {
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(

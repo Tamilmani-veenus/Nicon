@@ -648,8 +648,12 @@ class _MrnPreApprovalEntryScreenState extends State<MrnPreApprovalEntryScreen> {
                     ),
                   ),
                 ),
-
-                if (mrn_request_controller.checkApprovalLevelData.isNotEmpty && (mrn_request_controller.checkApprovalLevelData[0]["isVerification"] ?? false)) Container(
+                if (mrn_request_controller.checkApprovalLevelData.any(
+                      (element) =>
+                  element["screenName"] == "MRN" &&
+                      element["isVerification"] == true,
+                ))
+                Container(
                   margin: EdgeInsets.only(top: 5, left: 10, right: 10),
                   child: Card(
                     shape: RoundedRectangleBorder(

@@ -57,6 +57,7 @@ class ReportsController extends GetxController{
   RxList getEmployeeDropDownvalue=[].obs;
   RxList getDesignationDropDown=[].obs;
   RxList getSalaryMonthDropDown=[].obs;
+  RxList subBillOverAllList = [].obs;
 
   final mrnTracker_Type_Controller = TextEditingController();
   RxString mrn_Track_type_DPR = "".obs;
@@ -252,6 +253,27 @@ class ReportsController extends GetxController{
       defaultValue: "--ALL--",
       companyId: selectedCompanyId.value
     );
+  }
+
+  Future getSubBillOverAllReportList() async {
+    subBillOverAllList.value=[];
+    var response = await ReportsProvider.getSubContBillOverAllList(
+        selectedCompanyId.value,
+        selectedProjectId.value,
+        selectedSubcontId.value);
+    if (response != null) {
+      if (response["success"] == true) {
+        if (response["result"]!.isNotEmpty) {
+          subBillOverAllList.assignAll(response["result"]!);
+        } else {
+          BaseUtitiles.showToast("No Data Found");
+        }
+      } else {
+        BaseUtitiles.showToast(response["message"] ?? "Something went wrong..");
+      }
+    } else {
+      BaseUtitiles.showToast("Something went wrong..");
+    }
   }
 
 }
