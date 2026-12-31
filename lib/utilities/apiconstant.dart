@@ -165,6 +165,7 @@ class ApiConstant {
   static String get GETPROJECTREPORTLIST => BASE_URL_CORE + "api/GenericMaster/GetCompanyWiseProject";
   static String get GETSUPPLIERLIST => BASE_URL_CORE + "api/GenericMaster/GetSupplier";
   static String get GET_CONSUMPTION_NO_LIST => BASE_URL_CORE + "api/RepairWorkOrder/LoadRepairConsumptionNo";
+  static String get GET_REPAIRBILL_WORKORDNO => BASE_URL_CORE + "api/RepairBillGeneration/LoadRepairWorkOrderNo";
 
   static String get GETFROMPROAGAINSTMRNLIST => BASE_URL_CORE + "api/MaterialTransfer/FromPrject";
   static String get GETFROMSITELIST => BASE_URL_CORE + "api/StoreTransferPending/GetSiteDRP";
@@ -255,6 +256,7 @@ class ApiConstant {
   static String get GET_MAC_DPR_DET_LIST => BASE_URL_CORE + "api/SubConMachineryDailyWorkDone/GetDPRDetLoadMachinery";
   static String get GET_SALESORDNO_LIST => BASE_URL_CORE + "api/MaterialReqOrdMas/GetSalesOrderNo";
   static String get GET_SALESORDNO_DET => BASE_URL_CORE + "api/MaterialReqOrdMas/getSalesNoById";
+  static String get GET_SCALE_LIST => BASE_URL_CORE + "api/GenericMaster/GetScale";
 
   static String get GET_WORKORDDIR_ENTRY_LIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllSubcontractWorkOrderMasData";
   static String get GET_WORKORDBOQ_ENTRY_LIST => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetAllWorkOrderCreationBoQ";
@@ -274,6 +276,7 @@ class ApiConstant {
   static String get EDIT_WORKORDERDIRECT_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/GetlSubcontractWorkOrderById";
   static String get EDIT_REPAIR_WORKORDER_API => BASE_URL_CORE + "api/RepairWorkOrder/GetRepairWorkOrderById";
 
+  static String get GET_REPAIRBILL_WORKORDERDET_LIST => BASE_URL_CORE + "api/RepairWorkOrder/GetRepairWorkOrderById";
 
   static String get EDIT_BILLBOQ_API => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/GetSubContractorWorkQtyById";
   static String get EDIT_INWARDPENDING_API => BASE_URL_CORE + "api/MaterialInward/GetInwardDetById";
@@ -527,6 +530,7 @@ class ApiConstant {
   static String get DIRECTBILL_SAVE_API => BASE_URL_CORE + "api/SubContractorWorkQty/AddSubContractorWorkQty";
   static String get WORKORDERDIRECT_SAVE_API => BASE_URL_CORE + "api/SubcontractWorkOrderMas/AddWorkOrder";
   static String get REPAIR_WORKORDER_SAVE_API => BASE_URL_CORE + "api/RepairWorkOrder/AddWorkOrderRepair";
+  static String get REPAIRBILL_SAVE_API => BASE_URL_CORE + "api/RepairBillGeneration/AddRepairWorkQty";
 
   static String get BOQBILL_SAVE_API => BASE_URL_CORE + "api/SubContractorWorkQtyBOQ/AddSubContractorWorkQty";
   static String get INWARDPENDING_SAVE_API => BASE_URL_CORE + "api/MaterialInward/AddMaterialInward";

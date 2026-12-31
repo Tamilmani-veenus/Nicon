@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:nicon/controller/repairBillGeneration_controller.dart';
 import '../../../../constants/ui_constant/icons_const.dart';
 import '../../../../controller/auto_yrwise_no_controller.dart';
 import '../../../../controller/billgenerationdirect_controller.dart';
@@ -14,7 +15,8 @@ import '../../../../utilities/baseutitiles.dart';
 import '../../../../utilities/requestconstant.dart';
 
 class Bill_Generation_direct_deduction extends StatefulWidget {
-  const Bill_Generation_direct_deduction({Key? key}) : super(key: key);
+  final String heading;
+  const Bill_Generation_direct_deduction({Key? key,required this.heading}) : super(key: key);
 
   @override
   State<Bill_Generation_direct_deduction> createState() =>
@@ -31,6 +33,7 @@ class _Bill_Generation_direct_deductionState
   SiteController siteController = Get.put(SiteController());
   AutoYearWiseNoController autoYearWiseNoController =
       Get.put(AutoYearWiseNoController());
+  RepairBillGenerationController repairBillGenerationController = Get.put(RepairBillGenerationController());
 
   @override
   void initState() {
@@ -103,8 +106,8 @@ class _Bill_Generation_direct_deductionState
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
-                          "Bill Generation Direct Deduction",
+                        Text(
+                          widget.heading,
                           style: TextStyle(
                               fontSize: RequestConstant.Heading_Font_SIZE,
                               fontWeight: FontWeight.bold),
@@ -165,6 +168,7 @@ class _Bill_Generation_direct_deductionState
                       ),
                     ),
                   ),
+                  if(widget.heading != "Repair Bill Deduction")
                   Row(
                     children: [
                       Expanded(
@@ -637,6 +641,7 @@ class _Bill_Generation_direct_deductionState
                       ),
                     ],
                   ),
+                  if(widget.heading != "Repair Bill Deduction")
                   Row(
                     children: [
                       Expanded(
@@ -1535,11 +1540,21 @@ class _Bill_Generation_direct_deductionState
 
                                 if (_formKey.currentState!.validate()) {
                                   if (await BaseUtitiles.checkNetworkAndShowLoader(context)) {
-                                    await billGenerationDirectController
-                                        .SaveButton_DeductionScreen(
-                                        context,
-                                        billGenerationDirectController
-                                            .workid,subcontractorController.selectedWorkOrderId.value);
+                                    if(widget.heading != "Repair Bill Deduction") {
+                                      await billGenerationDirectController
+                                          .SaveButton_DeductionScreen(
+                                          context,
+                                          billGenerationDirectController
+                                              .workid, subcontractorController
+                                          .selectedWorkOrderId.value);
+                                    }else{
+                                      await repairBillGenerationController
+                                          .SaveButton_DeductionScreen(
+                                          context,
+                                          repairBillGenerationController
+                                              .workid, subcontractorController
+                                          .selectedWorkOrderId.value);
+                                    }
                                   }
                                 } else if (double.parse(billGenerationDirectController.netpayamt.text) < 0) {
                                   BaseUtitiles.showToast(

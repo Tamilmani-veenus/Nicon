@@ -496,6 +496,10 @@ class CommonProvider {
         response = await ApiManager.getAPICall(
             "${ApiConstant.GETAUTONO_YEAR_WISE}?projectId=0&fieldName=WorkNo&tableName=SubcontractorMachineryWorkQtyMas&formName=SubContractorMachineryBill");
       }
+      else if (Url == "REPAIR BILL") {
+        response = await ApiManager.getAPICall(
+            "${ApiConstant.GETAUTONO_YEAR_WISE}?projectId=0&fieldName=WorkNo&tableName=RepairWorkQtyMas&formName=RepairBillGeneration");
+      }
       final data = json.decode(response);
       return data;
     } catch (error) {
@@ -641,6 +645,18 @@ class CommonProvider {
   static Future<dynamic> getSalesOrderNoList(int pId,int sId) async {
     try {
       final value = await ApiManager.getAPICall("${ApiConstant.GET_SALESORDNO_LIST}?projectId=$pId&SiteId=$sId");
+      print('API Response: ${value}');
+      return jsonDecode(value);
+
+    } catch (error) {
+      print("Error == $error");
+      return null;
+    }
+  }
+
+  static Future<dynamic> getScaleList() async {
+    try {
+      final value = await ApiManager.getAPICall("${ApiConstant.GET_SCALE_LIST}");
       print('API Response: ${value}');
       return jsonDecode(value);
 

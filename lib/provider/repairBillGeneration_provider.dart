@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../apimanager/apimanager.dart';
+import '../models/repairBillWorkOrdDet_model.dart';
 import '../models/repairBill_Listmodel.dart';
 import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
@@ -17,6 +18,52 @@ class RepairBillGenerationProvider {
     catch(e,t){
       print("ERROR.....$e");
       print("ERRORR..>${t}");
+      return null;
+    }
+  }
+
+
+  static Future<dynamic> getRepairBillWorkOrdNo(int pId,int sId, int supId) async {
+    try {
+      final value = await ApiManager.getAPICall("${ApiConstant.GET_REPAIRBILL_WORKORDNO}?projectId=$pId&siteId=$sId&supplierId=$supId");
+      print('API Response: ${value}');
+      return jsonDecode(value);
+
+    } catch (error) {
+      print("Error == $error");
+      return null;
+    }
+  }
+
+  static Future<RepairBillWorkOrderDetRes?> getWorkOrderList(int workOrderNo) async {
+    try{
+      final value = await ApiManager.getAPICall(
+          "${ApiConstant.GET_REPAIRBILL_WORKORDERDET_LIST}?id=$workOrderNo&isEdit=true"
+      );
+      print("AdvEntryList:" + value);
+      return repairBillWorkOrderDetResFromJson(value);
+    }
+    catch(e,s){
+      print("ERROR.....$e");
+      print("ERROR...${s}");
+      return null;
+    }
+  }
+
+  static SaveSubContScreenEntryAPI(String body, int id, context) async {
+    try {
+      var response;
+
+      if (id != 0) {
+        response = await ApiManager.putUpdateAPIButton("${ApiConstant.PUT_DIRECTBILL_UPDATE_API}?id=$id", body);
+      } else {
+        response = await ApiManager.postAPICall(ApiConstant.REPAIRBILL_SAVE_API, body);
+      }
+      print("rrrrrr..${jsonDecode(response)}");
+      return jsonDecode(response);
+
+    }  catch (error) {
+      print("Error == $error");
       return null;
     }
   }
