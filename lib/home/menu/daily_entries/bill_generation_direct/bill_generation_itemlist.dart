@@ -498,16 +498,19 @@ class _Bill_Generation_ItemlistState extends State<Bill_Generation_Itemlist> {
                                   ),
                                   TextButton(
                                     onPressed: () async {
-                                      billGenerationDirectController
-                                          .deleteByIditemlistTableable(
-                                        billGenerationDirectController
-                                            .ItemGetTableListdata.value[index],
-                                      );
+                                      final item = billGenerationDirectController
+                                          .ItemGetTableListdata[index];
 
+                                      // Delete from database
+                                      await billGenerationDirectController
+                                          .deleteByIditemlistTableable(item);
+
+                                      // Remove immediately from UI
                                       billGenerationDirectController
-                                          .ItemGetTableListdata.value
+                                          .ItemGetTableListdata
                                           .removeAt(index);
 
+                                      // Refresh database list
                                       await billGenerationDirectController
                                           .getItemlistTablesDatas();
 

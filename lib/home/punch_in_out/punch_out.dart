@@ -69,76 +69,85 @@ class _PunchOutState extends State<PunchOut> {
     }
   }
 
-  Future determinePosition() async {
-    bool? serviceEnabled;
-    LocationPermission? permission;
+
+  Future<void> determinePosition() async {
+    bool serviceEnabled;
+    LocationPermission permission;
 
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
+
     if (!serviceEnabled) {
-      Fluttertoast.showToast(msg: 'Please enable Your Location Service');
+      Fluttertoast.showToast(
+          msg: 'Please enable Your Location Service');
       Navigator.pop(context);
+      return;
     }
 
     permission = await Geolocator.checkPermission();
+
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
+
       if (permission == LocationPermission.denied) {
-        Fluttertoast.showToast(msg: 'Location permissions are denied');
+        Fluttertoast.showToast(
+            msg: 'Location permissions are denied');
         Navigator.pop(context);
+        return;
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
       Fluttertoast.showToast(
-          msg:
-          'Location permissions are permanently denied, we cannot request permissions.');
+          msg: 'Location permissions are permanently denied, we cannot request permissions.');
       Navigator.pop(context);
-
+      return;
     }
-    Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
 
     try {
-      // 📍 Call Nominatim instead of placemarkFromCoordinates
-      final url = Uri.parse(
-          "https://nominatim.openstreetmap.org/reverse?format=json&lat=${position
-              .latitude}&lon=${position.longitude}&addressdetails=1");
-      print('url...${url}');
+      Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
 
-      final response = await http.get(url, headers: {
-        "User-Agent": "core/1.0 (https://core.in/contact)"
+      // Get address using getAddressFromLatLng()
+      final displayName = await getAddressFromLatLng(
+        position.latitude,
+        position.longitude,
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        loading = false;
+
+        punchInController.punchAddress.value = displayName;
+        punchInController.punchLat.value =
+            position.latitude.toString();
+        punchInController.punchLon.value =
+            position.longitude.toString();
+
+        if (kDebugMode) {
+          print("Punch In Address :: $displayName");
+          print("Punch In latitude :: ${position.latitude}");
+          print("Punch In longitude :: ${position.longitude}");
+        }
       });
 
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        final displayName = data["display_name"] ?? "Unknown address";
-
-        setState(() {
-          loading = false;
-          punchInController.punchAddress.value = displayName;
-          punchInController.punchLat.value = position.latitude.toString();
-          punchInController.punchLon.value = position.longitude.toString();
-          if (kDebugMode) {
-            print("Punch In Address :: $displayName");
-            print("Punch In latitude :: ${position.latitude}");
-            print("Punch In longitude :: ${position.longitude}");
-          }
-          if (widget.allotedStatus!="OD") {
-            checkGeoFence(position);
-          }
-          else{
-            setState(() {
-              status = true;
-              loading = false;
-            });
-          }
-        });
+      if (widget.allotedStatus != "OD") {
+        checkGeoFence(position);
       } else {
-        // Fluttertoast.showToast(msg: "Failed to get address from Nominatim");
+        setState(() {
+          status = true;
+          loading = false;
+        });
       }
-    }
-    catch (e) {
+    } catch (e) {
       if (kDebugMode) {
         print("Error fetching location: $e");
+      }
+
+      if (mounted) {
+        setState(() {
+          loading = false;
+        });
       }
     }
   }
