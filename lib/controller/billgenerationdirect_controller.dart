@@ -10,6 +10,7 @@ import '../db_model/directbill_gen_itemlist_model.dart';
 import '../db_services/direct_bill_itemlist_service.dart';
 import '../home/menu/daily_entries/bill_generation_direct/bill_generationdirect_entry.dart';
 import '../models/directbill_gener_saveapireq_model.dart';
+import '../provider/common_provider.dart';
 import '../provider/directbill_generat_provider.dart';
 import '../utilities/apiconstant.dart';
 import '../utilities/baseutitiles.dart';
@@ -77,6 +78,7 @@ class BillGenerationDirectController extends GetxController {
   String oldmatDebitValue = "0.0";
   RxBool isAdvanceReadOnly = true.obs;
   RxInt createdById = 0.obs;
+  RxList getAllScale = [].obs;
 
   ProjectController projectController = Get.put(ProjectController());
   SiteController siteController = Get.put(SiteController());
@@ -279,12 +281,31 @@ class BillGenerationDirectController extends GetxController {
         deleteitemListModelList);
   }
 
+  Future getScaleList() async {
+    getAllScale.value = [];
+    var response = await CommonProvider.getScaleList();
+    if (response != null) {
+      if (response["success"] == true) {
+        if (response["result"]!.isNotEmpty) {
+          getAllScale.value = response["result"];
+        } else {
+          BaseUtitiles.showToast('No Data Found');
+        }
+      } else {
+        BaseUtitiles.showToast(response["message"] ?? 'Something went wrong..');
+      }
+    } else {
+      BaseUtitiles.showToast("Something went wrong..");
+    }
+  }
+
   billgen_itemlist_SaveTable() async {
     ItemListTableModelList.clear();
     ItemListTableModel = new DirectBillGenItemListTableModel();
     ItemListTableModel.reqDetId = 0;
     ItemListTableModel.workOrderDetId = 0;
     ItemListTableModel.Name = itemDescController.text;
+    ItemListTableModel.unitId = scaleId.value;
     ItemListTableModel.unit = itemUnitController.text;
     ItemListTableModel.balanceBillQty = 0;
     ItemListTableModel.qty = double.parse(itemQuantityController.text);
@@ -299,6 +320,7 @@ class BillGenerationDirectController extends GetxController {
     return savedatas;
   }
 
+
   Future getItemlistTablesDatas() async {
     var datas = await directBillGen_ItemlistService
         .DirectBillGen_ItemlistTable_readAll();
@@ -312,6 +334,7 @@ class BillGenerationDirectController extends GetxController {
       ItemListTableModel.reqDetId = value['reqDetId'];
       ItemListTableModel.workOrderDetId = value['workOrderDetId'];
       ItemListTableModel.Name = value['Name'];
+      ItemListTableModel.unitId = value['unitId'];
       ItemListTableModel.unit = value['unit'];
       ItemListTableModel.qty = value['qty'];
       ItemListTableModel.balanceBillQty = value['balanceBillQty'];
@@ -367,10 +390,10 @@ class BillGenerationDirectController extends GetxController {
       itemlist_ListAmtController[i].text = (qty * rate).toString();
     }
 
-    updateItemlistTable();
+    updateItemlistTable(type: type);
   }
 
-  updateItemlistTable() async {
+  updateItemlistTable({type}) async {
     int i = 0;
     itemListUpdateModelList.clear();
     ItemGetTableListdata.forEach((element) {
@@ -380,6 +403,9 @@ class BillGenerationDirectController extends GetxController {
       ItemListTableModel.workOrderDetId = element.workOrderDetId;
       ItemListTableModel.Name = element.Name;
       ItemListTableModel.balanceBillQty = element.balanceBillQty;
+      if(type != "Repair Bill Item Lists") {
+        ItemListTableModel.unitId = element.unitId;
+      }
       ItemListTableModel.unit = itemlist_ListUnitsController[i].text;
       ItemListTableModel.isApi = element.isApi;
       ItemListTableModel.qty = double.parse(
@@ -951,50 +977,75 @@ class BillGenerationDirectController extends GetxController {
     return DirectBillGenerateProvider.entryList_deleteAPI(WorkId,status);
   }
 
-  billgen_EditTable_SaveTable(name) async {
+  billgen_EditTable_SaveTable(name, {list}) async {
     ItemListTableModelList.clear();
-    bill_editListApiDatas.value.forEach((element) {
-      if (name == "ItemListDet") {
-        ItemListTableModel = DirectBillGenItemListTableModel();
-        ItemListTableModel.Name = element.itemDesc.toString();
-        ItemListTableModel.workOrderDetId = element.workOrderDetId;
-        ItemListTableModel.unit = element.unit.toString();
-        ItemListTableModel.qty = 0;
-        ItemListTableModel.balanceBillQty = element.balanceBillQty;
-        ItemListTableModel.rate = element.rate;
-        ItemListTableModel.amount = 0;
-        ItemListTableModel.isApi  = 1;
-        ItemListTableModelList.add(ItemListTableModel);
-      } else if (name == "Repair ItemListDet") {
-        ItemListTableModel = DirectBillGenItemListTableModel();
-        ItemListTableModel.Name = element.itemDesc.toString();
-        ItemListTableModel.workOrderDetId = element.workOrderDetId;
-        ItemListTableModel.unit = element.unit.toString();
-        ItemListTableModel.qty = element.qty;
-        ItemListTableModel.rate = element.rate;
-        ItemListTableModel.amount = element.amount;
-        ItemListTableModel.isApi  = 1;
-        ItemListTableModelList.add(ItemListTableModel);
-      }else {
-        element.subContractorWorkQtyDetS!.forEach((value) {
+    if (name == "Repair Edit") {
+      print("XXXXXXXXXXXX");
+
+      list.forEach((element) {
+        element.repairWorkQtydetLink!.forEach((value) {
           ItemListTableModel = DirectBillGenItemListTableModel();
           ItemListTableModel.reqDetId = value.reqDetId;
           ItemListTableModel.workOrderDetId = value.workOrderDetId;
           ItemListTableModel.Name = value.itemDesc.toString();
-          ItemListTableModel.unit = value.unit.toString();
+          ItemListTableModel.unitId = value.unit;
+          ItemListTableModel.unit = value.scaleName.toString();
           ItemListTableModel.qty = value.qty;
-          ItemListTableModel.balanceBillQty = value.balbillqty;
           ItemListTableModel.rate = value.rate;
           ItemListTableModel.amount = value.amount;
           ItemListTableModel.isApi = 1;
+
           ItemListTableModelList.add(ItemListTableModel);
         });
-      }
-    });
+      });
+    } else {
+      bill_editListApiDatas.value.forEach((element) {
+        if (name == "ItemListDet") {
+          ItemListTableModel = DirectBillGenItemListTableModel();
+          ItemListTableModel.Name = element.itemDesc.toString();
+          ItemListTableModel.workOrderDetId = element.workOrderDetId;
+          ItemListTableModel.unit = element.unit.toString();
+          ItemListTableModel.qty = 0;
+          ItemListTableModel.balanceBillQty = element.balanceBillQty;
+          ItemListTableModel.rate = element.rate;
+          ItemListTableModel.amount = 0;
+          ItemListTableModel.isApi = 1;
+          ItemListTableModelList.add(ItemListTableModel);
+
+        } else if (name == "Repair ItemListDet") {
+          ItemListTableModel = DirectBillGenItemListTableModel();
+          ItemListTableModel.Name = element.itemDesc.toString();
+          ItemListTableModel.workOrderDetId = element.workOrderDetId;
+          ItemListTableModel.unitId = element.unit;
+          ItemListTableModel.unit = element.scaleName.toString();
+          ItemListTableModel.qty = element.qty;
+          ItemListTableModel.rate = element.rate;
+          ItemListTableModel.amount = element.amount;
+          ItemListTableModel.isApi = 1;
+          ItemListTableModelList.add(ItemListTableModel);
+
+        } else {
+          element.subContractorWorkQtyDetS!.forEach((value) {
+            ItemListTableModel = DirectBillGenItemListTableModel();
+            ItemListTableModel.reqDetId = value.reqDetId;
+            ItemListTableModel.workOrderDetId = value.workOrderDetId;
+            ItemListTableModel.Name = value.itemDesc.toString();
+            ItemListTableModel.unit = value.unit.toString();
+            ItemListTableModel.qty = value.qty;
+            ItemListTableModel.balanceBillQty = value.balbillqty;
+            ItemListTableModel.rate = value.rate;
+            ItemListTableModel.amount = value.amount;
+            ItemListTableModel.isApi = 1;
+            ItemListTableModelList.add(ItemListTableModel);
+          });
+        }
+      });
+    }
 
     var savedatas =
-        await directBillGen_ItemlistService.DirectBillGen_ItemlistTable_Save(
-            ItemListTableModelList);
+    await directBillGen_ItemlistService.DirectBillGen_ItemlistTable_Save(
+        ItemListTableModelList);
+
     return savedatas;
   }
 

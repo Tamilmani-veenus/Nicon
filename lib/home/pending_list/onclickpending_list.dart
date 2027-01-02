@@ -36,6 +36,7 @@ import '../../controller/mrnrequest_preIndent_controller.dart';
 import '../../controller/poQtyAmdController.dart';
 import '../../controller/poRateAmdController.dart';
 import '../../controller/preapproval_controller.dart';
+import '../../controller/repairBillGeneration_controller.dart';
 import '../../controller/repairWorkOrder_controller.dart';
 import '../../controller/reports_controller.dart';
 import '../../controller/requisitionslip_controller.dart';
@@ -22587,6 +22588,405 @@ class _MachineryVerifyApprovalState extends State<MachineryVerifyApproval> {
                                         ],
                                       ),
                                       SizedBox(height: 15)
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        })),
+                  ),
+                  SizedBox(height: 20)
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class RepairBillApproval extends StatefulWidget {
+  RepairBillApproval(
+      {Key? key,
+        required this.onclickPendingListData,
+        required this.heading,
+        required this.checkheading})
+      : super(key: key);
+  List<OnClickListResult> onclickPendingListData;
+  String heading;
+  String checkheading;
+
+  @override
+  State<RepairBillApproval> createState() => _RepairBillApprovalState();
+}
+
+class _RepairBillApprovalState extends State<RepairBillApproval> {
+
+  RepairBillGenerationController repairBillGenerationController = Get.put(RepairBillGenerationController());
+  BillGenerationDirectController billGenerationDirectController = Get.put(BillGenerationDirectController());
+  PendingListController pendingListController =
+  Get.put(PendingListController());
+  TextEditingController editingController = TextEditingController();
+
+  @override
+  void initState() {
+    setState(() {
+      pendingListController.pendingmainlist.value.clear();
+      pendingListController.pendingmainlist.value =
+          widget.onclickPendingListData;
+      pendingListController.mainlist.value = widget.onclickPendingListData;
+    });
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return WillPopScope(
+      onWillPop: () async {
+        await pendingListController.getPendingList();
+        return true;
+      },
+      child: SafeArea(
+        top: false,
+        child: Scaffold(
+          backgroundColor: Setmybackground,
+          body: GestureDetector(
+            onTap: () {
+              FocusScopeNode currentFocus = FocusScope.of(context);
+              if (!currentFocus.hasPrimaryFocus &&
+                  currentFocus.focusedChild != null) {
+                FocusManager.instance.primaryFocus?.unfocus();
+              }
+            },
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  SizedBox(height: 50),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        widget.heading.toString(),
+                        style: const TextStyle(
+                            fontSize: RequestConstant.Lable_Font_SIZE,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(left: 10, right: 10),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: Container(
+                            margin:
+                            EdgeInsets.only(top: 10, left: 15, bottom: 5),
+                            child: TextField(
+                              cursorColor: Theme.of(context).primaryColor,
+                              controller: editingController,
+                              decoration: InputDecoration(
+                                filled: true,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: BorderSide.none,
+                                ),
+                                prefixIcon: const Icon(
+                                  Icons.search,
+                                  color: Colors.black,
+                                ),
+                                hintText: "search..",
+                                hintStyle: TextStyle(color: Colors.black),
+                                isDense: true,
+                                fillColor: Setmybackground,
+                              ),
+                              onEditingComplete: () {
+                                FocusScope.of(context).unfocus();
+                                // if (onSearch != null) onSearch!(searchcontroller.text);
+                              },
+                              textInputAction: TextInputAction.search,
+                              onChanged: (value) {
+                                setState(() {
+                                  pendingListController.mainlist.value =
+                                      BaseUtitiles
+                                          .filterSearchResults_PendingList(
+                                          value,
+                                          pendingListController
+                                              .pendingmainlist);
+                                });
+                              },
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: const Text(
+                              "Back",
+                              style:
+                              TextStyle(color: Colors.grey, fontSize: 15),
+                            ))
+                      ],
+                    ),
+                  ),
+                  Container(
+                    margin: EdgeInsets.only(left: 6, right: 6),
+                    height: BaseUtitiles.getheightofPercentage(context, 80),
+                    child: Obx(() => ListView.builder(
+                        padding: EdgeInsets.only(
+                            bottom: BaseUtitiles.getheightofPercentage(
+                                context, 10)),
+                        physics: BouncingScrollPhysics(),
+                        itemCount: pendingListController.mainlist.value.length,
+                        itemBuilder: (context, index) {
+                          return InkWell(
+                            onTap: () async {
+                              billGenerationDirectController
+                                  .billgen_itemlistTable_Delete();
+                              await repairBillGenerationController
+                                  .repairBillEntryList_EditApi(
+                                  widget.checkheading ==
+                                      "REPAIR BILL VERIFICATION PENDING" ? pendingListController
+                                      .mainlist.value[index].workId : pendingListController
+                                      .mainlist.value[index].id,
+                                  widget.heading,
+                                  context,
+                                  widget.checkheading ==
+                                      "REPAIR BILL VERIFICATION PENDING"
+                                      ? "Verify"
+                                      : "Approve",
+                                  false);
+                            },
+                            child: Container(
+                              margin: EdgeInsets.only(left: 3, right: 3),
+                              child: Card(
+                                elevation: 5,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(20.0),
+                                ),
+                                child: Container(
+                                  margin: EdgeInsets.all(3),
+                                  child: Column(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      SizedBox(height: 5),
+                                      Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.end,
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(right: 10),
+                                            child: Text(
+                                              pendingListController
+                                                  .mainlist
+                                                  .value[index]
+                                                  .workNo
+                                                  .toString(),
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.bold),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 8, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "Date",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                pendingListController
+                                                    .mainlist
+                                                    .value[index]
+                                                    .workDate
+                                                    .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "Project",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                pendingListController
+                                                    .mainlist
+                                                    .value[index]
+                                                    .projectName
+                                                    .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+                                      SizedBox(height: 5),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "Site",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                pendingListController
+                                                    .mainlist
+                                                    .value[index]
+                                                    .siteName
+                                                    .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+                                      SizedBox(height: 5),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "Supplier",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                pendingListController
+                                                    .mainlist
+                                                    .value[index]
+                                                    .supplierName
+                                                    .toString(),
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                        ],
+                                      ),
+                                      SizedBox(height: 5),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "Net Pay Amount",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                "₹ ${
+                                                    pendingListController
+                                                        .mainlist
+                                                        .value[index]
+                                                        .netPayAmount
+                                                }",
+                                                style: TextStyle(
+                                                    color: Colors.black),
+                                              )),
+                                        ],
+                                      ),
+                                      Divider(thickness: 1),
+                                      Row(
+                                        children: <Widget>[
+                                          Container(
+                                            margin: EdgeInsets.only(
+                                                top: 5, left: 10),
+                                            child: Text(""),
+                                          ),
+                                          Expanded(
+                                              flex: 3,
+                                              child: Text(
+                                                "Prepared By",
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                ),
+                                              )),
+                                          Expanded(
+                                              flex: 8,
+                                              child: Text(
+                                                widget.checkheading ==
+                                                    "REPAIR BILL VERIFICATION PENDING"
+                                                    ? pendingListController
+                                                    .mainlist
+                                                    .value[index]
+                                                    .preparebyname
+                                                    .toString()
+                                                    : pendingListController
+                                                  .mainlist
+                                                  .value[index]
+                                                  .preparedName
+                                                  .toString(),
+                                                style: TextStyle(
+                                                    color: Colors.black),
+                                              )),
+                                        ],
+                                      ),
+                                      SizedBox(height: 8),
                                     ],
                                   ),
                                 ),

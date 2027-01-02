@@ -43,38 +43,29 @@ class _RepairBillGenerationEntryScreenState extends State<RepairBillGenerationEn
   void initState() {
     var duration = Duration(seconds: 0);
     Future.delayed(duration, () async {
-      if (repairBillGenerationController.saveButton.value == RequestConstant.RESUBMIT || repairBillGenerationController.saveButton.value == RequestConstant.VERIFY || repairBillGenerationController.saveButton.value == RequestConstant.APPROVAL) {
-        // repairBillGenerationController.bill_editListApiDatas.forEach((element) {
-        //   repairBillGenerationController.workid = element.id!;
-        //   repairBillGenerationController.autoYearWiseNoController.text =
-        //       element.workNo.toString();
-        //   repairBillGenerationController.billentryDateController.text =
-        //       element.workDate.toString();
-        //   projectController.projectname.text = element.projectName.toString();
-        //   projectController.selectedProjectId.value = element.projectId;
-        //   siteController.Sitename.text = element.siteName.toString();
-        //   siteController.selectedsiteId.value = element.siteId;
-        //   subcontractorController.Subcontractorname.text =
-        //       element.subContName.toString();
-        //   subcontractorController.selectedSubcontId.value = element.subContId;
-        //   repairBillGenerationController.DirectBillTypeText.text = element.billTypeDesc;
-        //   repairBillGenerationController.directBillTypeID.value = element.billType;
-        //   subcontractorController.InvoiceNo.text = element.billNo.toString();
-        //   repairBillGenerationController.billInvoiceDateController.text =
-        //       element.workDate.toString();
-        //   repairBillGenerationController.billPaymentWkDateController.text = element.paymentDate;
-        //   subcontractorController.selectedWorkOrderId.value =element.workOrderId;
-        //   subcontractorController.WorkOrderNo.text = element.workOrderNo ?? "--SELECT--";
-        //   repairBillGenerationController.FromdateController.text =
-        //       element.fromWorkDate.toString();
-        //   repairBillGenerationController.TodateController.text =
-        //       element.toWorkDate.toString();
-        //   repairBillGenerationController.RemarksController.text =
-        //       element.remarks.toString();
-        //   repairBillGenerationController.createdById.value=element.createdBy;
-        //   reportsController.companyName.text = element.companyName;
-        //   reportsController.selectedCompanyId.value = element.companyId;
-        // });
+      if (repairBillGenerationController.saveButton.value == RequestConstant.RESUBMIT
+          || repairBillGenerationController.saveButton.value == RequestConstant.VERIFY
+          || repairBillGenerationController.saveButton.value == RequestConstant.APPROVAL) {
+        repairBillGenerationController.bill_editListApiDatas.forEach((element) {
+          repairBillGenerationController.workid = element.id!;
+          repairBillGenerationController.autoYearWiseNoController.text =
+              element.workNo.toString();
+          repairBillGenerationController.repairbillentryDateController.text =
+              element.workDate.toString();
+          projectController.projectname.text = element.projectName.toString();
+          projectController.selectedProjectId.value = element.projectId;
+          siteController.Sitename.text = element.siteName.toString();
+          siteController.selectedsiteId.value = element.siteId;
+          subcontractorController.supplierName.text =
+              element.supplierName.toString();
+          subcontractorController.selectedSupplierId.value = element.supplierId;
+          repairBillGenerationController.billPaymentWkDateController.text = element.paymentDate;
+          subcontractorController.selectedWorkOrderId.value =element.workOrderId;
+          subcontractorController.WorkOrderNo.text = element.workOrderNo ?? "--SELECT--";
+          repairBillGenerationController.RemarksController.text =
+              element.remarks.toString();
+          repairBillGenerationController.createdById.value=element.createdBy;
+        });
       }
       await billGenerationDirectController.DirectBill_CalculationList();
       if (repairBillGenerationController.saveButton.value == RequestConstant.SUBMIT) {
@@ -93,27 +84,19 @@ class _RepairBillGenerationEntryScreenState extends State<RepairBillGenerationEn
         subcontractorController.WorkOrderNo.text = "--SELECT--";
         repairBillGenerationController.billPaymentWkDateController.text = BaseUtitiles.initiateCurrentDateFormat();
         repairBillGenerationController.RemarksController.text = "";
-        billGenerationDirectController.to_be_dection_advance = "0";
         repairBillGenerationController.saveButton.value = RequestConstant.SUBMIT;
         billGenerationDirectController.billgen_itemlistTable_Delete();
         billGenerationDirectController.ItemGetTableListdata.value.clear();
-
-        billGenerationDirectController.Advded.text = "0.0";
         billGenerationDirectController.netBillAmt.text = "0.0";
         billGenerationDirectController.finalBillAmt.text = "0.0";
-
         billGenerationDirectController.billamount.text = "0.0";
         billGenerationDirectController.Creditamt.text = "0.0";
         billGenerationDirectController.Debitamt.text = "0.0";
-        billGenerationDirectController.materialDebitamt.text = "0.0";
-        billGenerationDirectController.materialDebitRemarks.text = "-";
         billGenerationDirectController.CreditRemarksController.text = "-";
         billGenerationDirectController.DebitRemarksController.text = "-";
-        billGenerationDirectController.Advded.text = billGenerationDirectController.tobededadv.text;
         billGenerationDirectController.Roundoff.text = "0.0";
         billGenerationDirectController.netpayamt.text = "0.0";
-        billGenerationDirectController.tobededadv.text = billGenerationDirectController.to_be_dection_advance;
-        billGenerationDirectController.createdById.value=0;
+        repairBillGenerationController.createdById.value = 0;
       }
       if (!mounted) return;
 
@@ -312,7 +295,8 @@ class _RepairBillGenerationEntryScreenState extends State<RepairBillGenerationEn
                               setState(() {
                                 bottomsheetControllers.SiteName(context,
                                     siteController.getSiteDropdownvalue.value);
-                              });}
+                              });
+                            }
                           },
                           validator: (value) {
                             if (value!.isEmpty || value == "--Select--" || value == "--SELECT--") {

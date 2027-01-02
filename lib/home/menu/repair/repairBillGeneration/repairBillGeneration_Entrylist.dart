@@ -1,3 +1,4 @@
+import 'package:nicon/controller/billgenerationdirect_controller.dart';
 import 'package:nicon/controller/repairBillGeneration_controller.dart';
 import 'package:nicon/home/menu/repair/repairBillGeneration/repairBillGeneration_EntryScreen.dart';
 import '../../../../app_theme/app_colors.dart';
@@ -25,6 +26,7 @@ class _RepairBillGeneration_EntrylistState_Site
   CommanController commanController = Get.put(CommanController());
   LoginController loginController = Get.put(LoginController());
   RepairBillGenerationController repairBillGenerationController = Get.put(RepairBillGenerationController());
+  BillGenerationDirectController billGenerationDirectController = Get.put(BillGenerationDirectController());
 
   @override
   void initState() {
@@ -617,13 +619,12 @@ class _RepairBillGeneration_EntrylistState_Site
                                                                   ],
                                                                 ),
                                                                 onTap: () async {
-                                                                  // repairBillGenerationController.billgen_itemlistTable_Delete();
-                                                                  // repairBillGenerationController.ItemGetTableListdata.clear();
-                                                                  // repairBillGenerationController.bill_editListApiDatas.value.clear();
-                                                                  // FocusScope.of(context).unfocus();
-                                                                  // await repairBillGenerationController.directBillEntryList_EditApi(
-                                                                  //     repairBillGenerationController.bill_entryList.value[index].id,widget.heading,context,"ReSubmit",true);
-
+                                                                  billGenerationDirectController.billgen_itemlistTable_Delete();
+                                                                  billGenerationDirectController.ItemGetTableListdata.clear();
+                                                                  repairBillGenerationController.bill_editListApiDatas.value.clear();
+                                                                  FocusScope.of(context).unfocus();
+                                                                  await repairBillGenerationController.repairBillEntryList_EditApi(
+                                                                      repairBillGenerationController.repairBill_entryList.value[index].id,widget.heading,context,"ReSubmit",true);
                                                                 }),
 
                                                             Container(
@@ -660,7 +661,7 @@ class _RepairBillGeneration_EntrylistState_Site
                                                                 onTap: () async {
                                                                   Navigator.pop(context);
                                                                   setState(() {
-                                                                    // repairBillGenerationController.DeleteAlert(context,index,true);
+                                                                    repairBillGenerationController.DeleteAlert(context,index,true);
                                                                   });
                                                                 }),
                                                             SizedBox(height: 20)

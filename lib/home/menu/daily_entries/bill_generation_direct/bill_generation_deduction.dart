@@ -37,48 +37,97 @@ class _Bill_Generation_direct_deductionState
 
   @override
   void initState() {
-    var duration = const Duration(seconds: 0);
-    Future.delayed(duration, () async {
+    super.initState();
 
-      if (billGenerationDirectController.saveButton.value == RequestConstant.RESUBMIT || billGenerationDirectController.saveButton.value == RequestConstant.VERIFY || billGenerationDirectController.saveButton.value == RequestConstant.APPROVAL) {
-        for (var element in billGenerationDirectController.bill_editListApiDatas) {
-          billGenerationDirectController.workid = element.id;
-          billGenerationDirectController.billamount.text = element.billAmount.toString();
-          billGenerationDirectController.finalBillAmt.text = element.finalBillAmount.toString();
-          billGenerationDirectController.netBillAmt.text = element.netBillAmount.toString();
-          billGenerationDirectController.Creditamt.text = element.creditAmount.toString();
-          billGenerationDirectController.Debitamt.text = element.debitAmount.toString();
-          billGenerationDirectController.Advded.text = element.advanceAmount.toString();
-          billGenerationDirectController.materialDebitamt.text = element.materialDebitAmount.toString();
-          billGenerationDirectController.Roundoff.text = element.roundOff.toString();
-          billGenerationDirectController.CreditRemarksController.text = element.creditRemarks.toString();
-          billGenerationDirectController.DebitRemarksController.text = element.debitRemarks.toString();
-          billGenerationDirectController.materialDebitRemarks.text = element.materialDebitRemarks.toString();
-          billGenerationDirectController.tobededadv.text = element.actualAdvanceAmount.toString();
-          billGenerationDirectController.to_be_dection_advance = element.advanceAmount.toString();
-          billGenerationDirectController.netpayamt.text = element.netPayAmount.toString();
+    Future.delayed(Duration.zero, () async {
+
+      final isRepairDeduction =
+          widget.heading == "Repair Bill Deduction";
+
+      final saveStatus = isRepairDeduction
+          ? repairBillGenerationController.saveButton.value
+          : billGenerationDirectController.saveButton.value;
+
+      if (saveStatus == RequestConstant.RESUBMIT ||
+          saveStatus == RequestConstant.VERIFY ||
+          saveStatus == RequestConstant.APPROVAL) {
+
+        if (isRepairDeduction) {
+          repairBillGenerationController.bill_editListApiDatas.forEach((element) {
+            repairBillGenerationController.workid = element.id;
+            billGenerationDirectController.billamount.text = element.billAmount.toString();
+            billGenerationDirectController.finalBillAmt.text = element.finalBillAmount.toString();
+            billGenerationDirectController.netBillAmt.text = element.netBillAmount.toString();
+            billGenerationDirectController.Creditamt.text = element.creditAmount.toString();
+            billGenerationDirectController.Debitamt.text = element.debitAmount.toString();
+            billGenerationDirectController.Roundoff.text = element.roundOff.toString();
+            billGenerationDirectController.CreditRemarksController.text = element.creditRemarks.toString();
+            billGenerationDirectController.DebitRemarksController.text = element.debitRemarks.toString();
+            billGenerationDirectController.netpayamt.text = element.netPayAmount.toString();
+          });
+        } else {
+          billGenerationDirectController.bill_editListApiDatas.forEach((element) {
+            billGenerationDirectController.workid = element.id;
+            billGenerationDirectController.billamount.text = element.billAmount.toString();
+            billGenerationDirectController.finalBillAmt.text = element.finalBillAmount.toString();
+            billGenerationDirectController.netBillAmt.text = element.netBillAmount.toString();
+            billGenerationDirectController.Creditamt.text = element.creditAmount.toString();
+            billGenerationDirectController.Debitamt.text = element.debitAmount.toString();
+            billGenerationDirectController.Advded.text = element.advanceAmount.toString();
+            billGenerationDirectController.materialDebitamt.text = element.materialDebitAmount.toString();
+            billGenerationDirectController.Roundoff.text = element.roundOff.toString();
+            billGenerationDirectController.CreditRemarksController.text = element.creditRemarks.toString();
+            billGenerationDirectController.DebitRemarksController.text = element.debitRemarks.toString();
+            billGenerationDirectController.materialDebitRemarks.text = element.materialDebitRemarks.toString();
+            billGenerationDirectController.tobededadv.text = element.actualAdvanceAmount.toString();
+            billGenerationDirectController.to_be_dection_advance = element.advanceAmount.toString();
+            billGenerationDirectController.netpayamt.text = element.netPayAmount.toString();
+          });
         }
         await billGenerationDirectController.deductionPaymentCalculation();
       }
 
-      if (billGenerationDirectController.saveButton.value == RequestConstant.SUBMIT) {
-        // billGenerationDirectController.workid = 0;
-        // billGenerationDirectController.materialDebitamt.text = "0.0";
-        // billGenerationDirectController.Creditamt.text = "0.0";
-        // billGenerationDirectController.Debitamt.text = "0.0";
-        // billGenerationDirectController.Advded.text = "0.0";
-        // billGenerationDirectController.Roundoff.text = "0.0";
-        // billGenerationDirectController.netBillAmt.text = "0.0";
-        // billGenerationDirectController.finalBillAmt.text = "0.0";
-        // billGenerationDirectController.tobededadv.text = billGenerationDirectController.to_be_dection_advance;
-        // billGenerationDirectController.CreditRemarksController.text = "-";
-        // billGenerationDirectController.DebitRemarksController.text = "-";
-        // billGenerationDirectController.materialDebitRemarks.text = "-";
+      if (billGenerationDirectController.saveButton.value ==
+          RequestConstant.SUBMIT) {
         await billGenerationDirectController.deductionPaymentCalculation();
       }
     });
-    super.initState();
   }
+
+
+  // void initState() {
+  //   var duration = const Duration(seconds: 0);
+  //   Future.delayed(duration, () async {
+  //
+  //     if (billGenerationDirectController.saveButton.value == RequestConstant.RESUBMIT
+  //         || billGenerationDirectController.saveButton.value == RequestConstant.VERIFY
+  //         || billGenerationDirectController.saveButton.value == RequestConstant.APPROVAL) {
+  //       for (var element in billGenerationDirectController.bill_editListApiDatas) {
+  //         billGenerationDirectController.workid = element.id;
+  //         billGenerationDirectController.billamount.text = element.billAmount.toString();
+  //         billGenerationDirectController.finalBillAmt.text = element.finalBillAmount.toString();
+  //         billGenerationDirectController.netBillAmt.text = element.netBillAmount.toString();
+  //         billGenerationDirectController.Creditamt.text = element.creditAmount.toString();
+  //         billGenerationDirectController.Debitamt.text = element.debitAmount.toString();
+  //         billGenerationDirectController.Advded.text = element.advanceAmount.toString();
+  //         billGenerationDirectController.materialDebitamt.text = element.materialDebitAmount.toString();
+  //         billGenerationDirectController.Roundoff.text = element.roundOff.toString();
+  //         billGenerationDirectController.CreditRemarksController.text = element.creditRemarks.toString();
+  //         billGenerationDirectController.DebitRemarksController.text = element.debitRemarks.toString();
+  //         billGenerationDirectController.materialDebitRemarks.text = element.materialDebitRemarks.toString();
+  //         billGenerationDirectController.tobededadv.text = element.actualAdvanceAmount.toString();
+  //         billGenerationDirectController.to_be_dection_advance = element.advanceAmount.toString();
+  //         billGenerationDirectController.netpayamt.text = element.netPayAmount.toString();
+  //       }
+  //       await billGenerationDirectController.deductionPaymentCalculation();
+  //     }
+  //
+  //     if (billGenerationDirectController.saveButton.value == RequestConstant.SUBMIT) {
+  //       await billGenerationDirectController.deductionPaymentCalculation();
+  //     }
+  //   });
+  //   super.initState();
+  // }
 
   final _formKey = GlobalKey<FormState>();
 
@@ -1098,7 +1147,6 @@ class _Bill_Generation_direct_deductionState
                                           vertical: 8, horizontal: 8),
                                       child: ConstIcons.netAmt),
                                 ),
-
                               ),
                             ),
                           ),
@@ -1407,7 +1455,8 @@ class _Bill_Generation_direct_deductionState
                           ),
                           alignment: Alignment.center,
                           child: Text(
-                            billGenerationDirectController.saveButton.value,
+                            widget.heading != "Repair Bill Deduction"
+                                ? billGenerationDirectController.saveButton.value : repairBillGenerationController.saveButton.value,
                             style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: RequestConstant.Lable_Font_SIZE,
@@ -1422,7 +1471,8 @@ class _Bill_Generation_direct_deductionState
                               if( ((billGenerationDirectController.Creditamt.text != "0" &&
                                   billGenerationDirectController.Creditamt.text != "0.0" &&
                                   billGenerationDirectController.Creditamt.text != "0.00") &&
-                                  billGenerationDirectController.CreditRemarksController.text.isEmpty) &&  ((billGenerationDirectController.Debitamt.text != "0" &&
+                                  billGenerationDirectController.CreditRemarksController.text.isEmpty) &&
+                                  ((billGenerationDirectController.Debitamt.text != "0" &&
                                   billGenerationDirectController.Debitamt.text != "0.0" &&
                                   billGenerationDirectController.Debitamt.text != "0.00") &&
                                   billGenerationDirectController.DebitRemarksController.text.isEmpty)){
@@ -1445,7 +1495,6 @@ class _Bill_Generation_direct_deductionState
                               }
                             }
                           });
-
                         },
                       ),
                     ),
@@ -1454,7 +1503,6 @@ class _Bill_Generation_direct_deductionState
               ],
             ),
           ),
-
         ),
       ),
     );
@@ -1502,7 +1550,8 @@ class _Bill_Generation_direct_deductionState
       builder: (context) => AlertDialog(
         title: const Text('Alert!'),
         content: Text(
-               'Are you sure to ${billGenerationDirectController.saveButton.value}?',
+               'Are you sure to ${widget.heading != "Repair Bill Deduction"
+                   ? billGenerationDirectController.saveButton.value : repairBillGenerationController.saveButton.value}?',
         ),
         actions: [
           Container(
@@ -1565,7 +1614,9 @@ class _Bill_Generation_direct_deductionState
                                 }
                               },
                         child: Text(
-                          billGenerationDirectController.saveButton.value,
+                          widget.heading != "Repair Bill Deduction"
+                              ? billGenerationDirectController.saveButton.value
+                              : repairBillGenerationController.saveButton.value,
                           style: TextStyle(
                             color:
                                  Theme.of(context).primaryColor,

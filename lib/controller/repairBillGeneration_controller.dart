@@ -8,6 +8,7 @@ import 'package:nicon/controller/pendinglistcontroller.dart';
 import 'package:nicon/controller/projectcontroller.dart';
 import 'package:nicon/controller/sitecontroller.dart';
 import 'package:nicon/controller/subcontcontroller.dart';
+import 'package:nicon/home/menu/repair/repairBillGeneration/repairBillGeneration_EntryScreen.dart';
 import 'package:nicon/provider/repairBillGeneration_provider.dart';
 import '../models/repairBillSave_model.dart';
 import '../provider/common_provider.dart';
@@ -37,6 +38,7 @@ class RepairBillGenerationController extends GetxController{
   RxList main_entryList = [].obs;
   RxList repairBill_entryList = [].obs;
   RxList repairBill_workOrdNo = [].obs;
+  RxList bill_editListApiDatas = [].obs;
 
   RxList<RepairWorkQtydetLink> getDetList = <RepairWorkQtydetLink>[].obs;
   RxList<RepairBillAddLessSetupLink> getDetAddLessList =
@@ -214,10 +216,12 @@ class RepairBillGenerationController extends GetxController{
   List<RepairWorkQtydetLink>? getNmrBillDet(id) {
     getDetList.value.clear();
     billGenerationDirectController.ItemGetTableListdata.value.forEach((element) {
+      print("XXXXXXXXXXXXXXX...${element.unitId}");
       var list = RepairWorkQtydetLink(
-        id: saveButton.value == RequestConstant.RESUBMIT ? element.reqDetId : 0,
+        id: saveButton.value == RequestConstant.SUBMIT ? 0 : element.reqDetId,
         repairWorkQtyMasId: id != 0 ? id : 0,
         itemDescription: element.Name.toString(),
+        unit: element.unitId,
         scaleName: element.unit.toString(),
         qty: element.qty,
         rate: element.rate,
@@ -244,6 +248,42 @@ class RepairBillGenerationController extends GetxController{
       }
     });
     return getDetAddLessList.value;
+  }
+
+  Future repairBillEntryList_EditApi(int workid, String MenuName, BuildContext context, Url,bool checksts) async {
+    bill_editListApiDatas.value = [];
+    await ClickUtils.run(() async {
+      final value =
+      await RepairBillGenerationProvider.repairBill_entryList_editAPI(workid,checksts);
+      if (value != null) {
+        if (value.success == true) {
+          bill_editListApiDatas.value = [value.result];
+          if (bill_editListApiDatas.isNotEmpty) {
+            if (Url == "Verify") {
+              saveButton.value = RequestConstant.VERIFY;
+            } else if (Url == "Approve") {
+              saveButton.value = RequestConstant.APPROVAL;
+            } else {
+              saveButton.value = RequestConstant.RESUBMIT;
+            }
+            await billGenerationDirectController.billgen_DeleteApiRows();
+            await billGenerationDirectController.billgen_EditTable_SaveTable("Repair Edit",list: bill_editListApiDatas.value);
+            await billGenerationDirectController.getItemlistTablesDatas();
+            await Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => RepairBillGenerationEntryScreen(heading: MenuName,)),
+            );
+          } else {
+            BaseUtitiles.showToast(RequestConstant.NORECORD_FOUND);
+          }
+        } else {
+          BaseUtitiles.showToast(value.message ?? 'Something went wrong..');
+        }
+      } else {
+        BaseUtitiles.showToast("Something Went Wrong...");
+      }
+    });
   }
 
 
