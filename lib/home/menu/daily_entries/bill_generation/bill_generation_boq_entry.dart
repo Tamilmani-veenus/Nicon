@@ -117,6 +117,7 @@ class _Bill_Generation_Boq_EntryScreenState_Site
         billGenerationBoqController.ItemGetTableListdata.value=[];
 
         billGenerationBoqController.Advded.text = "0.0";
+        billGenerationBoqController.tobededadv.text = "0.0";
         billGenerationBoqController.netBillAmt.text = "0.0";
         billGenerationBoqController.finalBillAmt.text = "0.0";
 
@@ -127,11 +128,9 @@ class _Bill_Generation_Boq_EntryScreenState_Site
         billGenerationBoqController.materialDebitRemarks.text = "-";
         billGenerationBoqController.CreditRemarksController.text = "-";
         billGenerationBoqController.DebitRemarksController.text = "-";
-        billGenerationBoqController.Advded.text = billGenerationBoqController.tobededadv.text;
         billGenerationBoqController.Roundoff.text = "0.0";
         billGenerationBoqController.netpayamt.text = "0.0";
         billGenerationBoqController.createdById.value = 0;
-        billGenerationBoqController.tobededadv.text = billGenerationBoqController.to_be_dection_advance;
       }
       if (!mounted) return;
 

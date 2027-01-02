@@ -73,7 +73,7 @@ class _Bill_Generation_Boq_deductionState
         // billGenerationBoqController.netBillAmt.text = "0.0";
         // billGenerationBoqController.finalBillAmt.text = "0.0";
         // billGenerationBoqController.netpayamt.text = "0.0";
-        // billGenerationBoqController.tobededadv.text = billGenerationBoqController.to_be_dection_advance;
+        billGenerationBoqController.tobededadv.text = billGenerationBoqController.to_be_dection_advance;
         // billGenerationBoqController.CreditRemarksController.text = "-";
         // billGenerationBoqController.DebitRemarksController.text = "-";
         // billGenerationBoqController.materialDebitRemarks.text = "-";

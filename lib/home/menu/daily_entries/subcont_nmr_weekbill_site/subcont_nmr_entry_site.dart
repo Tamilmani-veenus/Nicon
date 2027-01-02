@@ -58,6 +58,18 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
         subcontractorController.InvoiceNo.text = "";
         nmrWklyController.createdById.value = 0;
         nmrWklyController.RemarksController.text = "";
+        nmrWklyController.workid = 0;
+        nmrWklyController.billamount.text = "0.0";
+        nmrWklyController.foodDeduction.text = "0.0";
+        nmrWklyController.Creditamt.text = "0.0";
+        nmrWklyController.Debitamt.text = "0.0";
+        nmrWklyController.Advded.text = "0.0";
+        nmrWklyController.tobededadv.text = "0.0";
+        nmrWklyController.Roundoff.text = "0.0";
+        nmrWklyController.netBillAmt.text = "0.0";
+        nmrWklyController.netpayamt.text = "0.0";
+        nmrWklyController.CreditRemarksController.text = "-";
+        nmrWklyController.DebitRemarksController.text = "-";
         nmrWklyController.NmrentryDateController.text = BaseUtitiles.initiateCurrentDateFormat();
         nmrWklyController.FromdateController.text=BaseUtitiles.initiateCurrentDateFormat();
         nmrWklyController.TodateController.text=BaseUtitiles.initiateCurrentDateFormat();
@@ -94,7 +106,6 @@ class _Subcont_Nmr_EntryScreenState_Site extends State<Subcont_Nmr_EntryScreen_S
     });
     super.initState();
   }
-
   final _formkey = GlobalKey<FormState>();
 
   @override

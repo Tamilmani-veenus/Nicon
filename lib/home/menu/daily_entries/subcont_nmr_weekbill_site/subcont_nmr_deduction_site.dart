@@ -40,7 +40,7 @@ class _Subcont_NMR_DeductionState_Site
       if (nmrWklyController.saveButton.value == RequestConstant.RESUBMIT ||
           nmrWklyController.saveButton.value == RequestConstant.VERIFY ||
           nmrWklyController.saveButton.value == RequestConstant.APPROVAL) {
-        nmrWklyController.EditListSaveDatas.forEach((element) {
+        for (var element in nmrWklyController.EditListSaveDatas) {
           nmrWklyController.workid = element.id;
           nmrWklyController.billamount.text = element.billAmount.toString();
           nmrWklyController.netBillAmt.text = element.netBillAmount.toString();
@@ -56,24 +56,24 @@ class _Subcont_NMR_DeductionState_Site
           nmrWklyController.DebitRemarksController.text =
               element.debitRemarks.toString();
           nmrWklyController.netpayamt.text = element.netPayAmount.toString();
-        });
+        }
         await nmrWklyController.deduction_paymentCalculation();
       }
 
       if (nmrWklyController.saveButton.value == RequestConstant.SUBMIT) {
-        nmrWklyController.workid = 0;
-        nmrWklyController.billamount.text = "0.0";
-        nmrWklyController.foodDeduction.text = "0.0";
-        nmrWklyController.Creditamt.text = "0.0";
-        nmrWklyController.Debitamt.text = "0.0";
-        nmrWklyController.Advded.text = "0.0";
-        nmrWklyController.Roundoff.text = "0.0";
-        nmrWklyController.netBillAmt.text = "0.0";
-        nmrWklyController.netpayamt.text = "0.0";
+        // nmrWklyController.workid = 0;
+        // nmrWklyController.billamount.text = "0.0";
+        // nmrWklyController.foodDeduction.text = "0.0";
+        // nmrWklyController.Creditamt.text = "0.0";
+        // nmrWklyController.Debitamt.text = "0.0";
+        // nmrWklyController.Advded.text = "0.0";
+        // nmrWklyController.Roundoff.text = "0.0";
+        // nmrWklyController.netBillAmt.text = "0.0";
+        // nmrWklyController.netpayamt.text = "0.0";
         nmrWklyController.tobededadv.text =
             billGenerationDirectController.to_be_dection_advance;
-        nmrWklyController.CreditRemarksController.text = "-";
-        nmrWklyController.DebitRemarksController.text = "-";
+        // nmrWklyController.CreditRemarksController.text = "-";
+        // nmrWklyController.DebitRemarksController.text = "-";
         await nmrWklyController.deduction_paymentCalculation();
       }
     });
